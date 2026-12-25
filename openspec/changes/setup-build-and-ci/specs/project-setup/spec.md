@@ -1,0 +1,102 @@
+# Spec Delta
+
+## Purpose
+
+Stellt sicher, dass das Projekt reproduzierbar gebaut wird und jede Änderung vor dem Merge in master automatisch und vollständig geprüft ist.
+
+## ADDED Requirements
+
+### Requirement: Bibliothek bib_core
+Das CMake-Projekt SHALL das Target `bib_core` als statische Bibliothek ohne Qt bereitstellen.
+
+#### Scenario: bib_core ist frei von Qt
+- **WHEN** `bib_core` gebaut wird
+- **THEN** entsteht eine statische Bibliothek
+- **AND** weder ihre Quellen noch ihre Link-Abhängigkeiten verwenden Qt
+
+### Requirement: App-Target
+Das CMake-Projekt SHALL die App als Qt-Widgets-Programm und macOS-Bundle bauen.
+
+#### Scenario: App unter macOS bauen
+- **WHEN** das App-Target unter macOS gebaut wird
+- **THEN** entsteht ein macOS-Bundle, das mit Qt Widgets und `bib_core` gelinkt ist
+
+### Requirement: Testprogramme
+Das CMake-Projekt SHALL Testprogramme mit GoogleTest und mit Qt Test bereitstellen.
+
+#### Scenario: Tests beider Frameworks ausführen
+- **WHEN** nach dem Build alle Tests gestartet werden
+- **THEN** laufen die Tests mit GoogleTest und die Tests mit Qt Test
+
+### Requirement: Auslöser der Pipeline
+Die GitHub-Actions-Pipeline SHALL bei jedem Push und bei jedem Pull Request laufen.
+
+#### Scenario: Push
+- **WHEN** ein Commit auf einen beliebigen Branch gepusht wird
+- **THEN** startet die Pipeline
+
+#### Scenario: Pull Request
+- **WHEN** ein Pull Request geöffnet oder aktualisiert wird
+- **THEN** startet die Pipeline
+
+### Requirement: Debug-Build mit Sanitizern
+Die Pipeline SHALL das Projekt als Debug-Build mit AddressSanitizer und UndefinedBehaviorSanitizer bauen.
+
+#### Scenario: Speicherfehler
+- **WHEN** ein Test einen ungültigen Speicherzugriff auslöst
+- **THEN** meldet AddressSanitizer den Fehler und die Pipeline wird rot
+
+#### Scenario: Undefiniertes Verhalten
+- **WHEN** ein Test undefiniertes Verhalten auslöst
+- **THEN** meldet UndefinedBehaviorSanitizer den Fehler und die Pipeline wird rot
+
+### Requirement: Teststufen in der Pipeline
+Die Pipeline SHALL Unit-Tests, Integrationstests und End-to-End-Tests ausführen, die End-to-End-Tests ohne Bildschirm.
+
+#### Scenario: Alle Teststufen laufen
+- **WHEN** der Build in der Pipeline erfolgreich war
+- **THEN** werden Unit-Tests, Integrationstests und End-to-End-Tests ausgeführt
+
+#### Scenario: End-to-End-Tests ohne Bildschirm
+- **WHEN** die End-to-End-Tests auf dem CI-Server ohne Bildschirm starten
+- **THEN** laufen sie vollständig durch
+
+### Requirement: Testabdeckung der Programmlogik
+Die Pipeline SHALL die Testabdeckung der Programmlogik messen, als Zeilenabdeckung über `core/`. Sie MUST mindestens 80 % betragen.
+
+#### Scenario: Abdeckung ausreichend
+- **WHEN** die gemessene Abdeckung der Programmlogik 80 % oder mehr beträgt
+- **THEN** ist die Prüfung grün
+
+#### Scenario: Abdeckung zu niedrig
+- **WHEN** die gemessene Abdeckung der Programmlogik unter 80 % liegt
+- **THEN** ist die Prüfung rot
+
+### Requirement: Merge-Sperre für master
+Der Merge in `master` SHALL nur erlaubt sein, wenn alle Prüfungen der Pipeline grün sind, sonst MUST er gesperrt sein.
+
+#### Scenario: Alles grün
+- **WHEN** alle Prüfungen eines Pull Requests grün sind
+- **THEN** ist der Merge in `master` erlaubt
+
+#### Scenario: Eine Prüfung rot
+- **WHEN** mindestens eine Prüfung eines Pull Requests rot ist
+- **THEN** ist der Merge in `master` gesperrt
+
+#### Scenario: Administrator
+- **WHEN** ein Administrator einen Pull Request mit roter Prüfung mergen will
+- **THEN** ist der Merge ebenfalls gesperrt
+
+### Requirement: Vollständige Regressionstests
+Alle Tests SHALL bei jeder Änderung vollständig laufen, damit sie als Regressionstests dienen.
+
+#### Scenario: Kleine Änderung
+- **WHEN** eine Änderung nur eine einzelne Datei betrifft
+- **THEN** führt die Pipeline trotzdem alle Tests aller Teststufen aus
+
+### Requirement: Lasttest außerhalb der CI
+Der Lasttest MUST NOT in der CI laufen, weil die Laufzeiten auf CI-Servern schwanken.
+
+#### Scenario: Pipeline ohne Lasttest
+- **WHEN** die Pipeline läuft
+- **THEN** wird der Lasttest nicht ausgeführt
