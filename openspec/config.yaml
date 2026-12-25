@@ -1,0 +1,68 @@
+schema: spec-driven
+
+context: |
+  Language: de
+  All artifacts must be written in de.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  Code-Bezeichner bleiben englisch. Meldungstexte für die Oberfläche werden wörtlich übernommen.
+
+  Ziel: Desktop-Programm, mit dem das Bibliothekspersonal einer kleinen Bibliothek
+  - Bücher und Ausleihende verwaltet und sucht,
+  - Ausleihen und Rückgaben bucht,
+  - einen Tagesbericht abruft.
+  Die Daten liegen in Binärdateien.
+
+  Nicht Teil des Projekts: Mehrbenutzer- und Netzwerkbetrieb, Online-Katalog, Mahngebühren.
+
+  Technik:
+  - Sprache: C++20
+  - Build: CMake, entwickelt in CLion auf macOS
+  - Oberfläche: Qt 6 Widgets (lokal Homebrew-Qt)
+  - Tests: GoogleTest per FetchContent (Version wie im Repo) für Unit- und Integrationstests, Qt Test für End-to-End-Tests
+  - Versionierung: Git und GitHub, CI mit GitHub Actions
+  - Diagramme mit Excalidraw (nicht Teil des Codes)
+
+  Architektur, drei Schichten:
+  - Präsentation (Qt) → Anwendungslogik → Persistenz. Jede Schicht nutzt nur die Schicht direkt darunter.
+  - Anwendungslogik und Persistenz bilden die statische Bibliothek bib_core OHNE Qt-Abhängigkeit. Sie wird in die App und in die Tests eingebunden.
+  - Die Präsentationsschicht enthält keine Programmlogik: Sie nimmt Eingaben entgegen, ruft LibraryService auf und zeigt Ergebnis oder Fehlermeldung.
+  - Die Umwandlung zwischen std::string und QString passiert nur in der App.
+  - LibraryService ist die einzige Schnittstelle der Oberfläche zur Anwendungslogik, mit einer Funktion je Anwendungsfall.
+  - Jede Operation liefert Result<T>.
+
+  Ordner: core/ (bib_core), app/ (Qt-Programm), tests/. Der Version-Platzhalter wird entfernt, sobald echter Code existiert.
+
+  Arbeitsablauf:
+  - Jede Änderung in einem eigenen Feature-Branch, nur per Pull Request in master.
+  - Die Branch-Schutzregel erlaubt den Merge erst, wenn alle Prüfungen der CI-Pipeline grün sind.
+
+  Visuelle Referenz der Oberfläche (Mockup): https://claude.ai/artifact/6i9WyXDnb93tkhDmA58rij
+
+rules:
+  proposal:
+    - "Nennt den Schritt aus dem Projektplan und die betroffenen Capabilities."
+    - "Grenzt ab, was ausdrücklich nicht enthalten ist."
+  specs:
+    - "Requirements mit SHALL/MUST."
+    - "Jedes Requirement hat mindestens ein Szenario (#### Scenario, WHEN/THEN)."
+    - "Testfälle aus Teil C (Anforderungen des Konzepts) werden zu Szenarien."
+  design:
+    - "Begründet Datenstrukturen und Algorithmen mit der Komplexität aus Teil C (Anforderungen des Konzepts)."
+    - "Enthält den Abschnitt „Offene Entscheidungen“."
+  tasks:
+    - "Lernmodus: kleine Tasks (höchstens etwa 1–2 Stunden)."
+    - "Testgetrieben: Vor jedem Implementierungs-Task steht der Task „Test schreiben“."
+    - "Jeder Task verweist auf sein Requirement oder Szenario."
+    - "Kein fertiger Code in tasks.md, höchstens Signaturen."
+    - "Bei /opsx:apply erklärt die KI den Task, schlägt Testfälle vor und prüft meinen Code (Review). Sie schreibt Produktivcode nur, wenn ich ausdrücklich darum bitte, und erklärt ihn dann Zeile für Zeile."
+    - "Wird ein Fehler gefunden, entsteht zuerst ein Test, der ihn nachweist, dann die Behebung."
+
+# Wird von /opsx:apply bei jedem Aufruf gelesen (rules gelten nur beim Erstellen der Artefakte).
+operations:
+  apply:
+    guidance:
+      - "Lernmodus: Der Nutzer schreibt den Code selbst. Die KI erklärt den Task, schlägt Testfälle vor und prüft den Code (Review)."
+      - "Die KI schreibt Produktivcode nur, wenn der Nutzer ausdrücklich darum bittet, und erklärt ihn dann Zeile für Zeile."
+      - "Immer nur einen Task bearbeiten, danach anhalten und auf den Nutzer warten."
+      - "Testgetrieben: Vor jeder Implementierung steht der Test."
+      - "Wird ein Fehler gefunden, entsteht zuerst ein Test, der ihn nachweist, dann die Behebung."

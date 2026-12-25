@@ -1,0 +1,40 @@
+# Proposal
+
+## Why
+
+Anwendungslogik und Oberfläche brauchen eine geprüfte Grundlage: feste Datensätze, eine Eingabeprüfung mit verständlichen Meldungen und eine absturzsichere Speicherung in Binärdateien. Ohne sie lässt sich kein Anwendungsfall testen.
+
+**Projektplan:** Schritt 2 von 5 (Datenmodell, Eingabeprüfung, Persistenz). Eigener Feature-Branch, Merge nur per Pull Request.
+
+## What Changes
+
+- Datensätze `Book`, `Member`, `Transaction` und Hilfsstrukturen `BookInput`, `MemberInput`, `Result<T>`, `FieldError`, `ErrorCode`, `DailyReport`
+- `IdFormat` für die Anzeige und das Einlesen von Buch-ID und Ausweis-Nr.
+- `Validator` mit Bereinigung, Feldregeln und den Meldungen für `InvalidInput`
+- `IStorage` mit `BinaryStorage`, `BinaryReader`, `BinaryWriter`, `MemoryStorage` und einer Testvariante mit Schreibfehlern
+- Meldungen für `StorageError` und `CorruptFile`
+- Der Version-Platzhalter entfällt, weil jetzt echter Code existiert.
+
+**Ausdrücklich nicht enthalten:**
+- Geschäftsregeln und ihre Meldungen (`NotFound`, `BookNotAvailable`, `BookNotLent`, `HasOpenLoans`) sowie die Meldung zu `InternalError` → Schritt 3
+- Auslösen des Speicherns nach jeder Änderung und Rücknahme im Arbeitsspeicher → Schritt 3, denn beides steuert `LibraryService`
+- Dialoge, Statusleiste und Beenden des Programms bei beschädigter Datei → Schritt 4
+- Umsetzung der Prüfung von Datum und Suchbegriff → Schritt 3, in `LibraryService`. Die Regeln stehen bereits hier in `input-validation`.
+- Integrationstests I1–I9 → Schritt 5
+
+## Capabilities
+
+### New Capabilities
+- `domain-model`: Datensätze, Hilfsstrukturen und ID-Format.
+- `input-validation`: Bereinigung, Feldregeln und Feldmeldungen.
+- `binary-storage`: Dateiformat, Laden, absturzsicheres Speichern und Speichervarianten für Tests.
+
+### Modified Capabilities
+
+Keine.
+
+## Impact
+
+- Neue Dateien in `core/include/bib/`, `core/src/` und `tests/`
+- Entfernt: `Version.hpp`, `Version.cpp`, `VersionTest.cpp`, `VersionTest.h`. `app/src/main.cpp` verliert den Bezug auf `bib::version()`.
+- Keine neuen Abhängigkeiten
