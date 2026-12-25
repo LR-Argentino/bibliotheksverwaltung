@@ -1,6 +1,12 @@
-cmake_minimum_required(VERSION 4.4)
-project(bibliotheksverwaltung)
+cmake_minimum_required(VERSION 4.0)
+project(bibliotheksverwaltung LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_executable(bibliotheksverwaltung main.cpp)
+enable_testing()
+
+add_subdirectory(core)
+add_subdirectory(app)
+add_subdirectory(tests)

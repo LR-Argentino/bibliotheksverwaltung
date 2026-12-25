@@ -181,3 +181,6 @@ CTestTestfile.cmake
 _deps
 CMakeUserPresets.json
 
+
+# serena
+.serena/

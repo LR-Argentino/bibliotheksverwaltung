@@ -1,0 +1,13 @@
+//
+// Created by Luca Argentino on 24.12.2026.
+//
+
+#ifndef BIBLIOTHEKSVERWALTUNG_VERSIONTEST_H
+#define BIBLIOTHEKSVERWALTUNG_VERSIONTEST_H
+
+
+class VersionTest {
+};
+
+
+#endif //BIBLIOTHEKSVERWALTUNG_VERSIONTEST_H
