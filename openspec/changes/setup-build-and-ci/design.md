@@ -34,7 +34,7 @@ Motivation: siehe proposal.md, „Why“. Stand im Repo:
 ## Risks / Trade-offs
 
 - [`cmake_minimum_required` 4.0 ist neuer als manche vorinstallierte CMake-Version auf CI-Servern] → Version im Workflow ausgeben und bei Bedarf CMake dort installieren.
-- [Sanitizer sind mit MSYS2 `CLANG64` in diesem Projekt noch nicht erprobt] → im ersten Windows-Lauf (Task 4.1) prüfen. Scheitert es, OE-1.1 neu entscheiden, statt Prüfungen still wegzulassen.
+- [Sanitizer laufen unter Windows nur mit MSYS2 `CLANG64`, nicht mit MSVC] → am 28.12.2026 erprobt: ASan und UBSan melden Fehler auf beiden Systemen. Fällt das nach einem MSYS2-Update aus, OE-1.1 neu entscheiden, statt Prüfungen still wegzulassen.
 - [Sanitizer melden Funde innerhalb von Qt] → zuerst prüfen, ob der eigene Code die Ursache ist. Ausnahmen nur gezielt und begründet.
 - [Die Stufen Integration und End-to-End sind in diesem Schritt fast leer, die Pipeline ist also trivial grün] → rote Fälle einmal bewusst auslösen (siehe tasks.md).
 

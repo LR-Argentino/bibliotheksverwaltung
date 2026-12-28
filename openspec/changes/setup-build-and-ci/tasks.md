@@ -27,20 +27,20 @@ Bei der Pipeline übernimmt ein bewusst ausgelöster Fehler in einem Wegwerf-Bra
 
 ## 4. Pipeline
 
-- [ ] 4.1 Workflow mit den Auslösern Push und Pull Request und dem Debug-Build mit Sanitizern auf macOS und Windows anlegen (→ „Auslöser der Pipeline“, „Prüfung auf macOS und Windows“). Fertig: ein Push startet einen grünen Lauf auf beiden Systemen.
-- [ ] 4.2 Schritte für Unit-, Integrations- und End-to-End-Tests ergänzen (→ „Alle Teststufen laufen“, „Vollständige Regressionstests“). Fertig: alle drei Schritte erscheinen auf beiden Systemen im Protokoll.
-- [ ] 4.3 Roten Fall auslösen: einen fehlschlagenden Test in einen Wegwerf-Branch pushen. Fertig: Lauf ist rot.
-- [ ] 4.4 Prüfen, dass kein Schritt einen Lasttest startet (→ „Pipeline ohne Lasttest“). Fertig: Regel steht als Kommentar im Workflow.
+- [x] 4.1 Workflow mit den Auslösern Push und Pull Request und dem Debug-Build mit Sanitizern auf macOS und Windows anlegen (→ „Auslöser der Pipeline“, „Prüfung auf macOS und Windows“). Fertig: ein Push startet einen grünen Lauf auf beiden Systemen.
+- [x] 4.2 Schritte für Unit-, Integrations- und End-to-End-Tests ergänzen (→ „Alle Teststufen laufen“, „Vollständige Regressionstests“). Fertig: alle drei Schritte erscheinen auf beiden Systemen im Protokoll.
+- [x] 4.3 Roten Fall auslösen: einen fehlschlagenden Test in einen Wegwerf-Branch pushen. Fertig: Lauf ist rot.
+- [x] 4.4 Prüfen, dass kein Schritt einen Lasttest startet (→ „Pipeline ohne Lasttest“). Fertig: Regel steht als Kommentar im Workflow.
 
 ## 5. Testabdeckung
 
-- [ ] 5.1 Abdeckung lokal messen (→ „Testabdeckung der Programmlogik“). Fertig: Bericht nennt einen Prozentwert für die Programmlogik.
-- [ ] 5.2 Roten Fall auslösen: ungetestete Funktion in einem Wegwerf-Branch (→ „Abdeckung zu niedrig“). Fertig: Messung liegt unter 80 %.
-- [ ] 5.3 Grenze von 80 % in die Pipeline einbauen. Fertig: auf beiden Systemen Wegwerf-Branch rot, Feature-Branch grün.
+- [x] 5.1 Abdeckung lokal messen (→ „Testabdeckung der Programmlogik“). Fertig: Bericht nennt einen Prozentwert für die Programmlogik.
+- [x] 5.2 Roten Fall auslösen: ungetestete Funktion in einem Wegwerf-Branch (→ „Abdeckung zu niedrig“). Fertig: Messung liegt unter 80 %.
+- [x] 5.3 Grenze von 80 % in die Pipeline einbauen. Fertig: auf beiden Systemen Wegwerf-Branch rot, Feature-Branch grün.
 
 ## 6. Branch-Schutz
 
-- [ ] 6.1 Pull Request öffnen. Fertig: alle Prüfungen erscheinen im Pull Request (→ „Pull Request“).
-- [ ] 6.2 Branch-Schutz für `master` einrichten, alle Prüfungen als Pflicht (→ „Merge-Sperre für master“). Fertig: GitHub zeigt die Regel an.
-- [ ] 6.3 Pull Request aus einem Branch mit rotem Test öffnen (→ „Eine Prüfung rot“). Fertig: Merge ist gesperrt. Danach schließen.
-- [ ] 6.4 Eigenen Pull Request prüfen (→ „Alles grün“). Fertig: Merge ist erlaubt.
+- [x] 6.1 Pull Request öffnen. Fertig: alle Prüfungen erscheinen im Pull Request (→ „Pull Request“).
+- [x] 6.2 Branch-Schutz für `master` einrichten, alle Prüfungen als Pflicht (→ „Merge-Sperre für master“). Fertig: GitHub zeigt die Regel an.
+- [x] 6.3 Pull Request aus einem Branch mit rotem Test öffnen (→ „Eine Prüfung rot“). Fertig: Merge ist gesperrt. Danach schließen.
+- [x] 6.4 Eigenen Pull Request prüfen (→ „Alles grün“). Fertig: Merge ist erlaubt.
