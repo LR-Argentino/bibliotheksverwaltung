@@ -1,4 +1,5 @@
-add_library(bib_core STATIC
+add_library(bib_core
+        STATIC
         src/Version.cpp
 )
 
