@@ -15,11 +15,15 @@ Das CMake-Projekt SHALL das Target `bib_core` als statische Bibliothek ohne Qt b
 - **AND** weder ihre Quellen noch ihre Link-Abhängigkeiten verwenden Qt
 
 ### Requirement: App-Target
-Das CMake-Projekt SHALL die App als Qt-Widgets-Programm und macOS-Bundle bauen.
+Das CMake-Projekt SHALL die App als Qt-Widgets-Programm bauen, unter macOS als Bundle und unter Windows als ausführbare Datei.
 
 #### Scenario: App unter macOS bauen
 - **WHEN** das App-Target unter macOS gebaut wird
 - **THEN** entsteht ein macOS-Bundle, das mit Qt Widgets und `bib_core` gelinkt ist
+
+#### Scenario: App unter Windows bauen
+- **WHEN** das App-Target unter Windows gebaut wird
+- **THEN** entsteht eine `.exe`, die mit Qt Widgets und `bib_core` gelinkt ist
 
 ### Requirement: Testprogramme
 Das CMake-Projekt SHALL Testprogramme mit GoogleTest und mit Qt Test bereitstellen.
@@ -38,6 +42,18 @@ Die GitHub-Actions-Pipeline SHALL bei jedem Push und bei jedem Pull Request lauf
 #### Scenario: Pull Request
 - **WHEN** ein Pull Request geöffnet oder aktualisiert wird
 - **THEN** startet die Pipeline
+
+### Requirement: Prüfung auf macOS und Windows
+Die Pipeline SHALL jede ihrer Prüfungen auf macOS und auf Windows ausführen: Debug-Build mit Sanitizern, alle Teststufen und Testabdeckung.
+
+#### Scenario: Beide Betriebssysteme
+- **WHEN** die Pipeline startet
+- **THEN** laufen alle Prüfungen auf macOS und auf Windows
+
+#### Scenario: Fehler auf nur einem Betriebssystem
+- **WHEN** eine Prüfung nur auf einem der beiden Betriebssysteme fehlschlägt
+- **THEN** wird die Pipeline rot
+- **AND** die Prüfungen auf dem anderen Betriebssystem laufen trotzdem zu Ende
 
 ### Requirement: Debug-Build mit Sanitizern
 Die Pipeline SHALL das Projekt als Debug-Build mit AddressSanitizer und UndefinedBehaviorSanitizer bauen.

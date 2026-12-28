@@ -27,8 +27,8 @@ Bei der Pipeline übernimmt ein bewusst ausgelöster Fehler in einem Wegwerf-Bra
 
 ## 4. Pipeline
 
-- [ ] 4.1 Workflow mit den Auslösern Push und Pull Request und dem Debug-Build mit Sanitizern anlegen (→ „Auslöser der Pipeline“). Fertig: ein Push startet einen grünen Lauf.
-- [ ] 4.2 Schritte für Unit-, Integrations- und End-to-End-Tests ergänzen (→ „Alle Teststufen laufen“, „Vollständige Regressionstests“). Fertig: alle drei Schritte erscheinen im Protokoll.
+- [ ] 4.1 Workflow mit den Auslösern Push und Pull Request und dem Debug-Build mit Sanitizern auf macOS und Windows anlegen (→ „Auslöser der Pipeline“, „Prüfung auf macOS und Windows“). Fertig: ein Push startet einen grünen Lauf auf beiden Systemen.
+- [ ] 4.2 Schritte für Unit-, Integrations- und End-to-End-Tests ergänzen (→ „Alle Teststufen laufen“, „Vollständige Regressionstests“). Fertig: alle drei Schritte erscheinen auf beiden Systemen im Protokoll.
 - [ ] 4.3 Roten Fall auslösen: einen fehlschlagenden Test in einen Wegwerf-Branch pushen. Fertig: Lauf ist rot.
 - [ ] 4.4 Prüfen, dass kein Schritt einen Lasttest startet (→ „Pipeline ohne Lasttest“). Fertig: Regel steht als Kommentar im Workflow.
 
@@ -36,7 +36,7 @@ Bei der Pipeline übernimmt ein bewusst ausgelöster Fehler in einem Wegwerf-Bra
 
 - [ ] 5.1 Abdeckung lokal messen (→ „Testabdeckung der Programmlogik“). Fertig: Bericht nennt einen Prozentwert für die Programmlogik.
 - [ ] 5.2 Roten Fall auslösen: ungetestete Funktion in einem Wegwerf-Branch (→ „Abdeckung zu niedrig“). Fertig: Messung liegt unter 80 %.
-- [ ] 5.3 Grenze von 80 % in die Pipeline einbauen. Fertig: Wegwerf-Branch rot, Feature-Branch grün.
+- [ ] 5.3 Grenze von 80 % in die Pipeline einbauen. Fertig: auf beiden Systemen Wegwerf-Branch rot, Feature-Branch grün.
 
 ## 6. Branch-Schutz
 

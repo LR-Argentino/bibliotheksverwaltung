@@ -15,7 +15,7 @@ Motivation: siehe proposal.md, „Why“. Stand im Repo:
 
 **Goals:** Eine Pipeline, die lokal mit denselben CMake-Schritten nachvollziehbar ist und ab dem ersten Produktivcode greift.
 
-**Non-Goals:** Paketierung, Release-Builds in der CI, Prüfung auf weiteren Betriebssystemen.
+**Non-Goals:** Paketierung, Release-Builds in der CI, Prüfung auf anderen Betriebssystemen als macOS und Windows.
 
 ## Decisions
 
@@ -25,6 +25,8 @@ Motivation: siehe proposal.md, „Why“. Stand im Repo:
 
 **Sanitizer über eine CMake-Option**, die Compile- und Link-Flags gemeinsam setzt. Lokal bleibt sie abschaltbar. Alternative: Flags nur im Workflow. Verworfen, weil CI-Fehler dann lokal schwer nachzustellen sind.
 
+**macOS und Windows mit denselben Prüfungen.** Ein Job läuft per Matrix auf beiden Systemen, jeweils mit Sanitizern, allen Teststufen und Abdeckung. Unter Windows kommen Clang, Qt und CMake aus MSYS2 (Umgebung `CLANG64`), damit dieselben Sanitizer-Flags und `llvm-cov` nutzbar sind. Alternative: MSVC. Verworfen, weil UndefinedBehaviorSanitizer dort fehlt.
+
 **End-to-End-Tests ohne Bildschirm** über Qts Plattform `offscreen`. Alternative: virtueller Bildschirmserver. Verworfen, weil dafür ein weiteres Werkzeug nötig wäre.
 
 **Lasttest** wird nicht als CTest-Test der drei Stufen registriert. Die Pipeline kann ihn dadurch nicht versehentlich starten.
@@ -32,16 +34,17 @@ Motivation: siehe proposal.md, „Why“. Stand im Repo:
 ## Risks / Trade-offs
 
 - [`cmake_minimum_required` 4.0 ist neuer als manche vorinstallierte CMake-Version auf CI-Servern] → Version im Workflow ausgeben und bei Bedarf CMake dort installieren.
+- [Sanitizer sind mit MSYS2 `CLANG64` in diesem Projekt noch nicht erprobt] → im ersten Windows-Lauf (Task 4.1) prüfen. Scheitert es, OE-1.1 neu entscheiden, statt Prüfungen still wegzulassen.
 - [Sanitizer melden Funde innerhalb von Qt] → zuerst prüfen, ob der eigene Code die Ursache ist. Ausnahmen nur gezielt und begründet.
 - [Die Stufen Integration und End-to-End sind in diesem Schritt fast leer, die Pipeline ist also trivial grün] → rote Fälle einmal bewusst auslösen (siehe tasks.md).
 
 ## Offene Entscheidungen
 
-Stand 25.12.2026: Alle Empfehlungen sind bestätigt.
+Stand 25.12.2026: Alle Empfehlungen sind bestätigt. OE-1.1 am 28.12.2026 um Windows erweitert.
 
 | Nr. | Frage | Entscheidung |
 |---|---|---|
-| OE-1.1 | Auf welchem Betriebssystem läuft die CI (macOS oder Ubuntu), und wie kommt Qt dorthin? | macOS mit Homebrew-Qt, weil es der Entwicklungsumgebung entspricht |
+| OE-1.1 | Auf welchem Betriebssystem läuft die CI und wie kommt Qt dorthin? | macOS mit Homebrew-Qt und Windows mit Qt aus MSYS2 (`CLANG64`), weil das Programm auf beiden Systemen laufen soll. Beide mit Sanitizern, allen Tests und Abdeckung |
 | OE-1.2 | Womit wird die Abdeckung gemessen? Das Konzept nennt kein Werkzeug. | `llvm-cov`, gehört zur Clang-Toolchain, also kein Zusatzwerkzeug |
 | OE-1.3 | Worauf beziehen sich die 80 %: Zeilen oder Zweige, und was zählt als „Programmlogik“? | Zeilenabdeckung über `core/` |
 | OE-1.4 | Gilt die Merge-Sperre auch für dich als Administrator, und braucht ein Pull Request eine Freigabe? | Gilt auch für Administratoren, keine Freigabe nötig (eigene Pull Requests lassen sich nicht selbst freigeben) |

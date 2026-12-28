@@ -10,7 +10,7 @@ Das CMake-Gerüst steht, aber nichts prüft Änderungen automatisch: Es gibt kei
 
 - Die vorhandenen Targets `bib_core` und `bibliotheksverwaltung` (App) werden als Vertrag festgehalten.
 - Zum GoogleTest-Programm `core_tests` kommt ein Testprogramm mit Qt Test.
-- Neue GitHub-Actions-Pipeline bei jedem Push und jedem Pull Request: Debug-Build mit AddressSanitizer und UndefinedBehaviorSanitizer, Unit-, Integrations- und End-to-End-Tests, Messung der Testabdeckung (mindestens 80 %).
+- Neue GitHub-Actions-Pipeline bei jedem Push und jedem Pull Request, auf macOS und Windows mit denselben Prüfungen: Debug-Build mit AddressSanitizer und UndefinedBehaviorSanitizer, Unit-, Integrations- und End-to-End-Tests, Messung der Testabdeckung (mindestens 80 %).
 - Branch-Schutz für `master`: Merge nur, wenn alles grün ist.
 
 **Ausdrücklich nicht enthalten:**

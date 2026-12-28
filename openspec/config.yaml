@@ -16,8 +16,9 @@ context: |
 
   Technik:
   - Sprache: C++20
+  - Zielsysteme: macOS und Windows
   - Build: CMake, entwickelt in CLion auf macOS
-  - Oberfläche: Qt 6 Widgets (lokal Homebrew-Qt)
+  - Oberfläche: Qt 6 Widgets (lokal Homebrew-Qt, in der CI unter Windows Qt aus MSYS2 CLANG64)
   - Tests: GoogleTest per FetchContent (Version wie im Repo) für Unit- und Integrationstests, Qt Test für End-to-End-Tests
   - Versionierung: Git und GitHub, CI mit GitHub Actions
   - Diagramme mit Excalidraw (nicht Teil des Codes)

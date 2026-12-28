@@ -22,6 +22,13 @@ if(BIB_ENABLE_SANITIZERS)
     )
 endif()
 
+option(BIB_ENABLE_COVERAGE "Enable Clang source-based code coverage" OFF)
+
+if(BIB_ENABLE_COVERAGE)
+    add_compile_options(-fprofile-instr-generate -fcoverage-mapping)
+    add_link_options(-fprofile-instr-generate)
+endif()
+
 add_subdirectory(core)
 add_subdirectory(app)
 add_subdirectory(tests)

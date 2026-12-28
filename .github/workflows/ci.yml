@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Unter diesem Namen erscheint die Prüfung im Pull Request und in der Branch-Schutzregel.
+    name: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      # Beide Systeme laufen immer zu Ende, auch wenn eines fehlschlägt.
+      fail-fast: false
+      matrix:
+        os: [ macos-latest, windows-latest ]
+        include:
+          - os: macos-latest
+            shell: bash
+          - os: windows-latest
+            shell: 'msys2 {0}'
+
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+
+    # Regel: Der Lasttest läuft NICHT in der CI, weil die Laufzeiten auf CI-Servern schwanken.
+    # Deshalb startet jeder Testschritt nur Tests mit dem Label seiner Stufe (ctest -L),
+    # und der Lasttest bekommt keines dieser Labels.
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Qt (macOS)
+        if: runner.os == 'macOS'
+        run: brew install qtbase
+
+      - name: Install toolchain and Qt (Windows)
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: CLANG64
+          update: true
+          pacboy: >-
+            clang:p
+            compiler-rt:p
+            llvm-tools:p
+            cmake:p
+            ninja:p
+            qt6-base:p
+
+      - name: Show versions
+        run: |
+          cmake --version
+          clang++ --version
+
+      - name: Configure (Debug, sanitizers, coverage)
+        run: >
+          cmake -S . -B build -G Ninja
+          -DCMAKE_BUILD_TYPE=Debug
+          -DCMAKE_CXX_COMPILER=clang++
+          -DBIB_ENABLE_SANITIZERS=ON
+          -DBIB_ENABLE_COVERAGE=ON
+
+      - name: Build
+        run: cmake --build build
+
+      - name: Unit tests
+        run: ctest --test-dir build -L '^unit$' --no-tests=error --output-on-failure
+
+      # Bis Schritt 5 des Projektplans gibt es noch keine Integrationstests.
+      # Mit dem ersten Integrationstest auf --no-tests=error umstellen.
+      - name: Integration tests
+        run: ctest --test-dir build -L '^integration$' --no-tests=ignore --output-on-failure
+
+      - name: End-to-end tests
+        run: ctest --test-dir build -L '^e2e$' --no-tests=error --output-on-failure
+
+      - name: Coverage of core/ (at least 80 %)
+        run: bash scripts/coverage.sh build 80
