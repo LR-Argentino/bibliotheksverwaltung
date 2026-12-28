@@ -16,8 +16,9 @@ context: |
 
   Technik:
   - Sprache: C++20
+  - Zielsysteme: macOS und Windows
   - Build: CMake, entwickelt in CLion auf macOS
-  - Oberfläche: Qt 6 Widgets (lokal Homebrew-Qt)
+  - Oberfläche: Qt 6 Widgets (lokal Homebrew-Qt, in der CI unter Windows Qt aus MSYS2 CLANG64)
   - Tests: GoogleTest per FetchContent (Version wie im Repo) für Unit- und Integrationstests, Qt Test für End-to-End-Tests
   - Versionierung: Git und GitHub, CI mit GitHub Actions
   - Diagramme mit Excalidraw (nicht Teil des Codes)
@@ -54,7 +55,8 @@ rules:
     - "Testgetrieben: Vor jedem Implementierungs-Task steht der Task „Test schreiben“."
     - "Jeder Task verweist auf sein Requirement oder Szenario."
     - "Kein fertiger Code in tasks.md, höchstens Signaturen."
-    - "Bei /opsx:apply erklärt die KI den Task, schlägt Testfälle vor und prüft meinen Code (Review). Sie schreibt Produktivcode nur, wenn ich ausdrücklich darum bitte, und erklärt ihn dann Zeile für Zeile."
+    - "Jeder Task, der ein neues Konzept einführt, nennt es in einer Zeile „Konzepte: …“, damit es vor der Umsetzung gelernt werden kann."
+    - "Bei /opsx:apply erklärt die KI zuerst die nötigen Konzepte mit Quellen und prüft das Verständnis. Dann erklärt sie den Task, schlägt Testfälle vor und prüft meinen Code (Review). Sie schreibt Produktivcode nur, wenn ich ausdrücklich darum bitte, und erklärt ihn dann Zeile für Zeile."
     - "Wird ein Fehler gefunden, entsteht zuerst ein Test, der ihn nachweist, dann die Behebung."
 
 # Wird von /opsx:apply bei jedem Aufruf gelesen (rules gelten nur beim Erstellen der Artefakte).
@@ -62,6 +64,10 @@ operations:
   apply:
     guidance:
       - "Lernmodus: Der Nutzer schreibt den Code selbst. Die KI erklärt den Task, schlägt Testfälle vor und prüft den Code (Review)."
+      - "Konzept vor Code: Zu Beginn jedes Tasks nennt die KI die Konzepte, die der Nutzer dafür verstehen muss, und erklärt jedes kurz: was es ist, warum es hier gebraucht wird, welche Alternative es gäbe."
+      - "Quellen: Zu jedem neuen Konzept schickt die KI 1–3 Quellen als Link, mit Angabe des relevanten Abschnitts und was daraus zu lernen ist. Offizielle Dokumentation zuerst (z. B. cppreference, C++ Core Guidelines, Qt-, CMake-, GoogleTest-, GitHub-Dokumentation). Die KI prüft vorher, dass die Links existieren und zum Thema passen, und erfindet keine Quellen."
+      - "Verständnis prüfen: Danach stellt die KI 2–3 kurze Verständnisfragen und wartet auf die Antworten. Umsetzungsschritte und Testfälle folgen erst, wenn das Konzept sitzt oder der Nutzer ausdrücklich weitergehen will. Bei Lücken erklärt sie es anders, statt die Lösung vorzugeben."
+      - "Bereits verstandene Konzepte werden nicht erneut abgefragt, ein kurzer Verweis genügt."
       - "Die KI schreibt Produktivcode nur, wenn der Nutzer ausdrücklich darum bittet, und erklärt ihn dann Zeile für Zeile."
       - "Immer nur einen Task bearbeiten, danach anhalten und auf den Nutzer warten."
       - "Testgetrieben: Vor jeder Implementierung steht der Test."

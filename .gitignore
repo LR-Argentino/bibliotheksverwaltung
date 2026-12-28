@@ -142,7 +142,6 @@ ui_*.h
 *.qmlc
 *.jsc
 Makefile*
-*build-*
 *.qm
 *.prl
 
@@ -184,3 +183,5 @@ CMakeUserPresets.json
 
 # serena
 .serena/
+
+.DS_Store

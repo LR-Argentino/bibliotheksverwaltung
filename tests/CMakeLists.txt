@@ -7,9 +7,25 @@
   set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
   FetchContent_MakeAvailable(googletest)
 
-  add_executable(core_tests
-          VersionTest.cpp
+  find_package(Qt6
+          REQUIRED COMPONENTS
+          Test
+          Widgets
   )
+
+  add_executable(core_tests
+          unit/VersionTest.cpp
+  )
+
+  add_executable(e2e_tests
+    e2e/EmptyWindowTest.cpp
+  )
+
+  set_target_properties(e2e_tests
+          PROPERTIES
+          AUTOMOC ON
+  )
+
 
   target_link_libraries(core_tests
           PRIVATE
@@ -17,5 +33,23 @@
           GTest::gtest_main
   )
 
+  target_link_libraries(e2e_tests
+          PRIVATE
+          Qt6::Test
+          Qt6::Widgets
+  )
+
   include(GoogleTest)
-  gtest_discover_tests(core_tests)
+
+  # TODO: Teststufen: unit, integration, e2e. Spätere integration_tests bekommen das Label "integration".
+  gtest_discover_tests(core_tests
+          PROPERTIES
+          LABELS "unit"
+  )
+
+  add_test(NAME EmptyWindowTest COMMAND e2e_tests)
+
+  set_tests_properties(EmptyWindowTest PROPERTIES
+          LABELS "e2e"
+          ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+  )
