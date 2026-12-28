@@ -21,9 +21,9 @@ Bei der Pipeline übernimmt ein bewusst ausgelöster Fehler in einem Wegwerf-Bra
 
 ## 3. Sanitizer
 
-- [ ] 3.1 Test schreiben: vorübergehend je ein Test mit ungültigem Speicherzugriff und mit undefiniertem Verhalten (→ „Speicherfehler“, „Undefiniertes Verhalten“). Fertig: beide Fehler bleiben ohne Sanitizer unbemerkt.
-- [ ] 3.2 CMake-Option für AddressSanitizer und UndefinedBehaviorSanitizer ergänzen (→ „Debug-Build mit Sanitizern“). Fertig: beide Fehler werden gemeldet, der Testlauf bricht ab.
-- [ ] 3.3 Fehlertests wieder entfernen. Fertig: alle Tests grün mit aktivierten Sanitizern.
+- [x] 3.1 Test schreiben: vorübergehend je ein Test mit ungültigem Speicherzugriff und mit undefiniertem Verhalten (→ „Speicherfehler“, „Undefiniertes Verhalten“). Fertig: beide Fehler bleiben ohne Sanitizer unbemerkt.
+- [x] 3.2 CMake-Option für AddressSanitizer und UndefinedBehaviorSanitizer ergänzen (→ „Debug-Build mit Sanitizern“). Fertig: beide Fehler werden gemeldet, der Testlauf bricht ab.
+- [x] 3.3 Fehlertests wieder entfernen. Fertig: alle Tests grün mit aktivierten Sanitizern.
 
 ## 4. Pipeline
 

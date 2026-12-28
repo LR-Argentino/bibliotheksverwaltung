@@ -43,7 +43,8 @@
 
   # TODO: Teststufen: unit, integration, e2e. Spätere integration_tests bekommen das Label "integration".
   gtest_discover_tests(core_tests
-          PROPERTIES LABELS "unit"
+          PROPERTIES
+          LABELS "unit"
   )
 
   add_test(NAME EmptyWindowTest COMMAND e2e_tests)
