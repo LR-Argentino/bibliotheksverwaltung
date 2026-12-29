@@ -26,9 +26,9 @@
 - [x] 4.1 `CLAUDE.md` anpassen: Befehle, Pfade in Architektur und Konventionen, `BIB_BUILD_TESTS`, Tabelle der Abweichungen und Hinweis zur Umstellung entfernen. Fertig: jeder Befehl läuft wie beschrieben, keine alten Pfade mehr.
 - [x] 4.2 Zeile „Ordner“ in `openspec/config.yaml` anpassen und PFL sowie C++ Core Guidelines als verbindlich nennen. Fertig: `openspec validate --all` ohne Fehler.
 - [x] 4.3 Pfade in den offenen Änderungen `add-domain-validation-storage`, `add-library-services` und `add-desktop-ui` anpassen, auch in OE-4.11 von `add-desktop-ui`. Bereits erledigte Tasks bleiben unverändert. Fertig: Suche nach `core/include`, `core/src` und `app/src` zeigt nur neue Pfade oder erledigte Tasks.
-- [ ] 4.4 In CLion die Build-Ordner der CMake-Profile auf `build/clion-debug` und `build/debug-sanitizer` stellen, dann die alten Ordner `cmake-build-*` löschen. Fertig: CLion baut und startet die Tests, im Hauptordner liegt kein `cmake-build-*` mehr.
+- [x] 4.4 In CLion die Build-Ordner der CMake-Profile auf `build/clion-debug` und `build/debug-sanitizer` stellen, dann die alten Ordner `cmake-build-*` löschen. Fertig: CLion baut und startet die Tests, im Hauptordner liegt kein `cmake-build-*` mehr.
 
 ## 5. Abschluss
 
 - [x] 5.1 Hauptordner prüfen (→ „Hauptordner“). Fertig: `git ls-tree -d --name-only HEAD` zeigt nur die in der Spec genannten Ordner.
-- [ ] 5.2 Pull Request öffnen. Fertig: alle Prüfungen auf macOS und Windows grün, Abdeckung jeweils mindestens 80 %, verschobene Quelldateien erscheinen als umbenannt.
+- [x] 5.2 Pull Request öffnen. Fertig: alle Prüfungen auf macOS und Windows grün, Abdeckung jeweils mindestens 80 %, verschobene Quelldateien erscheinen als umbenannt.
