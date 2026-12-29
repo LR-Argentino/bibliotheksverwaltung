@@ -1,13 +1,16 @@
 add_library(bib_core
         STATIC
-        src/Version.cpp
         src/Book.cpp
+        src/DailyReport.cpp
         src/Member.cpp
         include/bib/Book.hpp
+        include/bib/BookInput.hpp
         include/bib/BookStatus.hpp
+        include/bib/DailyReport.hpp
         include/bib/ErrorCode.hpp
         include/bib/FieldError.hpp
         include/bib/Member.hpp
+        include/bib/MemberInput.hpp
         include/bib/Result.hpp
         include/bib/Transaction.hpp
         include/bib/TransactionType.hpp

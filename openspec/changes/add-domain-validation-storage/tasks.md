@@ -17,9 +17,9 @@
 - [x] 2.4 `Member`, `TransactionType` und `Transaction` anlegen. Fertig: grün.
 - [x] 2.5 Test schreiben: Erfolg und Fehler von `Result<T>`, `value()` nur bei `Ok` gesetzt, Liste der Fehlercodes (→ „Ergebnis einer Operation“, „Fehlercodes“). Fertig: rot.
 - [x] 2.6 `ErrorCode`, `FieldError` und `Result<T>` anlegen. Fertig: grün.
-- [ ] 2.7 Test schreiben: `BookInput`, `MemberInput` ohne ID-Feld, `DailyReport` mit Anzahlen aus der Liste (→ „Eingabestrukturen“, „Struktur des Tagesberichts“, input-validation „IDs nicht eingebbar“). Fertig: rot.
-- [ ] 2.8 `BookInput`, `MemberInput` und `DailyReport` anlegen. Fertig: grün.
-- [ ] 2.9 Version-Platzhalter samt Test und Bezug in `app/src/main.cpp` entfernen. Fertig: Suche nach `Version.hpp` ohne Treffer, App startet, Tests grün.
+- [x] 2.7 Test schreiben: `BookInput`, `MemberInput` ohne ID-Feld, `DailyReport` mit Anzahlen aus der Liste (→ „Eingabestrukturen“, „Struktur des Tagesberichts“, input-validation „IDs nicht eingebbar“). Fertig: rot.
+- [x] 2.8 `BookInput`, `MemberInput` und `DailyReport` anlegen. Fertig: grün.
+- [x] 2.9 Version-Platzhalter samt Test und Bezug in `app/src/main.cpp` entfernen. Fertig: Suche nach `Version.hpp` ohne Treffer, App startet, Tests grün.
 
 ## 3. Suchschlüssel und ID-Format (domain-model)
 

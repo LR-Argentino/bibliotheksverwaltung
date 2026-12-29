@@ -14,12 +14,13 @@
   )
 
   add_executable(core_tests
-          unit/VersionTest.cpp
           unit/BookTest.cpp
           unit/MemberTest.cpp
           unit/TransactionTest.cpp
           unit/ErrorCodeTest.cpp
           unit/ResultTest.cpp
+          unit/InputTest.cpp
+          unit/DailyReportTest.cpp
   )
 
   add_executable(e2e_tests
