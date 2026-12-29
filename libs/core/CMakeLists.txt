@@ -1,8 +1,8 @@
 add_library(bib_core
         STATIC
-        src/Book.cpp
-        src/DailyReport.cpp
-        src/Member.cpp
+        src/bib/Book.cpp
+        src/bib/DailyReport.cpp
+        src/bib/Member.cpp
         include/bib/Book.hpp
         include/bib/BookInput.hpp
         include/bib/BookStatus.hpp
@@ -19,4 +19,6 @@ add_library(bib_core
 target_include_directories(bib_core
         PUBLIC
         include
+        PRIVATE
+        src
 )
