@@ -50,3 +50,39 @@ TEST(BookTest, StaysAvailableWhenLentToZero) {
     EXPECT_EQ(book.borrowerId(), 0);
     EXPECT_TRUE(book.isAvailable());
 }
+
+TEST(BookTest, HasSearchKeyWhenCreated) {
+    const bib::Book book(1, "9783161484100", "Der Process", "Franz Kafka", 1925);
+
+    EXPECT_EQ(book.searchKey(), "der process\nfranz kafka\n9783161484100");
+}
+
+TEST(BookTest, EditChangesAllFields) {
+    bib::Book book(1, "9783161484100", "Der Process", "Franz Kafka", 1925);
+
+    book.edit("080442957X", "ÄRGER im Büro", "Erika Mustermann", 2001);
+
+    EXPECT_EQ(book.id(), 1);
+    EXPECT_EQ(book.isbn(), "080442957X");
+    EXPECT_EQ(book.title(), "ÄRGER im Büro");
+    EXPECT_EQ(book.author(), "Erika Mustermann");
+    EXPECT_EQ(book.year(), 2001);
+}
+
+TEST(BookTest, EditUpdatesSearchKey) {
+    bib::Book book(1, "9783161484100", "Der Process", "Franz Kafka", 1925);
+
+    book.edit("080442957X", "ÄRGER im Büro", "Erika Mustermann", 2001);
+
+    EXPECT_EQ(book.searchKey(), "ärger im büro\nerika mustermann\n080442957x");
+}
+
+TEST(BookTest, EditKeepsBorrower) {
+    bib::Book book(1, "9783161484100", "Der Process", "Franz Kafka", 1925);
+    book.lendTo(42);
+
+    book.edit("080442957X", "ÄRGER im Büro", "Erika Mustermann", 2001);
+
+    EXPECT_EQ(book.borrowerId(), 42);
+    EXPECT_FALSE(book.isAvailable());
+}

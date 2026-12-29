@@ -21,9 +21,11 @@ namespace bib {
         uint16_t year() const;
         BookStatus status() const;
         uint32_t borrowerId() const;
+        const std::string& searchKey() const;
 
         bool isAvailable() const;
 
+        void edit(std::string isbn, std::string title, std::string author, uint16_t year);
         void lendTo(uint32_t memberId);
         void markReturned();
 
@@ -34,6 +36,7 @@ namespace bib {
         std::string author_;
         uint16_t year_;
         uint32_t borrowerId_ = 0;
+        std::string searchKey_;
     };
 }
 

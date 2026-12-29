@@ -30,7 +30,7 @@ Layout decisions, with reasons in the `adopt-pitchfork-layout` OpenSpec change:
 
 ## Commands
 
-Requires CMake ≥ 4.0, Ninja, Clang and Qt 6 (`brew install qtbase`). Configuring downloads GoogleTest, unless the tests are turned off with `-DBIB_BUILD_TESTS=OFF`.
+Requires CMake ≥ 4.0, Ninja, Clang and Qt 6 (`brew install qtbase`). Configuring downloads utf8proc and GoogleTest; `-DBIB_BUILD_TESTS=OFF` skips GoogleTest.
 
 ```bash
 # Configure as in CI (Debug, ASan + UBSan, coverage)
@@ -66,7 +66,7 @@ So far only the domain types exist in `libs/core/`, and `libs/app/` is an empty 
 - Repositories use `std::vector` sorted by ID with binary search; `std::map` and `std::unordered_map` were deliberately rejected.
 - Field rules (non-empty title, ISBN check digit, ...) belong only in `Validator`, not in constructors. `BookInput` and `MemberInput` hold raw, unchecked text.
 - `Book` status is derived from `borrowerId` (0 = available), never stored separately.
-- No additional third-party libraries (CRC32, for example, is hand-written).
+- Third-party libraries are allowed. Prefer a suitable existing library over hand-written code and record the choice in the relevant `design.md`. `bib_core` still must not depend on Qt.
 
 ## OpenSpec workflow
 

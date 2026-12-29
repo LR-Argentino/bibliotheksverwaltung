@@ -13,12 +13,16 @@ namespace bib {
         const std::string& firstName() const;
         const std::string& lastName() const;
         const std::string& email() const;
+        const std::string& searchKey() const;
+
+        void edit(std::string firstName, std::string lastName, std::string email);
 
     private:
         uint32_t id_;
         std::string firstName_;
         std::string lastName_;
         std::string email_;
+        std::string searchKey_;
     };
 }
 

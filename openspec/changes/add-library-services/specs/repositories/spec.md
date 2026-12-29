@@ -64,7 +64,7 @@ Vorgänge SHALL nur angehängt und nie geändert werden. Sie sind dadurch automa
 - **THEN** erhält er den Zeitpunkt des letzten Vorgangs, die Sortierung bleibt erhalten
 
 ### Requirement: Textsuche
-Die Textsuche SHALL als linearer Teilwortvergleich über `searchKey` erfolgen, O(n·m). Groß- und Kleinschreibung MUST egal sein. Umlaute werden gesondert umgewandelt, weil `std::tolower` UTF-8 nicht kann.
+Die Textsuche SHALL als linearer Teilwortvergleich über `searchKey` erfolgen, O(n·m). Der Suchbegriff MUST vor dem Vergleich in dieselbe Suchform wie `searchKey` umgewandelt werden (→ domain-model, „Suchform eines Textes“). Groß- und Kleinschreibung MUST egal sein.
 
 #### Scenario: Groß- und Kleinschreibung
 - **WHEN** nach „tolk“ gesucht wird
@@ -73,6 +73,10 @@ Die Textsuche SHALL als linearer Teilwortvergleich über `searchKey` erfolgen, O
 #### Scenario: Umlaute
 - **WHEN** nach „äpfel“ gesucht wird
 - **THEN** wird „ÄPFEL“ gefunden
+
+#### Scenario: Eszett
+- **WHEN** nach „strasse“ gesucht wird
+- **THEN** wird „Straße“ gefunden
 
 ### Requirement: Durchsuchte Felder
 Die Suche SHALL Datensätze direkt über ihre ID finden und Textfelder nach Teilbegriffen durchsuchen: bei Büchern Titel, Autor, ISBN und Buch-ID, bei Personen Name, Ausweis-Nr. und E-Mail.
