@@ -32,7 +32,7 @@ Keine.
 
 ## Impact
 
-- Neue Dateien in `app/src/`, Änderungen an `app/src/main.cpp` und `app/CMakeLists.txt`
+- Neue Dateien in `libs/app/src/bib/app/`, Änderungen an `libs/app/src/bib/app/main.cpp` und `libs/app/CMakeLists.txt`
 - Tests in `tests/` mit Qt Test
 - Setzt `add-library-services` voraus
 - Keine neuen Abhängigkeiten
