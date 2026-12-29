@@ -2,7 +2,7 @@
 
 ## Context
 
-Motivation: siehe proposal.md, „Why“. `app/` enthält bisher nur `main.cpp` mit einem leeren `QMainWindow`. Aus Schritt 3 steht `LibraryService` als einzige Schnittstelle zur Anwendungslogik bereit.
+Motivation: siehe proposal.md, „Why“. `libs/app/` enthält bisher nur `main.cpp` mit einem leeren `QMainWindow`. Aus Schritt 3 steht `LibraryService` als einzige Schnittstelle zur Anwendungslogik bereit.
 
 ## Goals / Non-Goals
 
@@ -12,7 +12,7 @@ Motivation: siehe proposal.md, „Why“. `app/` enthält bisher nur `main.cpp` 
 
 ## Decisions
 
-**Umwandlung zwischen `std::string` und `QString` an einer Stelle in `app/`**, immer als UTF-8. So bleibt `bib_core` frei von Qt und Umlaute gehen nicht verloren.
+**Umwandlung zwischen `std::string` und `QString` an einer Stelle in `libs/app/`**, immer als UTF-8. So bleibt `bib_core` frei von Qt und Umlaute gehen nicht verloren.
 
 **Ansichten in einem `QStackedWidget`.** `showView(view)` wechselt nur die sichtbare Seite, Eingaben bleiben beim Wechsel erhalten. Alternative: Ansichten jeweils neu erzeugen. Verworfen, weil Suchbegriff und Auswahl verloren gingen.
 
@@ -45,7 +45,7 @@ Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Ausnahme: die Textvorschlä
 | OE-4.8 | Was zeigt die Statusleiste, bevor je gespeichert wurde? | „Noch nicht gespeichert“ |
 | OE-4.9 | Das Mockup nutzt die Schrift Inter. Mitliefern oder Systemschrift? | Systemschrift, keine zusätzliche Datei |
 | OE-4.10 | Regel „erst der Test“: Womit wird die Oberfläche in diesem Schritt getestet? Das Konzept sieht Qt Test nur für End-to-End-Tests vor. | Qt Test im Programm `e2e_tests`, E1–E13 folgen in Schritt 5 |
-| OE-4.11 | Wie erreichen die Tests die Fensterklassen? Eine App lässt sich nicht als Bibliothek einbinden. | Quellen aus `app/src/` zusätzlich in das Testprogramm übersetzen, kein weiteres Target |
+| OE-4.11 | Wie erreichen die Tests die Fensterklassen? Eine App lässt sich nicht als Bibliothek einbinden. | Quellen aus `libs/app/src/bib/app/` zusätzlich in das Testprogramm übersetzen, kein weiteres Target |
 
 ### Vorschlag, noch nicht bestätigt
 

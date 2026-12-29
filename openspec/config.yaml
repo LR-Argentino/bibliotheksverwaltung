@@ -31,7 +31,11 @@ context: |
   - LibraryService ist die einzige Schnittstelle der Oberfläche zur Anwendungslogik, mit einer Funktion je Anwendungsfall.
   - Jede Operation liefert Result<T>.
 
-  Ordner: core/ (bib_core), app/ (Qt-Programm), tests/. Der Version-Platzhalter wird entfernt, sobald echter Code existiert.
+  Verbindliche Standards:
+  - Pitchfork Layout (PFL) für Ordner und Dateien: https://joholl.github.io/pitchfork-website/#intro
+  - C++ Core Guidelines für C++-Code: https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines
+
+  Ordner: libs/core/ (bib_core), libs/app/ (Qt-Programm), tests/, tools/ (Skripte), build/ (Build-Ergebnisse, nicht in Git). Pfade unter include/ und src/ folgen dem Namespace. Der Version-Platzhalter wird entfernt, sobald echter Code existiert.
 
   Arbeitsablauf:
   - Jede Änderung in einem eigenen Feature-Branch, nur per Pull Request in master.

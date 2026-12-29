@@ -79,5 +79,5 @@ jobs:
       - name: End-to-end tests
         run: ctest --test-dir build -L '^e2e$' --no-tests=error --output-on-failure
 
-      - name: Coverage of core/ (at least 80 %)
-        run: bash scripts/coverage.sh build 80
+      - name: Coverage of libs/core/ (at least 80 %)
+        run: bash tools/coverage.sh build 80

@@ -29,6 +29,11 @@ if(BIB_ENABLE_COVERAGE)
     add_link_options(-fprofile-instr-generate)
 endif()
 
-add_subdirectory(core)
-add_subdirectory(app)
-add_subdirectory(tests)
+add_subdirectory(libs/core)
+add_subdirectory(libs/app)
+
+option(BIB_BUILD_TESTS "Build the test programs" ${PROJECT_IS_TOP_LEVEL})
+
+if(BIB_BUILD_TESTS)
+    add_subdirectory(tests)
+endif()

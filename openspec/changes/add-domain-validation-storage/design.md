@@ -2,7 +2,7 @@
 
 ## Context
 
-Motivation: siehe proposal.md, „Why“. `core/` enthält bisher nur den Version-Platzhalter. Konventionen aus dem Repo: Header flach in `core/include/bib/`, Quellen in `core/src/`, Namespace `bib`, Dateien in PascalCase, Tests als `<Name>Test.cpp`, Einrückung 4 Leerzeichen.
+Motivation: siehe proposal.md, „Why“. `libs/core/` enthält bisher nur den Version-Platzhalter. Konventionen aus dem Repo: Header in `libs/core/include/bib/`, Quellen in `libs/core/src/bib/`, Namespace `bib`, Dateien in PascalCase, Tests als `<Name>Test.cpp`, Einrückung 4 Leerzeichen.
 
 ## Goals / Non-Goals
 

@@ -34,6 +34,6 @@ Datensätze, Eingabeprüfung und Speicher existieren, aber noch keine Anwendungs
 
 ## Impact
 
-- Neue Dateien in `core/include/bib/`, `core/src/` und `tests/`
+- Neue Dateien in `libs/core/include/bib/`, `libs/core/src/bib/` und `tests/`
 - Setzt `add-domain-validation-storage` voraus
 - Keine neuen Abhängigkeiten

@@ -36,6 +36,6 @@ Keine.
 
 ## Impact
 
-- Neue Dateien in `core/include/bib/`, `core/src/` und `tests/unit/`
-- Entfernt: `Version.hpp`, `Version.cpp`, `tests/unit/VersionTest.cpp`. `app/src/main.cpp` verliert den Bezug auf `bib::version()`.
+- Neue Dateien in `libs/core/include/bib/`, `libs/core/src/bib/` und `tests/unit/`
+- Entfernt: `Version.hpp`, `Version.cpp`, `tests/unit/VersionTest.cpp`. `libs/app/src/bib/app/main.cpp` verliert den Bezug auf `bib::version()`.
 - Keine neuen Abhängigkeiten
