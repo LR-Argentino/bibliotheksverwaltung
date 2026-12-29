@@ -1,0 +1,11 @@
+#ifndef BIBLIOTHEKSVERWALTUNG_TRANSACTIONTYPE_HPP
+#define BIBLIOTHEKSVERWALTUNG_TRANSACTIONTYPE_HPP
+
+namespace bib {
+    enum class TransactionType {
+        Lend,
+        Return
+    };
+}
+
+#endif //BIBLIOTHEKSVERWALTUNG_TRANSACTIONTYPE_HPP

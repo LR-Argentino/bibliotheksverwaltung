@@ -18,11 +18,11 @@ Vor jeder Prüfung SHALL das System Leerzeichen am Anfang und Ende sowie Steuerz
 - **THEN** ist er nach der Bereinigung leer und das Ergebnis ist `InvalidInput`
 
 ### Requirement: Validator sammelt alle Feldfehler
-Der `Validator` SHALL `validateBook(input)`, `validateMember(input)`, `isValidIsbn(isbn)` und `isValidEmail(email)` anbieten. Er MUST alle Feldfehler in `fieldErrors` sammeln, damit die Oberfläche sie gleichzeitig anzeigen kann.
+Der `Validator` SHALL `validateBook(input)`, `validateMember(input)`, `isValidIsbn(isbn)` und `isValidEmail(email)` anbieten. Er MUST alle Feldfehler in `fieldErrors()` sammeln, damit die Oberfläche sie gleichzeitig anzeigen kann.
 
 #### Scenario: Mehrere fehlerhafte Felder
 - **WHEN** mehrere Felder gleichzeitig fehlerhaft sind
-- **THEN** stehen alle Feldfehler in `fieldErrors`
+- **THEN** stehen alle Feldfehler in `fieldErrors()`
 
 ### Requirement: Titel prüfen
 Der Titel MUST nicht leer sein und SHALL höchstens 200 Zeichen haben. Bei allen Höchstlängen zählen Unicode-Zeichen, nicht Bytes.
@@ -169,6 +169,32 @@ Für `InvalidInput` SHALL das System am Feld die festgelegten Meldungen wörtlic
 - **WHEN** „A-0042“ als Buch-ID eingegeben wird
 - **THEN** lautet die Meldung „‚A-0042‘ ist eine Ausweis-Nr. Bitte geben Sie eine Buch-ID ein (B-…).“
 
+#### Scenario: Weitere Feldmeldungen
+- **WHEN** einer der Fälle aus der folgenden Tabelle eintritt
+- **THEN** lautet die Meldung wörtlich wie in der Tabelle, Werte in ‚…‘ stehen für die Eingabe
+
+| Fall | Meldung |
+|---|---|
+| Autor leer | „Bitte geben Sie einen Autor ein.“ |
+| ISBN leer | „Bitte geben Sie eine ISBN ein.“ |
+| Erscheinungsjahr leer | „Bitte geben Sie ein Erscheinungsjahr ein.“ |
+| Vorname leer | „Bitte geben Sie einen Vornamen ein.“ |
+| Nachname leer | „Bitte geben Sie einen Nachnamen ein.“ |
+| E-Mail leer | „Bitte geben Sie eine E-Mail-Adresse ein.“ |
+| Titel zu lang | „Der Titel darf höchstens 200 Zeichen haben.“ |
+| Autor zu lang | „Der Autor darf höchstens 100 Zeichen haben.“ |
+| Vorname zu lang | „Der Vorname darf höchstens 100 Zeichen haben.“ |
+| Nachname zu lang | „Der Nachname darf höchstens 100 Zeichen haben.“ |
+| E-Mail zu lang | „Die E-Mail-Adresse darf höchstens 254 Zeichen haben.“ |
+| ISBN mit unzulässigem Zeichen oder „X“ an falscher Stelle | „Die ISBN darf nur Ziffern und Bindestriche enthalten, ein ‚X‘ nur als letzte Stelle einer ISBN-10.“ |
+| Buch-ID leer | „Bitte geben Sie eine Buch-ID ein (B-…).“ |
+| Ausweis-Nr. leer | „Bitte geben Sie eine Ausweis-Nr. ein (A-…).“ |
+| Buch-ID im Feld Ausweis-Nr. | „‚B-01042‘ ist eine Buch-ID. Bitte geben Sie eine Ausweis-Nr. ein (A-…).“ |
+| Buch-ID keine gültige Zahl oder 0 | „‚B-12x‘ ist keine gültige Buch-ID. Bitte prüfen Sie die Eingabe, z. B. B-01042.“ |
+| Ausweis-Nr. keine gültige Zahl oder 0 | „‚A-12x‘ ist keine gültige Ausweis-Nr. Bitte prüfen Sie die Eingabe, z. B. A-0042.“ |
+| Datum ungültig | „Bitte geben Sie ein gültiges Datum ein.“ |
+| Suchbegriff zu lang | „Der Suchbegriff darf höchstens 100 Zeichen haben.“ |
+
 ### Requirement: Meldungen zu Dateifehlern
 Für `StorageError` und `CorruptFile` SHALL das System die festgelegten Meldungen wörtlich liefern, mit dem Namen der betroffenen Datei.
 
@@ -179,3 +205,7 @@ Für `StorageError` und `CorruptFile` SHALL das System die festgelegten Meldunge
 #### Scenario: Datei beschädigt
 - **WHEN** `ausleihende.dat` beim Start beschädigt ist
 - **THEN** lautet die Meldung für den Dialog beim Start „Die Datei ausleihende.dat ist beschädigt oder hat ein unbekanntes Format. Das Programm wird beendet, die Datei bleibt unverändert.“
+
+#### Scenario: Unbekannte Formatversion
+- **WHEN** `buecher.dat` beim Start die unbekannte Formatversion 2 hat
+- **THEN** folgt auf die Meldung zur beschädigten Datei der Satz „Die Datei hat die Formatversion 2, unterstützt wird Version 1.“

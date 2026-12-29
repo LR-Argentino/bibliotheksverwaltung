@@ -8,11 +8,12 @@ Anwendungslogik und Oberfläche brauchen eine geprüfte Grundlage: feste Datens�
 
 ## What Changes
 
-- Datensätze `Book`, `Member`, `Transaction` und Hilfsstrukturen `BookInput`, `MemberInput`, `Result<T>`, `FieldError`, `ErrorCode`, `DailyReport`
+- Datensätze `Book`, `Member`, `Transaction` und Hilfstypen `BookInput`, `MemberInput`, `Result<T>`, `FieldError`, `ErrorCode`, `DailyReport`
 - `IdFormat` für die Anzeige und das Einlesen von Buch-ID und Ausweis-Nr.
 - `Validator` mit Bereinigung, Feldregeln und den Meldungen für `InvalidInput`
 - `IStorage` mit `BinaryStorage`, `BinaryReader`, `BinaryWriter`, `MemoryStorage` und einer Testvariante mit Schreibfehlern
 - Meldungen für `StorageError` und `CorruptFile`
+- Speicherung mit gleichem Dateiformat und gleichem Fehlerverhalten auf macOS und Windows
 - Der Version-Platzhalter entfällt, weil jetzt echter Code existiert.
 
 **Ausdrücklich nicht enthalten:**
@@ -35,6 +36,6 @@ Keine.
 
 ## Impact
 
-- Neue Dateien in `core/include/bib/`, `core/src/` und `tests/`
-- Entfernt: `Version.hpp`, `Version.cpp`, `VersionTest.cpp`, `VersionTest.h`. `app/src/main.cpp` verliert den Bezug auf `bib::version()`.
+- Neue Dateien in `core/include/bib/`, `core/src/` und `tests/unit/`
+- Entfernt: `Version.hpp`, `Version.cpp`, `tests/unit/VersionTest.cpp`. `app/src/main.cpp` verliert den Bezug auf `bib::version()`.
 - Keine neuen Abhängigkeiten

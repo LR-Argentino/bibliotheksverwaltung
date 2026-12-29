@@ -14,11 +14,15 @@ Speichert Bücher, Ausleihende und Vorgänge absturzsicher in drei Binärdateien
 - **THEN** arbeitet er ohne Änderung mit `BinaryStorage` und mit `MemoryStorage`
 
 ### Requirement: Drei Binärdateien
-`BinaryStorage` SHALL `IStorage` mit den Dateien `buecher.dat`, `ausleihende.dat` und `vorgaenge.dat` im Ordner `daten/` umsetzen. Der Ordner wird übergeben und beim ersten Speichern angelegt. Es bietet dafür `readHeader(file)` und `writeAtomic(path, data)`.
+`BinaryStorage` SHALL `IStorage` mit den Dateien `buecher.dat`, `ausleihende.dat` und `vorgaenge.dat` im Ordner `daten/` umsetzen. Der Ordner wird als `std::filesystem::path` übergeben und beim ersten Speichern angelegt. Es bietet dafür `readHeader(file)` und `writeAtomic(path, data)`.
 
 #### Scenario: Eine Datei je Datenspeicher
 - **WHEN** Bücher, Personen und Vorgänge gespeichert werden
 - **THEN** liegen sie in `daten/buecher.dat`, `daten/ausleihende.dat` und `daten/vorgaenge.dat`
+
+#### Scenario: Ordner mit Umlauten
+- **WHEN** der Pfad des übergebenen Ordners Umlaute enthält, z. B. „Jürgen“
+- **THEN** gelingen Speichern und Laden auf macOS und Windows
 
 ### Requirement: Lesen und Schreiben von Werten
 `BinaryReader` SHALL `readU32()` und `readString()`, `BinaryWriter` SHALL `writeU32(value)` und `writeString(text)` anbieten.
@@ -85,6 +89,10 @@ Ein Text SHALL als Länge in Byte (`uint32_t`) gefolgt von den UTF-8-Bytes ohne 
 - **WHEN** der Text „Ä“ geschrieben wird
 - **THEN** stehen in der Datei die Länge 2 und danach die zwei UTF-8-Bytes
 
+#### Scenario: Gleiche Bytes auf beiden Systemen
+- **WHEN** ein Text mit einer Länge von 10 Byte unter macOS und unter Windows in eine Datei geschrieben wird
+- **THEN** steht die Länge jeweils als `0A 00 00 00` in der Datei, ohne zusätzliches Byte
+
 ### Requirement: Laden beim Start
 Beim Start SHALL das System alle drei Dateien in den Arbeitsspeicher laden. Fehlt eine Datei, MUST der Bestand leer sein und kein Fehler entstehen.
 
@@ -120,3 +128,7 @@ Schlägt das Speichern fehl, MUST das Ergebnis `StorageError` sein und der Inhal
 #### Scenario: Schreibgeschützte Zieldatei
 - **WHEN** die vorhandene Datei schreibgeschützt ist
 - **THEN** ist das Ergebnis `StorageError` und die Datei wird nicht ersetzt
+
+#### Scenario: Ersetzen nicht möglich
+- **WHEN** die temporäre Datei geschrieben ist, die alte Datei aber nicht ersetzt werden kann
+- **THEN** ist das Ergebnis `StorageError`, die alte Datei ist unverändert und die temporäre Datei ist entfernt
