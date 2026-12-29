@@ -1,6 +1,16 @@
 add_library(bib_core
         STATIC
         src/Version.cpp
+        src/Book.cpp
+        src/Member.cpp
+        include/bib/Book.hpp
+        include/bib/BookStatus.hpp
+        include/bib/ErrorCode.hpp
+        include/bib/FieldError.hpp
+        include/bib/Member.hpp
+        include/bib/Result.hpp
+        include/bib/Transaction.hpp
+        include/bib/TransactionType.hpp
 )
 
 target_include_directories(bib_core

@@ -12,7 +12,21 @@ Motivation: siehe proposal.md, „Why“. `core/` enthält bisher nur den Versio
 
 ## Decisions
 
-**Einfache Strukturen statt Klassenhierarchie.** `Book`, `Member` und `Transaction` sind Datensätze ohne gemeinsame Basisklasse, weil sie kein gemeinsames Verhalten haben.
+**Keine Klassenhierarchie.** `Book`, `Member` und `Transaction` haben keine gemeinsame Basisklasse, weil sie kein gemeinsames Verhalten haben.
+
+**`class` bei Invariante, sonst `struct`** (C++ Core Guidelines, C.2). Klassen haben private Felder und Lesefunktionen mit dem Namen des Felds, z. B. `title()`.
+
+| Typ | Art | Grund |
+|---|---|---|
+| `Book` | `class` | `borrowerId` ändert sich nur über `lendTo` und `markReturned`, `status()` wird daraus berechnet, `searchKey` passt zu Titel, Autor und ISBN |
+| `Member` | `class` | `searchKey` passt zu Vorname, Nachname und E-Mail |
+| `Result<T>` | `class` | `value` ist genau dann gesetzt, wenn `code` gleich `Ok` ist |
+| `DailyReport` | `class` | die Anzahlen passen zur Liste der Vorgänge |
+| `Transaction` | `struct` | Felder hängen nicht voneinander ab |
+| `BookInput`, `MemberInput` | `struct` | rohe, ungeprüfte Texte |
+| `FieldError` | `struct` | zwei unabhängige Texte |
+
+Feldregeln wie „Titel nicht leer“ prüft weiterhin nur der `Validator`: Er sammelt alle Fehler und kennt das aktuelle Jahr. Alternative: Prüfung im Konstruktor. Verworfen, weil dieselben Regeln dann doppelt vorhanden wären.
 
 **`std::vector` je Datenspeicher.** Eine Datei wird als Ganzes gelesen und geschrieben: Laden und Speichern sind O(n), das Anhängen beim Laden O(1) amortisiert. Die Dateien liegen nach ID sortiert vor, damit später die binäre Suche in O(log n) möglich ist. `std::map` und `std::unordered_map` sind laut Konzept verworfen.
 
@@ -26,63 +40,42 @@ Motivation: siehe proposal.md, „Why“. `core/` enthält bisher nur den Versio
 
 **Prüfreihenfolge beim Laden:** Kennung, Version, Prüfsumme, dann Datensätze mit Prüfung jeder Textlänge gegen die restlichen Bytes. Eine unbekannte Version wird so erkannt, bevor ihr Aufbau falsch gedeutet wird. Vor dem Anlegen von Speicher wird jede Länge geprüft.
 
-**Absturzsicheres Ersetzen:** Die temporäre Datei liegt im selben Ordner, danach folgt `std::filesystem::rename`. Innerhalb eines Dateisystems ersetzt das die alte Datei in einem Schritt.
+**Absturzsicheres Ersetzen:** Die temporäre Datei liegt im selben Ordner, danach folgt `std::filesystem::rename`. Innerhalb eines Dateisystems ersetzt das die alte Datei in einem Schritt. Vor dem Umbenennen sind alle Dateien geschlossen. Jeder Fehler beim Umbenennen wird zu `StorageError`, die temporäre Datei wird dann entfernt.
+
+**Pfade als `std::filesystem::path`:** `BinaryStorage` erhält den Ordner in diesem Typ, die App wandelt den Qt-Pfad direkt um. Alternative: `std::string`. Verworfen, weil Umlaute im Benutzernamen unter Windows sonst falsch gedeutet werden können.
+
+**Dateien immer binär öffnen** (`std::ios::binary`), beim Lesen und beim Schreiben. So sind die Dateien auf macOS und Windows Byte für Byte gleich.
 
 **Version-Platzhalter entfernen:** erst nachdem die erste echte Quelle in `bib_core` liegt, sonst hätte das Target keine Quellen.
 
 ## Risks / Trade-offs
 
 - [Jedes Speichern schreibt die ganze Datei, O(n)] → bei der erwarteten Menge vertretbar, Nachweis im Lasttest (Schritt 5).
-- [Gültige Prüfsumme, aber widersprüchlicher Inhalt, z. B. Status passt nicht zu `borrowerId`] → das Konzept verlangt dafür keine Prüfung. Nur selbst geschriebene Dateien haben eine gültige Prüfsumme.
+- [Gültige Prüfsumme, aber widersprüchlicher Inhalt, z. B. Status passt nicht zu `borrowerId`] → das Konzept verlangt dafür keine Prüfung. Beim Laden zählt `borrowerId`, `Book` leitet den Status daraus ab. Nur selbst geschriebene Dateien haben eine gültige Prüfsumme.
 - [macOS kann Umlaute zerlegt liefern (Buchstabe + Trema)] → solche Texte bleiben beim Speichern gleich, können aber die Suche verfehlen.
+
+- [Ohne `std::ios::binary` schreibt Windows das Byte 10 als zwei Bytes, die Datei wäre beschädigt] → eigener Test mit einem Text von 10 Byte Länge.
+- [Windows kann eine Datei meist nicht ersetzen, solange sie ein anderes Programm geöffnet hat, z. B. ein Virenscanner] → Ergebnis `StorageError`, die alte Datei bleibt erhalten.
+- [`std::chrono::current_zone()` fehlt in der Standardbibliothek von Apple Clang] → das aktuelle Jahr in Ortszeit (OE-2.6) auf anderem Weg bestimmen, auf beiden Systemen getestet.
 
 ## Offene Entscheidungen
 
-Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Ausnahme: die Textvorschläge am Ende dieses Abschnitts.
+Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Am 28.12.2026 Meldungstexte bestätigt (OE-2.3, OE-2.10) und für Windows ergänzt: OE-2.9 entschieden, OE-2.11 neu begründet.
 
 | Nr. | Frage | Entscheidung |
 |---|---|---|
-| OE-2.1 | `Result<T>` soll die Felder `code` und `message` und zugleich Funktionen `code()` und `message()` haben. In C++ geht das unter gleichem Namen nicht. | Die beiden Felder heißen `code_` und `message_` und sind privat, Funktionen wie im Konzept |
+| OE-2.1 | `Result<T>` soll die Felder `code` und `message` und zugleich Funktionen `code()` und `message()` haben. In C++ geht das unter gleichem Namen nicht. | Alle Felder sind privat und enden auf `_`, gelesen wird über Funktionen: `code()` und `message()` wie im Konzept, dazu `value()` und `fieldErrors()` |
 | OE-2.2 | Die nächste freie ID steht im Dateikopf, `saveBooks(list)` erhält aber nur die Liste. Wie kommt sie in den Speicher und zurück? | Zusätzlicher Parameter `nextId` beim Speichern, `loadAll()` liefert sie mit. Das weicht von der Signatur im Konzept ab. |
-| OE-2.3 | Meldungstexte fehlen für: leere Felder außer Titel, zu lange Texte, „X“ an falscher Stelle, falsches Präfix im Feld Ausweis-Nr., ungültige oder 0 als ID, ungültiges Datum, zu langer Suchbegriff. | Siehe Textvorschläge unten, noch nicht bestätigt |
+| OE-2.3 | Meldungstexte fehlen für: leere Felder außer Titel, zu lange Texte, „X“ an falscher Stelle, falsches Präfix im Feld Ausweis-Nr., ungültige oder 0 als ID, ungültiges Datum, zu langer Suchbegriff. | Texte bestätigt, siehe `input-validation`, „Feldmeldungen“ |
 | OE-2.4 | Zählt „Zeichen“ bei Höchstlängen Unicode-Zeichen oder Bytes? „Ä“ hat in UTF-8 zwei Bytes. | Unicode-Zeichen (Codepoints) |
 | OE-2.5 | Welche Funktion prüft Datum und Suchbegriff? Der `Validator` hat laut Konzept keine dafür. | Prüfung in `LibraryService` (Schritt 3), Regel bleibt hier festgelegt |
 | OE-2.6 | Woher kennt der `Validator` das aktuelle Jahr, damit Grenzwerte dauerhaft testbar sind, und in welcher Zeitzone? | `Validator` erhält beim Erzeugen eine Uhr (dieselbe wie `LibraryService`, OE-3.11), Ortszeit. Die Signaturen bleiben wie im Konzept. |
 | OE-2.7 | Welche Buchstaben werden neben A–Z für `searchKey` umgewandelt: nur Ä, Ö, Ü oder auch É, Å usw.? | Ä, Ö, Ü |
 | OE-2.8 | Trennzeichen zwischen den Teilen von `searchKey`? Ohne Trennung findet die Suche Treffer über Feldgrenzen hinweg. | Zeilenumbruch, kommt nach der Bereinigung in keinem Feld vor |
-| OE-2.9 | Wo liegt `daten/`? Ein per Finder gestartetes Bundle hat „/“ als Arbeitsordner, ein relativer Pfad scheitert dort. Wer legt den Ordner an? | Ordner wird `BinaryStorage` übergeben und beim ersten Speichern angelegt. Ort: siehe Vorschlag unten, noch nicht bestätigt |
-| OE-2.10 | I6 verlangt bei unbekannter Version einen Hinweis auf die Version, der feste Text zu `CorruptFile` enthält keinen. | Text um einen Satz ergänzen, siehe Textvorschläge unten, noch nicht bestätigt |
-| OE-2.11 | I8 erwartet bei schreibgeschützter Datei `StorageError`. Beim Ersetzen per Umbenennen zählt unter macOS aber das Recht am Ordner, das Speichern würde gelingen. | Schreibrecht der Zieldatei vor dem Ersetzen prüfen |
+| OE-2.9 | Wo liegt `daten/`? Ein per Finder gestartetes Bundle hat „/“ als Arbeitsordner, ein relativer Pfad scheitert dort. Wer legt den Ordner an? | Ordner wird `BinaryStorage` übergeben und beim ersten Speichern angelegt. Ort: `AppLocalDataLocation` von Qt, Unterordner `daten/`. macOS: `~/Library/Application Support/Bibliotheksverwaltung/daten/`, Windows: `C:\Users\<Name>\AppData\Local\Bibliotheksverwaltung\daten\`. Der Ordner ist für den Benutzer beschreibbar, der Programmordner ist es nicht sicher. |
+| OE-2.10 | I6 verlangt bei unbekannter Version einen Hinweis auf die Version, der feste Text zu `CorruptFile` enthält keinen. | Text um einen Satz zur Version ergänzt, siehe `input-validation`, „Meldungen zu Dateifehlern“ |
+| OE-2.11 | I8 erwartet bei schreibgeschützter Datei `StorageError`. Beim Ersetzen per Umbenennen zählt unter macOS aber das Recht am Ordner, das Speichern würde gelingen. Windows verweigert es dagegen. | Schreibrecht der Zieldatei vor dem Ersetzen prüfen, damit beide Systeme `StorageError` liefern |
 | OE-2.12 | Woher kommt der Speicherzeitpunkt nach einem Neustart (E11)? Er steht nicht im Dateiformat. | Änderungszeit der Dateien, die jüngste zählt |
 | OE-2.13 | Name der Testvariante von `IStorage`, die Schreibfehler simuliert? | `FailingStorage` |
 | OE-2.14 | Wird ein kleines „x“ als Prüfziffer einer ISBN-10 akzeptiert? | Ja, gespeichert wird „X“ |
 | OE-2.15 | Anzeige von IDs mit mehr Stellen (ab 100000 bzw. 10000)? | 5 bzw. 4 Ziffern als Mindestbreite |
-
-### Vorschläge, noch nicht bestätigt
-
-Nach der Bestätigung wandern die Texte in die Specs. Werte in ‚…‘ sowie Dateiname und Versionsnummer sind Platzhalter.
-
-| Fall | Text |
-|---|---|
-| Autor leer | „Bitte geben Sie einen Autor ein.“ |
-| ISBN leer | „Bitte geben Sie eine ISBN ein.“ |
-| Erscheinungsjahr leer | „Bitte geben Sie ein Erscheinungsjahr ein.“ |
-| Vorname leer | „Bitte geben Sie einen Vornamen ein.“ |
-| Nachname leer | „Bitte geben Sie einen Nachnamen ein.“ |
-| E-Mail leer | „Bitte geben Sie eine E-Mail-Adresse ein.“ |
-| Titel zu lang | „Der Titel darf höchstens 200 Zeichen haben.“ |
-| Autor zu lang | „Der Autor darf höchstens 100 Zeichen haben.“ |
-| Vorname zu lang | „Der Vorname darf höchstens 100 Zeichen haben.“ |
-| Nachname zu lang | „Der Nachname darf höchstens 100 Zeichen haben.“ |
-| E-Mail zu lang | „Die E-Mail-Adresse darf höchstens 254 Zeichen haben.“ |
-| ISBN mit unzulässigem Zeichen oder „X“ an falscher Stelle | „Die ISBN darf nur Ziffern und Bindestriche enthalten, ein ‚X‘ nur als letzte Stelle einer ISBN-10.“ |
-| Buch-ID leer | „Bitte geben Sie eine Buch-ID ein (B-…).“ |
-| Ausweis-Nr. leer | „Bitte geben Sie eine Ausweis-Nr. ein (A-…).“ |
-| Buch-ID im Feld Ausweis-Nr. | „‚B-01042‘ ist eine Buch-ID. Bitte geben Sie eine Ausweis-Nr. ein (A-…).“ |
-| Buch-ID keine gültige Zahl oder 0 | „‚B-12x‘ ist keine gültige Buch-ID. Bitte prüfen Sie die Eingabe, z. B. B-01042.“ |
-| Ausweis-Nr. keine gültige Zahl oder 0 | „‚A-12x‘ ist keine gültige Ausweis-Nr. Bitte prüfen Sie die Eingabe, z. B. A-0042.“ |
-| Datum ungültig | „Bitte geben Sie ein gültiges Datum ein.“ |
-| Suchbegriff zu lang | „Der Suchbegriff darf höchstens 100 Zeichen haben.“ |
-| Unbekannte Formatversion (OE-2.10), angehängt an den festen Text | „Die Datei hat die Formatversion 2, unterstützt wird Version 1.“ |
-
-**Ort von `daten/` (OE-2.9):** im Ordner für Programmdaten des Benutzers, unter macOS `~/Library/Application Support/Bibliotheksverwaltung/daten/`. Der Ordner ist immer beschreibbar. Neben dem Programm ist das nicht sicher, weil macOS aus dem Internet geladene Programme an einem schreibgeschützten Ort starten kann. Die App ermittelt den Pfad über Qt und übergibt ihn an `bib_core`.

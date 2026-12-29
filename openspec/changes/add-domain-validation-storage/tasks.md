@@ -6,18 +6,18 @@
 
 ## 1. Vorbereitung
 
-- [ ] 1.1 Vorschläge am Ende von design.md bestätigen oder ändern (OE-2.3, OE-2.9, OE-2.10) und in die Specs übernehmen. Fertig: kein Vorschlag mehr offen.
-- [ ] 1.2 Feature-Branch `add-domain-validation-storage` anlegen. Fertig: `git branch --show-current` zeigt ihn.
+- [x] 1.1 Vorschläge am Ende von design.md bestätigen oder ändern (OE-2.3, OE-2.10) und in die Specs übernehmen. Fertig: kein Vorschlag mehr offen.
+- [x] 1.2 Feature-Branch `add-domain-validation-storage` anlegen. Fertig: `git branch --show-current` zeigt ihn.
 
 ## 2. Datensätze und Hilfsstrukturen (domain-model)
 
-- [ ] 2.1 Test schreiben: Felder und `isAvailable()` von `Book` (→ „Datensatz Book“, „Ausleihstatus“). Fertig: rot.
-- [ ] 2.2 `BookStatus` und `Book` anlegen. Fertig: grün.
-- [ ] 2.3 Test schreiben: Felder von `Member` und `Transaction`, Kopien im Vorgang (→ „Datensatz Member“, „Datensatz Transaction“, „Kopien im Vorgang“). Fertig: rot.
-- [ ] 2.4 `Member`, `TransactionType` und `Transaction` anlegen. Fertig: grün.
-- [ ] 2.5 Test schreiben: Erfolg und Fehler von `Result<T>`, Liste der Fehlercodes (→ „Ergebnis einer Operation“, „Fehlercodes“). Fertig: rot.
-- [ ] 2.6 `ErrorCode`, `FieldError` und `Result<T>` anlegen. Fertig: grün.
-- [ ] 2.7 Test schreiben: `BookInput`, `MemberInput` ohne ID-Feld, `DailyReport` (→ „Eingabestrukturen“, „Struktur des Tagesberichts“, input-validation „IDs nicht eingebbar“). Fertig: rot.
+- [x] 2.1 Test schreiben: Lesefunktionen (noch ohne `searchKey`), `isAvailable()`, `lendTo(memberId)` und `markReturned()` von `Book` (→ „Datensatz Book“, „Ausleihstatus“). Fertig: rot.
+- [x] 2.2 `BookStatus` und `Book` anlegen. Fertig: grün.
+- [x] 2.3 Test schreiben: Lesefunktionen von `Member` (noch ohne `searchKey`), Felder von `Transaction`, Kopien im Vorgang (→ „Datensatz Member“, „Datensatz Transaction“, „Kopien im Vorgang“). Fertig: rot.
+- [x] 2.4 `Member`, `TransactionType` und `Transaction` anlegen. Fertig: grün.
+- [x] 2.5 Test schreiben: Erfolg und Fehler von `Result<T>`, `value()` nur bei `Ok` gesetzt, Liste der Fehlercodes (→ „Ergebnis einer Operation“, „Fehlercodes“). Fertig: rot.
+- [x] 2.6 `ErrorCode`, `FieldError` und `Result<T>` anlegen. Fertig: grün.
+- [ ] 2.7 Test schreiben: `BookInput`, `MemberInput` ohne ID-Feld, `DailyReport` mit Anzahlen aus der Liste (→ „Eingabestrukturen“, „Struktur des Tagesberichts“, input-validation „IDs nicht eingebbar“). Fertig: rot.
 - [ ] 2.8 `BookInput`, `MemberInput` und `DailyReport` anlegen. Fertig: grün.
 - [ ] 2.9 Version-Platzhalter samt Test und Bezug in `app/src/main.cpp` entfernen. Fertig: Suche nach `Version.hpp` ohne Treffer, App startet, Tests grün.
 
@@ -53,7 +53,7 @@
 
 - [ ] 5.1 Test schreiben: Zahl als Little-Endian, feste Breiten (→ „Zahl schreiben und lesen“, „Kodierung der Zahlen“). Fertig: rot.
 - [ ] 5.2 Zahlen in `BinaryWriter` und `BinaryReader` umsetzen. Fertig: grün.
-- [ ] 5.3 Test schreiben: leerer Text, Umlaute, Länge in Byte, zu große Längenangabe (→ „Lesen und Schreiben von Werten“, „Kodierung der Texte“). Fertig: rot.
+- [ ] 5.3 Test schreiben: leerer Text, Umlaute, Länge in Byte, Text mit 10 Byte in einer echten Datei, zu große Längenangabe (→ „Lesen und Schreiben von Werten“, „Kodierung der Texte“, „Gleiche Bytes auf beiden Systemen“). Fertig: rot.
 - [ ] 5.4 `writeString(text)` und `readString()` umsetzen. Fertig: grün, auch mit Sanitizern.
 - [ ] 5.5 Test schreiben: CRC32 von „123456789“ (→ „Prüfsumme“). Fertig: rot.
 - [ ] 5.6 CRC32 umsetzen. Fertig: grün.
@@ -66,13 +66,13 @@
 - [ ] 6.4 Kopf schreiben und `readHeader(file)` umsetzen. Fertig: grün.
 - [ ] 6.5 Test schreiben: Feldreihenfolge von Büchern, Personen und Vorgängen ohne `searchKey` (→ „Datensätze in der Datei“). Fertig: rot.
 - [ ] 6.6 Datensätze schreiben und lesen, `searchKey` beim Laden erzeugen (→ „Suchschlüssel nach dem Laden“). Fertig: grün.
-- [ ] 6.7 Test schreiben: erfolgreiches Speichern mit Speicherzeitpunkt, Schreiben nicht möglich, schreibgeschützte Datei (→ „Absturzsicheres Speichern“, „Fehler beim Speichern“). Fertig: rot.
+- [ ] 6.7 Test schreiben: erfolgreiches Speichern mit Speicherzeitpunkt, Schreiben nicht möglich, schreibgeschützte Datei, Ersetzen nicht möglich (→ „Absturzsicheres Speichern“, „Fehler beim Speichern“). „Schreiben nicht möglich“ löst ein Ordner an der Stelle der temporären Datei aus, „Ersetzen nicht möglich“ ein nicht leerer Ordner an der Stelle der Zieldatei. Schreibgeschützte Ordner taugen nicht, weil Windows den Schreibschutz bei Ordnern ignoriert. Fertig: rot.
 - [ ] 6.8 `writeAtomic(path, data)` und die drei Speicherfunktionen umsetzen. Fertig: grün.
-- [ ] 6.9 Test schreiben: alle Dateien vorhanden, Datei fehlt (→ „Laden beim Start“, „Drei Binärdateien“). Fertig: rot.
+- [ ] 6.9 Test schreiben: alle Dateien vorhanden, Datei fehlt, Ordner mit Umlauten (→ „Laden beim Start“, „Drei Binärdateien“). Fertig: rot.
 - [ ] 6.10 `loadAll()` umsetzen. Fertig: grün.
 - [ ] 6.11 Test schreiben: falsche Kennung, Version, Textlänge und Prüfsumme (→ „Prüfung beim Laden“). Fertig: rot.
 - [ ] 6.12 Prüfungen beim Laden umsetzen. Fertig: grün, Dateien unverändert.
 
 ## 7. Abschluss
 
-- [ ] 7.1 Pull Request öffnen. Fertig: alle Prüfungen grün, Abdeckung mindestens 80 %.
+- [ ] 7.1 Pull Request öffnen. Fertig: alle Prüfungen auf macOS und Windows grün, Abdeckung jeweils mindestens 80 %.
