@@ -33,15 +33,15 @@ Das CMake-Projekt SHALL Testprogramme mit GoogleTest und mit Qt Test bereitstell
 - **THEN** laufen die Tests mit GoogleTest und die Tests mit Qt Test
 
 ### Requirement: Auslöser der Pipeline
-Die GitHub-Actions-Pipeline SHALL bei jedem Push und bei jedem Pull Request laufen.
+Die GitHub-Actions-Pipeline SHALL bei jedem Push laufen. Für Pull Requests MUST NOT ein zusätzlicher Lauf starten, dort gilt das Ergebnis des Push-Laufs zum selben Commit.
 
 #### Scenario: Push
 - **WHEN** ein Commit auf einen beliebigen Branch gepusht wird
 - **THEN** startet die Pipeline
 
 #### Scenario: Pull Request
-- **WHEN** ein Pull Request geöffnet oder aktualisiert wird
-- **THEN** startet die Pipeline
+- **WHEN** ein Pull Request für einen bereits gepushten Commit geöffnet wird
+- **THEN** startet kein weiterer Lauf, und der Pull Request zeigt die Prüfungen des Push-Laufs
 
 ### Requirement: Prüfung auf macOS und Windows
 Die Pipeline SHALL jede ihrer Prüfungen auf macOS und auf Windows ausführen: Debug-Build mit Sanitizern, alle Teststufen und Testabdeckung.
