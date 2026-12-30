@@ -1,4 +1,5 @@
-find_package(Qt6 REQUIRED COMPONENTS Widgets)
+# Mindestens 6.12.1: Ältere Versionen haben bekannte Sicherheitslücken (u. a. CVE-2026-141946).
+find_package(Qt6 6.12.1 REQUIRED COMPONENTS Widgets)
 qt_standard_project_setup()
 
 qt_add_executable(bibliotheksverwaltung
