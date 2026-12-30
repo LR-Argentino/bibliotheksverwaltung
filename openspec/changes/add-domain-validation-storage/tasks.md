@@ -28,10 +28,10 @@
 - [x] 3.3 Umwandlung in die Suchform mit utf8proc umsetzen. Fertig: grün, auch mit Sanitizern.
 - [x] 3.4 Test schreiben: `searchKey` für Buch und Person nach dem Anlegen und nach `edit(…)` (→ „Buch ändern“, „Person ändern“, „Suchschlüssel eines Buchs“, „Suchschlüssel einer Person“). Fertig: rot.
 - [x] 3.5 `edit(…)` und Erzeugung von `searchKey` in `Book` und `Member` umsetzen. Fertig: grün.
-- [ ] 3.6 Test schreiben: `formatBookId(1042)`, `formatMemberId(42)` (→ „IDs formatieren“, „Buch-ID“, „Ausweis-Nr.“). Fertig: rot.
-- [ ] 3.7 `formatBookId(id)` und `formatMemberId(id)` umsetzen. Fertig: grün.
-- [ ] 3.8 Test schreiben: gültige Schreibweisen, falsches Präfix, „B-“, „B-12x“, ID 0 (→ „IDs einlesen“, input-validation „ID-Eingaben prüfen“). Fertig: rot.
-- [ ] 3.9 `parseBookId(text)` und `parseMemberId(text)` umsetzen. Fertig: grün.
+- [x] 3.6 Test schreiben: `formatBookId(1042)`, `formatMemberId(42)` (→ „IDs formatieren“, „Buch-ID“, „Ausweis-Nr.“). Fertig: rot.
+- [x] 3.7 `formatBookId(id)` und `formatMemberId(id)` umsetzen. Fertig: grün.
+- [x] 3.8 Test schreiben: gültige Schreibweisen, falsches Präfix, „B-“, „B-12x“, ID 0 (→ „IDs einlesen“, input-validation „ID-Eingaben prüfen“). Fertig: rot.
+- [x] 3.9 `parseBookId(text)` und `parseMemberId(text)` umsetzen. Fertig: grün.
 
 ## 4. Eingabeprüfung (input-validation)
 

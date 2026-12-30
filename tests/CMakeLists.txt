@@ -22,6 +22,7 @@
           unit/InputTest.cpp
           unit/DailyReportTest.cpp
           unit/SearchFormTest.cpp
+          unit/IdFormatTest.cpp
   )
 
   add_executable(e2e_tests

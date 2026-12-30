@@ -11,7 +11,7 @@
 namespace bib {
     namespace {
         std::string makeSearchKey(const std::string& title, const std::string& author, const std::string& isbn) {
-            return toSearchForm(title) + '\n' + toSearchForm(author) + '\n' + toSearchForm(isbn);
+            return toSearchForm(title) + searchKeySeparator + toSearchForm(author) + searchKeySeparator + toSearchForm(isbn);
         }
     }
 
@@ -32,7 +32,7 @@ namespace bib {
     uint32_t Book::borrowerId() const { return borrowerId_; }
     const std::string& Book::searchKey() const { return searchKey_; }
 
-    bool Book::isAvailable() const { return borrowerId_ == 0; }
+    bool Book::isAvailable() const { return borrowerId_ == noId; }
 
     void Book::edit(std::string isbn, std::string title, std::string author, uint16_t year) {
         // Zuerst erzeugen: Scheitert das, ist das Buch noch unverändert.
@@ -50,6 +50,6 @@ namespace bib {
     }
 
     void Book::markReturned() {
-        borrowerId_ = 0;
+        borrowerId_ = noId;
     }
 }

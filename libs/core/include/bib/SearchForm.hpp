@@ -9,6 +9,9 @@
 #include <string_view>
 
 namespace bib {
+    // Trennt die Teile eines Suchschlüssels, damit die Suche nichts über Feldgrenzen hinweg findet.
+    inline constexpr char searchKeySeparator = '\n';
+
     std::string toSearchForm(std::string_view text);
 }
 

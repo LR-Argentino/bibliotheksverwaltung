@@ -8,6 +8,7 @@
 #include <string>
 
 #include "bib/BookStatus.hpp"
+#include "bib/Id.hpp"
 
 namespace bib {
     class Book {
@@ -35,7 +36,7 @@ namespace bib {
         std::string title_;
         std::string author_;
         uint16_t year_;
-        uint32_t borrowerId_ = 0;
+        uint32_t borrowerId_ = noId;
         std::string searchKey_;
     };
 }

@@ -24,6 +24,9 @@ add_library(bib_core
         include/bib/TransactionType.hpp
         include/bib/SearchForm.hpp
         src/bib/SearchForm.cpp
+        include/bib/Id.hpp
+        include/bib/IdFormat.hpp
+        src/bib/IdFormat.cpp
 )
 
 target_include_directories(bib_core
