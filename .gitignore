@@ -184,5 +184,5 @@ CMakeUserPresets.json
 
 # serena
 .serena/
-
+.idea/
 .DS_Store
