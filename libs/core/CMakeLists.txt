@@ -27,6 +27,13 @@ add_library(bib_core
         include/bib/Id.hpp
         include/bib/IdFormat.hpp
         src/bib/IdFormat.cpp
+        include/bib/InputCleaning.hpp
+        src/bib/InputCleaning.cpp
+        include/bib/Messages.hpp
+        src/bib/Messages.cpp
+        include/bib/Clock.hpp
+        include/bib/Validator.hpp
+        src/bib/Validator.cpp
 )
 
 target_include_directories(bib_core

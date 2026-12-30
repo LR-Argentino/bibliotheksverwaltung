@@ -61,3 +61,31 @@ TEST(IdFormatTest, RejectsNumberAboveUint32) {
     EXPECT_EQ(bib::parseBookId("B-4294967295").value(), 4294967295u);
     EXPECT_EQ(bib::parseBookId("B-4294967296").code(), bib::ErrorCode::InvalidInput);
 }
+
+TEST(IdFormatTest, CleansInput) {
+    EXPECT_EQ(bib::parseBookId(" B-01042\t").value(), 1042u);
+    EXPECT_EQ(bib::parseMemberId(" A-0042\t").value(), 42u);
+}
+
+TEST(IdFormatTest, ExplainsMissingId) {
+    EXPECT_EQ(bib::parseBookId("").message(), "Bitte geben Sie eine Buch-ID ein (B-…).");
+    EXPECT_EQ(bib::parseMemberId("  ").message(), "Bitte geben Sie eine Ausweis-Nr. ein (A-…).");
+}
+
+TEST(IdFormatTest, ExplainsWrongPrefix) {
+    EXPECT_EQ(bib::parseBookId("A-0042").message(),
+              "‚A-0042‘ ist eine Ausweis-Nr. Bitte geben Sie eine Buch-ID ein (B-…).");
+    EXPECT_EQ(bib::parseMemberId("B-01042").message(),
+              "‚B-01042‘ ist eine Buch-ID. Bitte geben Sie eine Ausweis-Nr. ein (A-…).");
+}
+
+TEST(IdFormatTest, ExplainsInvalidNumber) {
+    EXPECT_EQ(bib::parseBookId("B-12x").message(),
+              "‚B-12x‘ ist keine gültige Buch-ID. Bitte prüfen Sie die Eingabe, z. B. B-01042.");
+    EXPECT_EQ(bib::parseBookId("B-00000").message(),
+              "‚B-00000‘ ist keine gültige Buch-ID. Bitte prüfen Sie die Eingabe, z. B. B-01042.");
+    EXPECT_EQ(bib::parseMemberId("A-12x").message(),
+              "‚A-12x‘ ist keine gültige Ausweis-Nr. Bitte prüfen Sie die Eingabe, z. B. A-0042.");
+    EXPECT_EQ(bib::parseMemberId("A-0000").message(),
+              "‚A-0000‘ ist keine gültige Ausweis-Nr. Bitte prüfen Sie die Eingabe, z. B. A-0042.");
+}

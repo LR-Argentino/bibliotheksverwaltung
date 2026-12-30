@@ -5,9 +5,12 @@
 #include <charconv>
 #include <format>
 #include <system_error>
+#include <utility>
 
 #include "bib/ErrorCode.hpp"
 #include "bib/Id.hpp"
+#include "bib/InputCleaning.hpp"
+#include "bib/Messages.hpp"
 
 namespace bib {
     namespace {
@@ -25,19 +28,54 @@ namespace bib {
                 && std::equal(prefix.begin(), prefix.end(), text.begin(), equalsIgnoringCase);
         }
 
-        Result<std::uint32_t> parseId(std::string_view text, std::string_view prefix) {
-            if (hasPrefix(text, prefix)) {
-                text.remove_prefix(prefix.size());
+        // Alles, worin sich das Einlesen von Buch-ID und Ausweis-Nr. unterscheidet.
+        struct IdRules {
+            std::string_view prefix;
+            std::string_view otherPrefix;
+            std::string_view missingMessage;
+            std::string (*wrongPrefixMessage)(std::string_view input);
+            std::string (*invalidMessage)(std::string_view input);
+        };
+
+        constexpr IdRules bookIdRules{
+            .prefix = bookPrefix,
+            .otherPrefix = memberPrefix,
+            .missingMessage = bookIdMissingMessage,
+            .wrongPrefixMessage = bookIdExpectedMessage,
+            .invalidMessage = bookIdInvalidMessage,
+        };
+
+        constexpr IdRules memberIdRules{
+            .prefix = memberPrefix,
+            .otherPrefix = bookPrefix,
+            .missingMessage = memberIdMissingMessage,
+            .wrongPrefixMessage = memberIdExpectedMessage,
+            .invalidMessage = memberIdInvalidMessage,
+        };
+
+        Result<std::uint32_t> invalidInput(std::string message) {
+            return Result<std::uint32_t>::failure(ErrorCode::InvalidInput, std::move(message));
+        }
+
+        Result<std::uint32_t> parseId(std::string_view text, const IdRules& rules) {
+            const std::string input = cleanText(text);
+            if (input.empty()) {
+                return invalidInput(std::string(rules.missingMessage));
+            }
+            if (hasPrefix(input, rules.otherPrefix)) {
+                return invalidInput(rules.wrongPrefixMessage(input));
+            }
+
+            std::string_view digits = input;
+            if (hasPrefix(digits, rules.prefix)) {
+                digits.remove_prefix(rules.prefix.size());
             }
 
             std::uint32_t id = noId;
-            const char* const end = text.data() + text.size();
-            const auto [rest, error] = std::from_chars(text.data(), end, id);
-
-            // Ein falsches Präfix bleibt im Text stehen und scheitert hier, weil es keine Ziffer ist.
+            const char* const end = digits.data() + digits.size();
+            const auto [rest, error] = std::from_chars(digits.data(), end, id);
             if (error != std::errc{} || rest != end || id == noId) {
-                // TODO: Meldungstext ergänzen (Task 4.14).
-                return Result<std::uint32_t>::failure(ErrorCode::InvalidInput, "");
+                return invalidInput(rules.invalidMessage(input));
             }
 
             return Result<std::uint32_t>::success(id);
@@ -53,10 +91,10 @@ namespace bib {
     }
 
     Result<std::uint32_t> parseBookId(std::string_view text) {
-        return parseId(text, bookPrefix);
+        return parseId(text, bookIdRules);
     }
 
     Result<std::uint32_t> parseMemberId(std::string_view text) {
-        return parseId(text, memberPrefix);
+        return parseId(text, memberIdRules);
     }
 }

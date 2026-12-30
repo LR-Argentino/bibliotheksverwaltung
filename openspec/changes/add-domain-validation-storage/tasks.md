@@ -35,20 +35,20 @@
 
 ## 4. Eingabeprüfung (input-validation)
 
-- [ ] 4.1 Test schreiben: Leerzeichen, Steuerzeichen, Bindestriche der ISBN (→ „Bereinigung der Eingaben“). Fertig: rot.
-- [ ] 4.2 Bereinigung umsetzen. Fertig: grün.
-- [ ] 4.3 Test schreiben: gültige ISBN-13 und ISBN-10 mit „X“, kleines „x“, falsche Prüfziffer, 12 Stellen, „X“ in der Mitte (→ „ISBN prüfen“). Fertig: rot.
-- [ ] 4.4 `isValidIsbn(isbn)` umsetzen. Fertig: grün.
-- [ ] 4.5 Test schreiben: gültige und ungültige E-Mails, 254 und 255 Zeichen (→ „E-Mail prüfen“). Fertig: rot.
-- [ ] 4.6 `isValidEmail(email)` umsetzen. Fertig: grün.
-- [ ] 4.7 Test schreiben: Titel 200/201, Autor 100/101, Jahr 1449/1450/aktuell/Folgejahr (→ „Titel prüfen“, „Autor prüfen“, „Erscheinungsjahr prüfen“). Fertig: rot.
-- [ ] 4.8 `validateBook(input)` umsetzen. Fertig: grün.
-- [ ] 4.9 Test schreiben: Vor- und Nachname leer, 100/101 Zeichen (→ „Vorname und Nachname prüfen“). Fertig: rot.
-- [ ] 4.10 `validateMember(input)` umsetzen. Fertig: grün.
-- [ ] 4.11 Test schreiben: mehrere fehlerhafte Felder gleichzeitig (→ „Validator sammelt alle Feldfehler“). Fertig: rot oder bereits grün, dann im Review begründen.
-- [ ] 4.12 Sammeln aller Feldfehler vervollständigen. Fertig: grün.
-- [ ] 4.13 Test schreiben: alle Meldungstexte wörtlich (→ „Feldmeldungen“, „Meldungen zu Dateifehlern“). Fertig: rot.
-- [ ] 4.14 Meldungstexte umsetzen. Fertig: grün.
+- [x] 4.1 Test schreiben: Leerzeichen, Steuerzeichen, Bindestriche der ISBN (→ „Bereinigung der Eingaben“). Fertig: rot.
+- [x] 4.2 Bereinigung umsetzen. Fertig: grün.
+- [x] 4.3 Test schreiben: gültige ISBN-13 und ISBN-10 mit „X“, kleines „x“, falsche Prüfziffer, 12 Stellen, „X“ in der Mitte (→ „ISBN prüfen“). Fertig: rot.
+- [x] 4.4 `isValidIsbn(isbn)` umsetzen. Fertig: grün.
+- [x] 4.5 Test schreiben: gültige und ungültige E-Mails, 254 und 255 Zeichen (→ „E-Mail prüfen“). Fertig: rot.
+- [x] 4.6 `isValidEmail(email)` umsetzen. Fertig: grün.
+- [x] 4.7 Test schreiben: Titel 200/201, Autor 100/101, Jahr 1449/1450/aktuell/Folgejahr (→ „Titel prüfen“, „Autor prüfen“, „Erscheinungsjahr prüfen“). Fertig: rot.
+- [x] 4.8 `validateBook(input)` umsetzen. Fertig: grün.
+- [x] 4.9 Test schreiben: Vor- und Nachname leer, 100/101 Zeichen (→ „Vorname und Nachname prüfen“). Fertig: rot.
+- [x] 4.10 `validateMember(input)` umsetzen. Fertig: grün.
+- [x] 4.11 Test schreiben: mehrere fehlerhafte Felder gleichzeitig (→ „Validator sammelt alle Feldfehler“). Fertig: rot oder bereits grün, dann im Review begründen.
+- [x] 4.12 Sammeln aller Feldfehler vervollständigen. Fertig: grün.
+- [x] 4.13 Test schreiben: alle Meldungstexte wörtlich (→ „Feldmeldungen“, „Meldungen zu Dateifehlern“). Fertig: rot.
+- [x] 4.14 Meldungstexte umsetzen. Fertig: grün.
 
 ## 5. Bytes lesen und schreiben (binary-storage)
 
