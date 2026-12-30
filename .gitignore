@@ -100,6 +100,8 @@ atlassian-ide-plugin.xml
 # SonarLint plugin
 .idea/sonarlint/
 
+.idea/QtSettings.xml
+
 # Crashlytics plugin (for Android Studio and IntelliJ)
 com_crashlytics_export_strings.xml
 crashlytics.properties
@@ -184,5 +186,4 @@ CMakeUserPresets.json
 
 # serena
 .serena/
-.idea/
 .DS_Store
