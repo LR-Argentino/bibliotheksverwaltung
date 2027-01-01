@@ -6,35 +6,35 @@
 
 ## 1. Vorbereitung
 
-- [ ] 1.1 Text für das Löschen einer Person bestätigen oder ändern (OE-4.6) und in die Spec übernehmen. Fertig: kein Vorschlag mehr offen.
-- [ ] 1.2 Feature-Branch `add-desktop-ui` anlegen. Fertig: `git branch --show-current` zeigt ihn.
-- [ ] 1.3 Testprogramm so einrichten, dass es die Fensterklassen erreicht (OE-4.11). Fertig: ein leerer Test baut und läuft ohne Bildschirm.
+- [x] 1.1 Text für das Löschen einer Person bestätigen oder ändern (OE-4.6) und in die Spec übernehmen. Fertig: kein Vorschlag mehr offen.
+- [x] 1.2 Feature-Branch `add-desktop-ui` anlegen. Fertig: `git branch --show-current` zeigt ihn.
+- [x] 1.3 Testprogramm so einrichten, dass es die Fensterklassen erreicht (OE-4.11). Fertig: ein leerer Test baut und läuft ohne Bildschirm.
 
 ## 2. Tabellen
 
-- [ ] 2.1 Test schreiben: `setItems(list)` und `itemAt(row)` von `BookTableModel`, Umlaute in der Anzeige (→ „Tabellenmodelle“). Fertig: rot.
-- [ ] 2.2 Umwandlung `std::string`/`QString` und `BookTableModel` umsetzen. Fertig: grün.
-- [ ] 2.3 Test schreiben: `MemberTableModel` und `TransactionTableModel` (→ „Tabellenmodelle“). Fertig: rot.
-- [ ] 2.4 Beide Modelle umsetzen. Fertig: grün.
-- [ ] 2.5 Test schreiben: nach Spalte sortieren und Zeile auswählen (→ „Nach Spalte sortieren“). Fertig: rot.
-- [ ] 2.6 Sortierung anbinden. Fertig: grün.
+- [x] 2.1 Test schreiben: `setItems(list)` und `itemAt(row)` von `BookTableModel`, Umlaute in der Anzeige (→ „Tabellenmodelle“). Fertig: rot.
+- [x] 2.2 Umwandlung `std::string`/`QString` und `BookTableModel` umsetzen. Fertig: grün.
+- [x] 2.3 Test schreiben: `MemberTableModel` und `TransactionTableModel` (→ „Tabellenmodelle“). Fertig: rot.
+- [x] 2.4 Beide Modelle umsetzen. Fertig: grün.
+- [x] 2.5 Test schreiben: nach Spalte sortieren und Zeile auswählen (→ „Nach Spalte sortieren“). Fertig: rot.
+- [x] 2.6 Sortierung anbinden. Fertig: grün.
 
 ## 3. Hauptfenster
 
-- [ ] 3.1 Test schreiben: vier Einträge, Startansicht, Wechsel der Ansicht, Speicherzeitpunkt, „Noch nicht gespeichert“ (→ „Hauptfenster“, „Vier Ansichten“). Fertig: rot.
-- [ ] 3.2 Navigationsleiste und `showView(view)` umsetzen. Fertig: Tests zur Navigation grün.
-- [ ] 3.3 `updateStatusBar(lastSaved)` umsetzen. Fertig: grün.
-- [ ] 3.4 Test schreiben: Start mit beschädigter Datei (→ „Beschädigte Datei beim Start“). Fertig: rot.
-- [ ] 3.5 Laden beim Start und Dialog mit „Beenden“ umsetzen. Fertig: grün, Datei unverändert.
+- [x] 3.1 Test schreiben: vier Einträge, Startansicht, Wechsel der Ansicht, Speicherzeitpunkt, „Noch nicht gespeichert“ (→ „Hauptfenster“, „Vier Ansichten“). Fertig: rot.
+- [x] 3.2 Navigationsleiste und `showView(view)` umsetzen. Fertig: Tests zur Navigation grün.
+- [x] 3.3 `updateStatusBar(lastSaved)` umsetzen. Fertig: grün.
+- [x] 3.4 Test schreiben: Start mit beschädigter Datei (→ „Beschädigte Datei beim Start“). Fertig: rot.
+- [x] 3.5 Laden beim Start und Dialog mit „Beenden“ umsetzen. Fertig: grün, Datei unverändert.
 
 ## 4. Dialoge
 
-- [ ] 4.1 Test schreiben: Jahresgrenzen, ISBN-Zeichen, Höchstlängen, ID nicht änderbar (→ „Erscheinungsjahr als Zahlenfeld“, „ISBN-Feld“, „Höchstlängen der Felder“, „IDs nur anzeigen“). Fertig: rot.
-- [ ] 4.2 Felder von `BookDialog` umsetzen. Fertig: grün.
-- [ ] 4.3 Test schreiben: Feldfehler markiert, „Speichern“ gesperrt und freigegeben (→ „Feldfehler anzeigen“, „Speichern sperren“). Fertig: rot.
-- [ ] 4.4 `validateFields()`, `markInvalid(field, message)` und `input()` umsetzen. Fertig: grün.
-- [ ] 4.5 Test schreiben: `MemberDialog` anlegen und bearbeiten (→ „Dialoge zum Anlegen und Bearbeiten“). Fertig: rot.
-- [ ] 4.6 `MemberDialog` umsetzen. Fertig: grün.
+- [x] 4.1 Test schreiben: Jahresgrenzen, ISBN-Zeichen, Höchstlängen, ID nicht änderbar (→ „Erscheinungsjahr als Zahlenfeld“, „ISBN-Feld“, „Höchstlängen der Felder“, „IDs nur anzeigen“). Fertig: rot.
+- [x] 4.2 Felder von `BookDialog` umsetzen. Fertig: grün.
+- [x] 4.3 Test schreiben: Feldfehler markiert, „Speichern“ gesperrt und freigegeben (→ „Feldfehler anzeigen“, „Speichern sperren“). Fertig: rot.
+- [x] 4.4 `validateFields()`, `markInvalid(field, message)` und `input()` umsetzen. Fertig: grün.
+- [x] 4.5 Test schreiben: `MemberDialog` anlegen und bearbeiten (→ „Dialoge zum Anlegen und Bearbeiten“). Fertig: rot.
+- [x] 4.6 `MemberDialog` umsetzen. Fertig: grün.
 
 ## 5. Ansicht Bücher
 

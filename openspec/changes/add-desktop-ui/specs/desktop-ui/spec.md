@@ -183,6 +183,10 @@ Ein Datensatz MUST erst nach einer Bestätigung gelöscht werden.
 - **WHEN** das Buch „Das Schloss“ (B-01043) gelöscht werden soll
 - **THEN** fragt der Dialog „Buch wirklich löschen?“ mit dem Text „‚Das Schloss‘ (B-01043) wird dauerhaft aus daten/buecher.dat entfernt. Das lässt sich nicht rückgängig machen.“
 
+#### Scenario: Text der Bestätigung bei Personen
+- **WHEN** die Person Lena Hoffmann (A-0042) gelöscht werden soll
+- **THEN** fragt der Dialog „Person wirklich löschen?“ mit dem Text „Lena Hoffmann (A-0042) wird dauerhaft aus daten/ausleihende.dat entfernt. Das lässt sich nicht rückgängig machen.“
+
 ### Requirement: Feldfehler anzeigen
 Feldfehler SHALL am Feld markiert und erklärt werden.
 

@@ -31,7 +31,7 @@ Motivation: siehe proposal.md, „Why“. `libs/app/` enthält bisher nur `main.
 
 ## Offene Entscheidungen
 
-Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Ausnahme: die Textvorschläge am Ende dieses Abschnitts.
+Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Der Text für Personen (OE-4.6) kam am 02.01.2027 dazu.
 
 | Nr. | Frage | Entscheidung |
 |---|---|---|
@@ -40,13 +40,9 @@ Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Ausnahme: die Textvorschlä
 | OE-4.3 | Die Kontrollanzeige braucht ein einzelnes Buch bzw. eine Person zur ID. `LibraryService` hat dafür keine Funktion, und die Suche kann mehrere Treffer liefern. | Zusätzliche Funktionen `findBook(id)` und `findMember(id)` in `LibraryService` (Schritt 3) |
 | OE-4.4 | Welche ID zeigt der Dialog beim Anlegen? Das Mockup zeigt die nächste freie (A-0245), `LibraryService` liefert sie nicht. | Text „Wird automatisch vergeben.“ aus dem Mockup statt einer Nummer |
 | OE-4.5 | Das Mockup verwendet andere Texte als das Konzept: ISBN-Prüfziffer, Erscheinungsjahr, beschädigte Datei. | Texte aus dem Konzept |
-| OE-4.6 | Wortlaut der Bestätigung beim Löschen? Das Konzept nennt keinen, das Mockup nur einen für Bücher. | Text aus dem Mockup für Bücher. Für Personen siehe Vorschlag unten, noch nicht bestätigt |
+| OE-4.6 | Wortlaut der Bestätigung beim Löschen? Das Konzept nennt keinen, das Mockup nur einen für Bücher. | Text aus dem Mockup für Bücher, für Personen ein gleich aufgebauter Text. Beide stehen in der Spec unter „Löschen bestätigen“ |
 | OE-4.7 | Welche Ansicht erscheint beim Start? | „Ausleihe & Rückgabe“, erster Eintrag im Mockup |
 | OE-4.8 | Was zeigt die Statusleiste, bevor je gespeichert wurde? | „Noch nicht gespeichert“ |
 | OE-4.9 | Das Mockup nutzt die Schrift Inter. Mitliefern oder Systemschrift? | Systemschrift, keine zusätzliche Datei |
 | OE-4.10 | Regel „erst der Test“: Womit wird die Oberfläche in diesem Schritt getestet? Das Konzept sieht Qt Test nur für End-to-End-Tests vor. | Qt Test im Programm `e2e_tests`, E1–E13 folgen in Schritt 5 |
 | OE-4.11 | Wie erreichen die Tests die Fensterklassen? Eine App lässt sich nicht als Bibliothek einbinden. | Quellen aus `libs/app/src/bib/app/` zusätzlich in das Testprogramm übersetzen, kein weiteres Target |
-
-### Vorschlag, noch nicht bestätigt
-
-Bestätigung beim Löschen einer Person, Überschrift „Person wirklich löschen?“: „Lena Hoffmann (A-0042) wird dauerhaft aus daten/ausleihende.dat entfernt. Das lässt sich nicht rückgängig machen.“

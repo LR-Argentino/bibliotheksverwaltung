@@ -11,6 +11,7 @@
 
 #include "bib/ErrorCode.hpp"
 #include "bib/FieldError.hpp"
+#include "bib/FieldLimits.hpp"
 #include "bib/InputCleaning.hpp"
 #include "bib/LocalTime.hpp"
 #include "bib/Messages.hpp"
@@ -19,12 +20,6 @@ namespace bib {
     namespace {
         constexpr std::size_t isbn10Length = 10;
         constexpr std::size_t isbn13Length = 13;
-        constexpr std::size_t maxEmailLength = 254;
-        constexpr std::size_t maxTitleLength = 200;
-        constexpr std::size_t maxAuthorLength = 100;
-        constexpr std::size_t maxNameLength = 100;
-        constexpr std::size_t maxSearchTermLength = 100;
-        constexpr int minYear = 1450;
 
         // In UTF-8 beginnt jedes Folgebyte eines Zeichens mit den Bits 10.
         constexpr unsigned char leadingBitsMask = 0b1100'0000;

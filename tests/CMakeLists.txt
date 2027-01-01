@@ -42,8 +42,38 @@
           unit/LibraryServiceTest.cpp
   )
 
+  # Eine App lässt sich nicht einbinden wie eine Bibliothek. Deshalb werden ihre Quellen
+  # (ohne main.cpp) hier ein zweites Mal übersetzt (OE-4.11 in add-desktop-ui).
+  set(app_source_dir ${PROJECT_SOURCE_DIR}/libs/app/src)
+
   add_executable(e2e_tests
-    e2e/EmptyWindowTest.cpp
+          e2e/main.cpp
+          e2e/EmptyWindowTest.cpp
+          e2e/BookTableModelTest.cpp
+          e2e/MemberTableModelTest.cpp
+          e2e/TransactionTableModelTest.cpp
+          e2e/SortableTableTest.cpp
+          e2e/MainWindowTest.cpp
+          e2e/StartupTest.cpp
+          e2e/BookDialogTest.cpp
+          e2e/MemberDialogTest.cpp
+          ${app_source_dir}/bib/app/StringConversion.cpp
+          ${app_source_dir}/bib/app/BookTableModel.cpp
+          ${app_source_dir}/bib/app/MemberTableModel.cpp
+          ${app_source_dir}/bib/app/TransactionTableModel.cpp
+          ${app_source_dir}/bib/app/SortableTable.cpp
+          ${app_source_dir}/bib/app/MainWindow.cpp
+          ${app_source_dir}/bib/app/Startup.cpp
+          ${app_source_dir}/bib/app/FormDialog.cpp
+          ${app_source_dir}/bib/app/BookDialog.cpp
+          ${app_source_dir}/bib/app/MemberDialog.cpp
+  )
+
+  target_include_directories(e2e_tests
+          PRIVATE
+          ${app_source_dir}
+          # MemoryStorage.hpp
+          unit
   )
 
   set_target_properties(e2e_tests
@@ -60,6 +90,7 @@
 
   target_link_libraries(e2e_tests
           PRIVATE
+          bib_core
           Qt6::Test
           Qt6::Widgets
   )
@@ -72,9 +103,24 @@
           LABELS "unit"
   )
 
-  add_test(NAME EmptyWindowTest COMMAND e2e_tests)
+  # Ein Programm für alle Testklassen: Das Argument wählt die Klasse aus.
+  set(e2e_test_classes
+          EmptyWindowTest
+          BookTableModelTest
+          MemberTableModelTest
+          TransactionTableModelTest
+          SortableTableTest
+          MainWindowTest
+          StartupTest
+          BookDialogTest
+          MemberDialogTest
+  )
 
-  set_tests_properties(EmptyWindowTest PROPERTIES
+  foreach(test_class IN LISTS e2e_test_classes)
+      add_test(NAME ${test_class} COMMAND e2e_tests ${test_class})
+  endforeach()
+
+  set_tests_properties(${e2e_test_classes} PROPERTIES
           LABELS "e2e"
           ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   )
