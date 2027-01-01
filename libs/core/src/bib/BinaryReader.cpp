@@ -54,4 +54,8 @@ namespace bib {
 
         return std::string(textBytes.begin(), textBytes.end());
     }
+
+    bool BinaryReader::atEnd() const {
+        return remaining_.empty();
+    }
 }

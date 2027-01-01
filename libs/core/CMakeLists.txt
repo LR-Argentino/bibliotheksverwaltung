@@ -43,6 +43,12 @@ add_library(bib_core
         include/bib/StoredList.hpp
         include/bib/LibraryData.hpp
         include/bib/IStorage.hpp
+        include/bib/FileHeader.hpp
+        src/bib/FileHeader.cpp
+        include/bib/RecordFormat.hpp
+        src/bib/RecordFormat.cpp
+        include/bib/BinaryStorage.hpp
+        src/bib/BinaryStorage.cpp
 )
 
 target_include_directories(bib_core

@@ -20,6 +20,9 @@ namespace bib {
         std::optional<std::int64_t> readI64();
         std::optional<std::string> readString();
 
+        // true, wenn alle Bytes gelesen sind.
+        bool atEnd() const;
+
     private:
         std::span<const std::uint8_t> remaining_;
     };

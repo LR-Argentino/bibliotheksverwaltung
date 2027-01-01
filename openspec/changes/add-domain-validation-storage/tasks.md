@@ -63,16 +63,16 @@
 
 - [x] 6.1 Test schreiben: Speichern und Laden mit `MemoryStorage`, simulierter Schreibfehler (→ „Speicherschnittstelle“, „Speicher für Tests“). Fertig: rot.
 - [x] 6.2 `IStorage`, `MemoryStorage` und `FailingStorage` umsetzen. Fertig: grün.
-- [ ] 6.3 Test schreiben: Dateikopf und Kennungen (→ „Dateikopf“). Fertig: rot.
-- [ ] 6.4 Kopf schreiben und `readHeader(file)` umsetzen. Fertig: grün.
-- [ ] 6.5 Test schreiben: Feldreihenfolge von Büchern, Personen und Vorgängen ohne `searchKey` (→ „Datensätze in der Datei“). Fertig: rot.
-- [ ] 6.6 Datensätze schreiben und lesen, `searchKey` beim Laden erzeugen (→ „Suchschlüssel nach dem Laden“). Fertig: grün.
-- [ ] 6.7 Test schreiben: erfolgreiches Speichern mit Speicherzeitpunkt, Schreiben nicht möglich, schreibgeschützte Datei, Ersetzen nicht möglich (→ „Absturzsicheres Speichern“, „Fehler beim Speichern“). „Schreiben nicht möglich“ löst ein Ordner an der Stelle der temporären Datei aus, „Ersetzen nicht möglich“ ein nicht leerer Ordner an der Stelle der Zieldatei. Schreibgeschützte Ordner taugen nicht, weil Windows den Schreibschutz bei Ordnern ignoriert. Fertig: rot.
-- [ ] 6.8 `writeAtomic(path, data)` und die drei Speicherfunktionen umsetzen. Fertig: grün.
-- [ ] 6.9 Test schreiben: alle Dateien vorhanden, Datei fehlt, Ordner mit Umlauten (→ „Laden beim Start“, „Drei Binärdateien“). Fertig: rot.
-- [ ] 6.10 `loadAll()` umsetzen. Fertig: grün.
-- [ ] 6.11 Test schreiben: falsche Kennung, Version, Textlänge und Prüfsumme (→ „Prüfung beim Laden“). Fertig: rot.
-- [ ] 6.12 Prüfungen beim Laden umsetzen. Fertig: grün, Dateien unverändert.
+- [x] 6.3 Test schreiben: Dateikopf und Kennungen (→ „Dateikopf“). Fertig: rot.
+- [x] 6.4 Kopf schreiben und `readHeader(file)` umsetzen. Fertig: grün.
+- [x] 6.5 Test schreiben: Feldreihenfolge von Büchern, Personen und Vorgängen ohne `searchKey` (→ „Datensätze in der Datei“). Fertig: rot.
+- [x] 6.6 Datensätze schreiben und lesen, `searchKey` beim Laden erzeugen (→ „Suchschlüssel nach dem Laden“). Fertig: grün.
+- [x] 6.7 Test schreiben: erfolgreiches Speichern mit Speicherzeitpunkt, Schreiben nicht möglich, schreibgeschützte Datei, Ersetzen nicht möglich (→ „Absturzsicheres Speichern“, „Fehler beim Speichern“). „Schreiben nicht möglich“ löst ein Ordner an der Stelle der temporären Datei aus, „Ersetzen nicht möglich“ ein nicht leerer Ordner an der Stelle der Zieldatei. Schreibgeschützte Ordner taugen nicht, weil Windows den Schreibschutz bei Ordnern ignoriert. Fertig: rot.
+- [x] 6.8 `writeAtomic(path, data)` und die drei Speicherfunktionen umsetzen. Fertig: grün.
+- [x] 6.9 Test schreiben: alle Dateien vorhanden, Datei fehlt, Ordner mit Umlauten (→ „Laden beim Start“, „Drei Binärdateien“). Fertig: rot.
+- [x] 6.10 `loadAll()` umsetzen. Fertig: grün.
+- [x] 6.11 Test schreiben: falsche Kennung, Version, Textlänge und Prüfsumme (→ „Prüfung beim Laden“). Fertig: rot.
+- [x] 6.12 Prüfungen beim Laden umsetzen. Fertig: grün, Dateien unverändert.
 
 ## 7. Abschluss
 

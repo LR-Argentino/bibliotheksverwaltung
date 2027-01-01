@@ -31,6 +31,9 @@
           unit/BinaryFileTest.cpp
           unit/Crc32Test.cpp
           unit/StorageTest.cpp
+          unit/FileHeaderTest.cpp
+          unit/RecordFormatTest.cpp
+          unit/BinaryStorageTest.cpp
   )
 
   add_executable(e2e_tests
