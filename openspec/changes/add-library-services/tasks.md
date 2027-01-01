@@ -63,28 +63,28 @@ Alle Tests: isoliert mit `MemoryStorage`, Aufbau Arrange–Act–Assert, Fälle 
 
 ## 7. Ausleihe, Rückgabe und Auskünfte
 
-- [ ] 7.1 Test schreiben: verfügbares und verliehenes Buch, unbekannte IDs, Meldungen (→ „Ausleihe buchen“, „Nur verfügbare Bücher ausleihen“, „Buch und Person müssen existieren“). Fertig: rot.
-- [ ] 7.2 `lendBook(memberId, bookId)` umsetzen. Fertig: grün.
-- [ ] 7.3 Test schreiben: Rückgabe eines ausgeliehenen und eines verfügbaren Buchs, Meldung (→ „Rückgabe buchen“, „Nur ausgeliehene Bücher zurückgeben“). Fertig: rot.
-- [ ] 7.4 `returnBook(bookId)` umsetzen. Fertig: grün.
-- [ ] 7.5 Test schreiben: Suche, Ausleihen einer Person, Ausleihdatum, Bericht, Speicherzeitpunkt (→ „Suche anbieten“, „Auskünfte anbieten“, „Vorgänge bleiben erhalten“). Fertig: rot.
-- [ ] 7.6 Such- und Auskunftsfunktionen umsetzen. Fertig: grün.
-- [ ] 7.7 Test schreiben: Datum 30.02.2026, Suchbegriff leer, 100 und 101 Zeichen (→ input-validation „Datum prüfen“, „Suchbegriff prüfen“). Fertig: rot.
-- [ ] 7.8 Prüfung von Datum und Suchbegriff umsetzen. Fertig: grün.
-- [ ] 7.9 Test schreiben: Laden, einzelner Datensatz, Prüfung vorab, Speicherzeitpunkt nach Neustart (→ „Bestand laden“, „Einzelne Datensätze abfragen“, „Eingaben vorab prüfen“, „Auskünfte anbieten“). Fertig: rot.
-- [ ] 7.10 `load()`, `findBook(id)`, `findMember(id)`, `validateBook(input)` und `validateMember(input)` umsetzen. Fertig: grün.
-- [ ] 7.11 Test schreiben: Suche, Tagesbericht, Laden und Speichern über `LibraryService` mit ein- und ausgeschaltetem `Logger` (→ logging „Optionale Protokollierung“, OE-3.6). Fertig: rot.
-- [ ] 7.12 `Logger` in `LibraryService` anschließen. Fertig: grün.
+- [x] 7.1 Test schreiben: verfügbares und verliehenes Buch, unbekannte IDs, Meldungen (→ „Ausleihe buchen“, „Nur verfügbare Bücher ausleihen“, „Buch und Person müssen existieren“). Fertig: rot.
+- [x] 7.2 `lendBook(memberId, bookId)` umsetzen. Fertig: grün.
+- [x] 7.3 Test schreiben: Rückgabe eines ausgeliehenen und eines verfügbaren Buchs, Meldung (→ „Rückgabe buchen“, „Nur ausgeliehene Bücher zurückgeben“). Fertig: rot.
+- [x] 7.4 `returnBook(bookId)` umsetzen. Fertig: grün.
+- [x] 7.5 Test schreiben: Suche, Ausleihen einer Person, Ausleihdatum, Bericht, Speicherzeitpunkt (→ „Suche anbieten“, „Auskünfte anbieten“, „Vorgänge bleiben erhalten“). Fertig: rot.
+- [x] 7.6 Such- und Auskunftsfunktionen umsetzen. Fertig: grün.
+- [x] 7.7 Test schreiben: Datum 30.02.2026, Suchbegriff leer, 100 und 101 Zeichen (→ input-validation „Datum prüfen“, „Suchbegriff prüfen“). Fertig: rot.
+- [x] 7.8 Prüfung von Datum und Suchbegriff umsetzen. Fertig: grün.
+- [x] 7.9 Test schreiben: Laden, einzelner Datensatz, Prüfung vorab, Speicherzeitpunkt nach Neustart (→ „Bestand laden“, „Einzelne Datensätze abfragen“, „Eingaben vorab prüfen“, „Auskünfte anbieten“). Fertig: rot.
+- [x] 7.10 `load()`, `findBook(id)`, `findMember(id)`, `validateBook(input)` und `validateMember(input)` umsetzen. Fertig: grün.
+- [x] 7.11 Test schreiben: Suche, Tagesbericht, Laden und Speichern über `LibraryService` mit ein- und ausgeschaltetem `Logger` (→ logging „Optionale Protokollierung“, OE-3.6). Fertig: rot.
+- [x] 7.12 `Logger` in `LibraryService` anschließen. Fertig: grün.
 
 ## 8. Fehlerfälle
 
-- [ ] 8.1 Test schreiben: Ausleihe mit `FailingStorage`, auch wenn erst die zweite Datei scheitert (→ „Rücknahme bei Speicherfehler“). Fertig: rot.
-- [ ] 8.2 Rücknahme umsetzen. Fertig: grün.
-- [ ] 8.3 Test schreiben: unerwartete Ausnahme und Meldung (→ „Unerwartete Ausnahmen“, „Meldung bei internem Fehler“). Fertig: rot.
-- [ ] 8.4 Abfangen und Umwandeln in `InternalError` umsetzen. Fertig: grün.
+- [x] 8.1 Test schreiben: Ausleihe mit `FailingStorage`, auch wenn erst die zweite Datei scheitert (→ „Rücknahme bei Speicherfehler“). Fertig: rot.
+- [x] 8.2 Rücknahme umsetzen. Fertig: grün.
+- [x] 8.3 Test schreiben: unerwartete Ausnahme und Meldung (→ „Unerwartete Ausnahmen“, „Meldung bei internem Fehler“). Fertig: rot.
+- [x] 8.4 Abfangen und Umwandeln in `InternalError` umsetzen. Fertig: grün.
 
 ## 9. Abschluss
 
-- [ ] 9.1 Prüfen, dass jeder `ErrorCode` einen auslösenden Test hat (→ „Jeder Fehlercode ist getestet“). Fertig: Liste im Pull Request, fehlende Tests ergänzt.
-- [ ] 9.2 Suche mit einigen tausend Büchern lokal messen (→ „Antwortzeiten“). Fertig: unter 1 s.
+- [x] 9.1 Prüfen, dass jeder `ErrorCode` einen auslösenden Test hat (→ „Jeder Fehlercode ist getestet“). Fertig: Liste im Pull Request, fehlende Tests ergänzt.
+- [x] 9.2 Suche mit einigen tausend Büchern lokal messen (→ „Antwortzeiten“). Fertig: unter 1 s.
 - [ ] 9.3 Pull Request öffnen. Fertig: alle Prüfungen grün, Abdeckung mindestens 80 %.

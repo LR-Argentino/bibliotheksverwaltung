@@ -22,22 +22,28 @@ namespace bib {
         Result<std::chrono::sys_seconds> saveBooks(const std::vector<Book>& books,
                                                    std::uint32_t nextId) override {
             data_.books = {books, nextId};
-            return Result<std::chrono::sys_seconds>::success(clock_());
+            return savedNow();
         }
 
         Result<std::chrono::sys_seconds> saveMembers(const std::vector<Member>& members,
                                                      std::uint32_t nextId) override {
             data_.members = {members, nextId};
-            return Result<std::chrono::sys_seconds>::success(clock_());
+            return savedNow();
         }
 
         Result<std::chrono::sys_seconds> saveTransactions(const std::vector<Transaction>& transactions,
                                                           std::uint32_t nextId) override {
             data_.transactions = {transactions, nextId};
-            return Result<std::chrono::sys_seconds>::success(clock_());
+            return savedNow();
         }
 
     private:
+        Result<std::chrono::sys_seconds> savedNow() {
+            const std::chrono::sys_seconds now = clock_();
+            data_.lastSaved = now;
+            return Result<std::chrono::sys_seconds>::success(now);
+        }
+
         Clock clock_;
         LibraryData data_;
     };

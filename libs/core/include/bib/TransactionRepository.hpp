@@ -29,6 +29,10 @@ namespace bib {
         // Liegt sein Zeitpunkt vor dem letzten Vorgang (Uhr zurückgestellt), erhält er dessen Zeitpunkt.
         void add(Transaction transaction);
 
+        // Nimmt das letzte add() zurück, auch die vergebene ID. Nur direkt nach add() aufrufen
+        // und nur, wenn der Vorgang nicht gespeichert werden konnte.
+        void undoAdd();
+
         // Alle Vorgänge dieses Tages in Ortszeit, der älteste zuerst.
         std::vector<Transaction> findByDate(std::chrono::year_month_day date) const;
 

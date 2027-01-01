@@ -215,3 +215,25 @@ TEST(MemberRepositoryTest, SearchUsesChangedName) {
     EXPECT_EQ(idsOf(repository.search("schneider")), Ids{1});
     EXPECT_TRUE(repository.search("hoffmann").empty());
 }
+
+TEST(MemberRepositoryTest, TakesBackLastAddIncludingId) {
+    bib::MemberRepository repository = makeRepositoryWithThreeMembers();
+
+    repository.undoAdd();
+
+    EXPECT_EQ(idsOf(repository.members()), (Ids{1, 2}));
+    EXPECT_EQ(repository.nextId(), 3u);
+}
+
+TEST(MemberRepositoryTest, RestoresRemovedMemberAtItsOldPosition) {
+    for (const std::uint32_t id : {1u, 2u, 3u}) {
+        bib::MemberRepository repository = makeRepositoryWithThreeMembers();
+        const bib::Member removed = *repository.findById(id);
+        repository.remove(id);
+
+        repository.restore(removed);
+
+        EXPECT_EQ(idsOf(repository.members()), (Ids{1, 2, 3}));
+        EXPECT_EQ(repository.nextId(), 4u);
+    }
+}

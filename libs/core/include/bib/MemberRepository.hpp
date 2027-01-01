@@ -32,6 +32,12 @@ namespace bib {
         // Liefert false, wenn es die Person nicht gibt. Die ID wird nicht erneut vergeben.
         bool remove(std::uint32_t id);
 
+        // Nimmt das letzte add() zurück, auch die vergebene ID. Nur direkt nach add() aufrufen.
+        void undoAdd();
+
+        // Nimmt remove() zurück: fügt die Person an der alten Stelle wieder ein.
+        void restore(Member member);
+
         // Liefert nullptr, wenn es die Person nicht gibt.
         // Der Zeiger gilt nur bis zur nächsten Änderung am Repository.
         const Member* findById(std::uint32_t id) const;

@@ -29,6 +29,11 @@ namespace bib {
         nextId_ = id + 1;
     }
 
+    void TransactionRepository::undoAdd() {
+        nextId_ = transactions_.back().id;
+        transactions_.pop_back();
+    }
+
     std::vector<Transaction> TransactionRepository::findByDate(std::chrono::year_month_day date) const {
         const auto first = std::lower_bound(
             transactions_.begin(), transactions_.end(), date,

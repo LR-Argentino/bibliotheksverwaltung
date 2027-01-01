@@ -78,6 +78,18 @@ namespace bib {
         return true;
     }
 
+    void BookRepository::undoAdd() {
+        nextId_ = books_.back().id();
+        books_.pop_back();
+    }
+
+    void BookRepository::restore(Book book) {
+        const auto position = std::lower_bound(
+            books_.begin(), books_.end(), book.id(),
+            [](const Book& other, std::uint32_t id) { return other.id() < id; });
+        books_.insert(position, std::move(book));
+    }
+
     const Book* BookRepository::findById(std::uint32_t id) const {
         const auto position = positionOf(id);
         return position == books_.end() ? nullptr : &*position;

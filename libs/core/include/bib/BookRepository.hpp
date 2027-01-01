@@ -34,6 +34,12 @@ namespace bib {
         // Liefert false, wenn es das Buch nicht gibt. Die ID wird nicht erneut vergeben.
         bool remove(std::uint32_t id);
 
+        // Nimmt das letzte add() zurück, auch die vergebene ID. Nur direkt nach add() aufrufen.
+        void undoAdd();
+
+        // Nimmt remove() zurück: fügt das Buch an der alten Stelle wieder ein.
+        void restore(Book book);
+
         // Liefert nullptr, wenn es das Buch nicht gibt.
         // Der Zeiger gilt nur bis zur nächsten Änderung am Repository.
         const Book* findById(std::uint32_t id) const;

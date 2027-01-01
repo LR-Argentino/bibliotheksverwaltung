@@ -71,6 +71,18 @@ namespace bib {
         return true;
     }
 
+    void MemberRepository::undoAdd() {
+        nextId_ = members_.back().id();
+        members_.pop_back();
+    }
+
+    void MemberRepository::restore(Member member) {
+        const auto position = std::lower_bound(
+            members_.begin(), members_.end(), member.id(),
+            [](const Member& other, std::uint32_t id) { return other.id() < id; });
+        members_.insert(position, std::move(member));
+    }
+
     const Member* MemberRepository::findById(std::uint32_t id) const {
         const auto position = positionOf(id);
         return position == members_.end() ? nullptr : &*position;

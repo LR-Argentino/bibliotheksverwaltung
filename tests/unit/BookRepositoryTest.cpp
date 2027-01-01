@@ -280,3 +280,25 @@ TEST(BookRepositoryTest, FindsNoBooksForMissingMemberId) {
 
     EXPECT_TRUE(repository.findByBorrower(bib::noId).empty());
 }
+
+TEST(BookRepositoryTest, TakesBackLastAddIncludingId) {
+    bib::BookRepository repository = makeRepositoryWithThreeBooks();
+
+    repository.undoAdd();
+
+    EXPECT_EQ(idsOf(repository.books()), (Ids{1, 2}));
+    EXPECT_EQ(repository.nextId(), 3u);
+}
+
+TEST(BookRepositoryTest, RestoresRemovedBookAtItsOldPosition) {
+    for (const std::uint32_t id : {1u, 2u, 3u}) {
+        bib::BookRepository repository = makeRepositoryWithThreeBooks();
+        const bib::Book removed = *repository.findById(id);
+        repository.remove(id);
+
+        repository.restore(removed);
+
+        EXPECT_EQ(idsOf(repository.books()), (Ids{1, 2, 3}));
+        EXPECT_EQ(repository.nextId(), 4u);
+    }
+}

@@ -152,3 +152,14 @@ TEST(TransactionRepositoryTest, HasNoLastLendForBookNeverLent) {
 
     EXPECT_FALSE(repository.lastLendOf(7).has_value());
 }
+
+TEST(TransactionRepositoryTest, TakesBackLastAddIncludingId) {
+    bib::TransactionRepository repository;
+    addTransaction(repository, localTime(2026, 12, 29, 9, 0, 0));
+    addTransaction(repository, localTime(2026, 12, 29, 10, 0, 0));
+
+    repository.undoAdd();
+
+    EXPECT_EQ(idsOf(repository.transactions()), (Ids{1}));
+    EXPECT_EQ(repository.nextId(), 2u);
+}

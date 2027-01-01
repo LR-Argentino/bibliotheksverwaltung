@@ -65,6 +65,7 @@ add_library(bib_core
         src/bib/Logger.cpp
         include/bib/LibraryService.hpp
         src/bib/LibraryService.cpp
+        src/bib/Rollback.hpp
 )
 
 target_include_directories(bib_core

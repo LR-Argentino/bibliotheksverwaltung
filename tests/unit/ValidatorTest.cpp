@@ -408,3 +408,32 @@ TEST(ValidatorMessageTest, ExplainsEmail) {
     input.email = "name@";
     EXPECT_EQ(messageFor(input), "Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@beispiel.de.");
 }
+
+TEST(ValidatorTest, AcceptsOnlyExistingDates) {
+    using namespace std::chrono_literals;
+
+    EXPECT_EQ(bib::Validator::validateDate(2026y / 2 / 28).value(), 2026y / 2 / 28);
+    EXPECT_TRUE(bib::Validator::validateDate(2028y / 2 / 29).ok());
+    for (const auto date : {2026y / 2 / 29, 2026y / 2 / 30, 2026y / 13 / 1, 2026y / 1 / 0}) {
+        const auto result = bib::Validator::validateDate(date);
+
+        EXPECT_EQ(result.code(), bib::ErrorCode::InvalidInput);
+        ASSERT_EQ(result.fieldErrors().size(), 1u);
+        EXPECT_EQ(result.fieldErrors()[0].field, "date");
+        EXPECT_EQ(result.fieldErrors()[0].message, "Bitte geben Sie ein gültiges Datum ein.");
+    }
+}
+
+TEST(ValidatorTest, AcceptsSearchTermUpTo100Characters) {
+    EXPECT_EQ(bib::Validator::validateSearchTerm("").value(), "");
+    EXPECT_EQ(bib::Validator::validateSearchTerm(" Momo ").value(), "Momo");
+    // Umlaute belegen zwei Bytes, zählen aber als ein Zeichen.
+    EXPECT_TRUE(bib::Validator::validateSearchTerm(repeat("ä", 100)).ok());
+
+    const auto result = bib::Validator::validateSearchTerm(repeat("ä", 101));
+
+    EXPECT_EQ(result.code(), bib::ErrorCode::InvalidInput);
+    ASSERT_EQ(result.fieldErrors().size(), 1u);
+    EXPECT_EQ(result.fieldErrors()[0].field, "query");
+    EXPECT_EQ(result.fieldErrors()[0].message, "Der Suchbegriff darf höchstens 100 Zeichen haben.");
+}

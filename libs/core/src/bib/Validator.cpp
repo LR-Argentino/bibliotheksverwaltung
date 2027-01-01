@@ -23,6 +23,7 @@ namespace bib {
         constexpr std::size_t maxTitleLength = 200;
         constexpr std::size_t maxAuthorLength = 100;
         constexpr std::size_t maxNameLength = 100;
+        constexpr std::size_t maxSearchTermLength = 100;
         constexpr int minYear = 1450;
 
         // In UTF-8 beginnt jedes Folgebyte eines Zeichens mit den Bits 10.
@@ -206,6 +207,23 @@ namespace bib {
             return Result<MemberInput>::failure(ErrorCode::InvalidInput, "", std::move(errors));
         }
         return Result<MemberInput>::success(std::move(cleaned));
+    }
+
+    Result<std::chrono::year_month_day> Validator::validateDate(std::chrono::year_month_day date) {
+        if (!date.ok()) {
+            return Result<std::chrono::year_month_day>::failure(
+                ErrorCode::InvalidInput, "", {{.field = "date", .message = std::string(invalidDateMessage)}});
+        }
+        return Result<std::chrono::year_month_day>::success(date);
+    }
+
+    Result<std::string> Validator::validateSearchTerm(std::string_view query) {
+        std::string cleaned = cleanText(query);
+        if (countCharacters(cleaned) > maxSearchTermLength) {
+            return Result<std::string>::failure(
+                ErrorCode::InvalidInput, "", {{.field = "query", .message = std::string(searchTermTooLongMessage)}});
+        }
+        return Result<std::string>::success(std::move(cleaned));
     }
 
     bool Validator::isValidIsbn(std::string_view isbn) {
