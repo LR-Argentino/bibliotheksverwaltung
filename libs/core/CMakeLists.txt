@@ -47,6 +47,8 @@ add_library(bib_core
         src/bib/FileHeader.cpp
         include/bib/RecordFormat.hpp
         src/bib/RecordFormat.cpp
+        include/bib/FileFormat.hpp
+        src/bib/FileFormat.cpp
         include/bib/BinaryStorage.hpp
         src/bib/BinaryStorage.cpp
 )

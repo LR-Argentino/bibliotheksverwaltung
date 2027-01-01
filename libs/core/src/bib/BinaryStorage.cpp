@@ -1,19 +1,15 @@
 #include "bib/BinaryStorage.hpp"
 
-#include <cstddef>
 #include <fstream>
 #include <ios>
 #include <iterator>
-#include <string>
 #include <system_error>
 #include <utility>
 
 #include "bib/BinaryReader.hpp"
-#include "bib/BinaryWriter.hpp"
-#include "bib/Crc32.hpp"
 #include "bib/ErrorCode.hpp"
+#include "bib/FileFormat.hpp"
 #include "bib/Messages.hpp"
-#include "bib/RecordFormat.hpp"
 #include "bib/StoredList.hpp"
 
 namespace bib {
@@ -24,76 +20,10 @@ namespace bib {
         constexpr std::string_view membersFileName = "ausleihende.dat";
         constexpr std::string_view transactionsFileName = "vorgaenge.dat";
 
-        constexpr std::size_t checksumSize = sizeof(std::uint32_t);
-
-        // Aufbau einer Datei: Kopf, Datensätze, Prüfsumme über alles davor.
-        template <typename T>
-        std::vector<std::uint8_t> encodeFile(const FileSignature& signature, const std::vector<T>& items,
-                                             std::uint32_t nextId, void (*writeRecord)(BinaryWriter&, const T&)) {
-            BinaryWriter writer;
-            writeHeader(writer, {
-                .signature = signature,
-                .nextId = nextId,
-                .count = static_cast<std::uint32_t>(items.size()),
-            });
-            for (const T& item : items) {
-                writeRecord(writer, item);
-            }
-            writer.writeU32(crc32(writer.bytes()));
-
-            return writer.bytes();
-        }
-
-        bool hasValidChecksum(std::span<const std::uint8_t> bytes) {
-            BinaryReader checksum(bytes.last(checksumSize));
-            return checksum.readU32() == crc32(bytes.first(bytes.size() - checksumSize));
-        }
-
-        // Gegenstück zu encodeFile. Prüft Kennung, Version, Prüfsumme und dann die Datensätze.
-        template <typename T>
-        Result<StoredList<T>> decodeFile(std::string_view fileName, const FileSignature& signature,
-                                         std::span<const std::uint8_t> bytes,
-                                         std::optional<T> (*readRecord)(BinaryReader&)) {
-            const auto corrupt = [fileName] {
-                return Result<StoredList<T>>::failure(ErrorCode::CorruptFile, corruptFileMessage(fileName));
-            };
-
-            if (bytes.size() < fileHeaderSize + checksumSize) {
-                return corrupt();
-            }
-            BinaryReader reader(bytes.first(bytes.size() - checksumSize));
-            const auto header = readHeader(reader);
-            if (!header || header->signature != signature) {
-                return corrupt();
-            }
-            if (header->version != formatVersion) {
-                return Result<StoredList<T>>::failure(
-                    ErrorCode::CorruptFile, unknownVersionMessage(fileName, header->version, formatVersion));
-            }
-            if (!hasValidChecksum(bytes)) {
-                return corrupt();
-            }
-
-            StoredList<T> list;
-            list.nextId = header->nextId;
-            for (std::uint32_t i = 0; i < header->count; ++i) {
-                auto record = readRecord(reader);
-                if (!record) {
-                    return corrupt();
-                }
-                list.items.push_back(std::move(*record));
-            }
-            // Übrige Bytes gingen beim nächsten Speichern verloren.
-            if (!reader.atEnd()) {
-                return corrupt();
-            }
-            return Result<StoredList<T>>::success(std::move(list));
-        }
-
         template <typename T>
         Result<StoredList<T>> loadFile(const fs::path& folder, std::string_view fileName,
-                                       const FileSignature& signature,
-                                       std::optional<T> (*readRecord)(BinaryReader&)) {
+                                       Result<StoredList<T>> (*decode)(std::string_view,
+                                                                       std::span<const std::uint8_t>)) {
             const fs::path file = folder / fileName;
             std::error_code error;
             if (fs::status(file, error).type() == fs::file_type::not_found) {
@@ -103,7 +33,7 @@ namespace bib {
             // Lässt sich die Datei nicht lesen, bleibt bytes leer und gilt als beschädigt.
             std::ifstream in(file, std::ios::binary);
             const std::vector<std::uint8_t> bytes{std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()};
-            return decodeFile(fileName, signature, bytes, readRecord);
+            return decode(fileName, bytes);
         }
 
         // Öffnet die Datei zum Schreiben, ohne sie zu verändern.
@@ -117,15 +47,15 @@ namespace bib {
           clock_(std::move(clock)) {}
 
     Result<LibraryData> BinaryStorage::loadAll() {
-        const auto books = loadFile(folder_, booksFileName, bookSignature, readBook);
+        const auto books = loadFile(folder_, booksFileName, decodeBooks);
         if (!books.ok()) {
             return Result<LibraryData>::failure(books.code(), books.message());
         }
-        const auto members = loadFile(folder_, membersFileName, memberSignature, readMember);
+        const auto members = loadFile(folder_, membersFileName, decodeMembers);
         if (!members.ok()) {
             return Result<LibraryData>::failure(members.code(), members.message());
         }
-        const auto transactions = loadFile(folder_, transactionsFileName, transactionSignature, readTransaction);
+        const auto transactions = loadFile(folder_, transactionsFileName, decodeTransactions);
         if (!transactions.ok()) {
             return Result<LibraryData>::failure(transactions.code(), transactions.message());
         }
@@ -134,18 +64,17 @@ namespace bib {
     }
 
     Result<std::chrono::sys_seconds> BinaryStorage::saveBooks(const std::vector<Book>& books, std::uint32_t nextId) {
-        return saveFile(booksFileName, encodeFile(bookSignature, books, nextId, writeBook));
+        return saveFile(booksFileName, encodeBooks(books, nextId));
     }
 
     Result<std::chrono::sys_seconds> BinaryStorage::saveMembers(const std::vector<Member>& members,
                                                                 std::uint32_t nextId) {
-        return saveFile(membersFileName, encodeFile(memberSignature, members, nextId, writeMember));
+        return saveFile(membersFileName, encodeMembers(members, nextId));
     }
 
     Result<std::chrono::sys_seconds> BinaryStorage::saveTransactions(const std::vector<Transaction>& transactions,
                                                                      std::uint32_t nextId) {
-        return saveFile(transactionsFileName,
-                        encodeFile(transactionSignature, transactions, nextId, writeTransaction));
+        return saveFile(transactionsFileName, encodeTransactions(transactions, nextId));
     }
 
     std::optional<FileHeader> BinaryStorage::readHeader(const fs::path& file) {
