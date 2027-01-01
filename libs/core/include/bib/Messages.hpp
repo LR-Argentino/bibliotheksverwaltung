@@ -1,6 +1,8 @@
 #ifndef BIBLIOTHEKSVERWALTUNG_MESSAGES_HPP
 #define BIBLIOTHEKSVERWALTUNG_MESSAGES_HPP
 
+#include <chrono>
+#include <cstddef>
 #include <cstdint>
 #include <string>
 #include <string_view>
@@ -42,6 +44,17 @@ namespace bib {
     inline constexpr std::string_view invalidDateMessage = "Bitte geben Sie ein gültiges Datum ein.";
     inline constexpr std::string_view searchTermTooLongMessage = "Der Suchbegriff darf höchstens 100 Zeichen haben.";
 
+    std::string bookNotFoundMessage(std::uint32_t bookId);
+    std::string memberNotFoundMessage(std::uint32_t memberId);
+    // lentSince ist das Datum der Ausleihe in Ortszeit.
+    std::string bookAlreadyLentMessage(std::string_view title, std::uint32_t bookId, std::string_view memberName,
+                                       std::uint32_t memberId, std::chrono::year_month_day lentSince);
+    std::string bookNotLentMessage(std::string_view title);
+    std::string lentBookDeletionMessage(std::string_view title);
+    std::string openLoansMessage(std::string_view memberName, std::uint32_t memberId, std::size_t lentBooks);
+
+    inline constexpr std::string_view internalErrorMessage =
+        "Ein unerwarteter Fehler ist aufgetreten. Ihre Daten wurden nicht verändert.";
     std::string storageErrorMessage(std::string_view fileName);
     std::string corruptFileMessage(std::string_view fileName);
     std::string unknownVersionMessage(std::string_view fileName, std::uint16_t version,

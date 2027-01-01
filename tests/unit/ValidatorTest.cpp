@@ -2,10 +2,10 @@
 
 #include <chrono>
 #include <cstddef>
-#include <ctime>
 #include <string>
 #include <vector>
 
+#include "TestTime.hpp"
 #include "bib/BookInput.hpp"
 #include "bib/ErrorCode.hpp"
 #include "bib/InputCleaning.hpp"
@@ -14,25 +14,14 @@
 #include "bib/Validator.hpp"
 
 namespace {
+    using bib::test::localTime;
+
     std::string repeat(const std::string& text, std::size_t count) {
         std::string result;
         for (std::size_t i = 0; i < count; ++i) {
             result += text;
         }
         return result;
-    }
-
-    // Zeitpunkt, an dem die Uhr dieses Rechners in Ortszeit das angegebene Datum zeigt.
-    std::chrono::sys_seconds localTime(int year, int month, int day, int hour, int minute, int second) {
-        std::tm local{};
-        local.tm_year = year - 1900;
-        local.tm_mon = month - 1;
-        local.tm_mday = day;
-        local.tm_hour = hour;
-        local.tm_min = minute;
-        local.tm_sec = second;
-        local.tm_isdst = -1;
-        return std::chrono::sys_seconds(std::chrono::seconds(std::mktime(&local)));
     }
 
     bib::Validator validatorAt(std::chrono::sys_seconds now) {
@@ -418,4 +407,33 @@ TEST(ValidatorMessageTest, ExplainsEmail) {
     EXPECT_EQ(messageFor(input), "Die E-Mail-Adresse darf höchstens 254 Zeichen haben.");
     input.email = "name@";
     EXPECT_EQ(messageFor(input), "Bitte geben Sie eine gültige E-Mail-Adresse ein, z. B. name@beispiel.de.");
+}
+
+TEST(ValidatorTest, AcceptsOnlyExistingDates) {
+    using namespace std::chrono_literals;
+
+    EXPECT_EQ(bib::Validator::validateDate(2026y / 2 / 28).value(), 2026y / 2 / 28);
+    EXPECT_TRUE(bib::Validator::validateDate(2028y / 2 / 29).ok());
+    for (const auto date : {2026y / 2 / 29, 2026y / 2 / 30, 2026y / 13 / 1, 2026y / 1 / 0}) {
+        const auto result = bib::Validator::validateDate(date);
+
+        EXPECT_EQ(result.code(), bib::ErrorCode::InvalidInput);
+        ASSERT_EQ(result.fieldErrors().size(), 1u);
+        EXPECT_EQ(result.fieldErrors()[0].field, "date");
+        EXPECT_EQ(result.fieldErrors()[0].message, "Bitte geben Sie ein gültiges Datum ein.");
+    }
+}
+
+TEST(ValidatorTest, AcceptsSearchTermUpTo100Characters) {
+    EXPECT_EQ(bib::Validator::validateSearchTerm("").value(), "");
+    EXPECT_EQ(bib::Validator::validateSearchTerm(" Momo ").value(), "Momo");
+    // Umlaute belegen zwei Bytes, zählen aber als ein Zeichen.
+    EXPECT_TRUE(bib::Validator::validateSearchTerm(repeat("ä", 100)).ok());
+
+    const auto result = bib::Validator::validateSearchTerm(repeat("ä", 101));
+
+    EXPECT_EQ(result.code(), bib::ErrorCode::InvalidInput);
+    ASSERT_EQ(result.fieldErrors().size(), 1u);
+    EXPECT_EQ(result.fieldErrors()[0].field, "query");
+    EXPECT_EQ(result.fieldErrors()[0].message, "Der Suchbegriff darf höchstens 100 Zeichen haben.");
 }

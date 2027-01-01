@@ -55,5 +55,10 @@ Stand 25.12.2026: Alle Empfehlungen sind bestätigt.
 | OE-3.9 | Trifft die Suche nach „1042“ nur die Buch-ID oder auch ISBNs, die „1042“ enthalten? Findet „978-3“ mit Bindestrich die ohne Bindestriche gespeicherte ISBN? | Beides treffen. Bindestriche für den ISBN-Vergleich entfernen. |
 | OE-3.10 | Wortlaut zu `HasOpenLoans` bei genau einem Buch („1 ausgeliehene Bücher“)? | „hat noch 1 ausgeliehenes Buch“, Rest gleich |
 | OE-3.11 | Woher nimmt `LibraryService` die aktuelle Zeit, damit 23:59:59 und 00:00:00 testbar sind? | Uhr von außen übergeben, dieselbe für `Validator` |
+| OE-3.12 | Soll die Personensuche den vollen Namen („Lena Hoffmann“) finden? Nach OE-2.8 trennt ein Zeilenumbruch Vor- und Nachname, dadurch gibt es keinen Treffer. | Ja. Im `searchKey` einer Person steht zwischen Vor- und Nachname ein Leerzeichen, vor der E-Mail weiterhin ein Zeilenumbruch. Ergänzt OE-2.8, Bücher bleiben unverändert. (Entschieden am 01.01.2027) |
+| OE-3.13 | Was liefern `lendBook` und `returnBook` bei Erfolg? | `Result<Transaction>` mit dem gebuchten Vorgang. Er enthält Titel, Name und den tatsächlich gebuchten Zeitpunkt. (Entschieden am 01.01.2027) |
+| OE-3.14 | Woher kennt `lastSaved()` nach einem Neustart die Änderungszeit der Dateien? | `LibraryData` erhält das Feld `lastSaved`, `BinaryStorage::loadAll()` füllt es. Ohne Dateien ist es leer. (Umgesetzt am 01.01.2027) |
+| OE-3.15 | Was liefert `lendBook` bei widersprüchlichem Bestand (verliehenes Buch ohne Ausleihvorgang, möglich durch das Restrisiko aus OE-3.1)? | `InternalError`, die Rückgabe bleibt möglich. (Umgesetzt am 01.01.2027) |
+| OE-3.16 | Wie nehmen die Repositories eine Änderung zurück, ohne den Bestand zu kopieren? | `undoAdd()` nimmt das letzte Anlegen samt ID zurück, `restore(...)` fügt einen gelöschten Datensatz wieder ein. Vorgänge bleiben unveränderlich: `undoAdd()` gilt nur für einen Vorgang, der nicht gespeichert werden konnte. (Umgesetzt am 01.01.2027) |
 
 Aus OE-4.2 und OE-4.3 kommen in `LibraryService` hinzu: `validateBook(input)`, `validateMember(input)`, `findBook(id)` und `findMember(id)`.

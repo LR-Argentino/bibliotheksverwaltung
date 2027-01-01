@@ -51,6 +51,21 @@ add_library(bib_core
         src/bib/FileFormat.cpp
         include/bib/BinaryStorage.hpp
         src/bib/BinaryStorage.cpp
+        include/bib/BookRepository.hpp
+        src/bib/BookRepository.cpp
+        include/bib/MemberRepository.hpp
+        src/bib/MemberRepository.cpp
+        include/bib/LocalTime.hpp
+        src/bib/LocalTime.cpp
+        include/bib/TransactionRepository.hpp
+        src/bib/TransactionRepository.cpp
+        include/bib/ReportService.hpp
+        src/bib/ReportService.cpp
+        include/bib/Logger.hpp
+        src/bib/Logger.cpp
+        include/bib/LibraryService.hpp
+        src/bib/LibraryService.cpp
+        src/bib/Rollback.hpp
 )
 
 target_include_directories(bib_core

@@ -3,7 +3,9 @@
 #include <chrono>
 #include <cstddef>
 #include <filesystem>
+#include <optional>
 #include <span>
+#include <stdexcept>
 #include <string>
 #include <system_error>
 
@@ -198,7 +200,21 @@ TEST_F(BinaryStorageTest, LoadsNothingBeforeFirstSave) {
     EXPECT_EQ(result.value()->books.nextId, 1u);
     EXPECT_TRUE(result.value()->members.items.empty());
     EXPECT_TRUE(result.value()->transactions.items.empty());
+    EXPECT_EQ(result.value()->lastSaved, std::nullopt);
     EXPECT_FALSE(fs::exists(folder_));
+}
+
+TEST_F(BinaryStorageTest, LoadsLatestModificationTimeOfFiles) {
+    ASSERT_TRUE(storage_.saveBooks({momo_}, 2).ok());
+    ASSERT_TRUE(storage_.saveMembers({erika_}, 43).ok());
+    const auto fileTime = [](std::chrono::sys_seconds time) { return std::chrono::file_clock::from_sys(time); };
+    fs::last_write_time(books_, fileTime(fixedTime + std::chrono::hours(1)));
+    fs::last_write_time(members_, fileTime(fixedTime));
+
+    const auto result = storage_.loadAll();
+
+    ASSERT_TRUE(result.ok());
+    EXPECT_EQ(result.value()->lastSaved, fixedTime + std::chrono::hours(1));
 }
 
 TEST_F(BinaryStorageTest, TreatsSingleMissingFileAsEmpty) {
@@ -325,4 +341,14 @@ TEST_F(CorruptFileTest, NamesAffectedFile) {
     Bytes transactions = readBytes(transactions_);
     transactions.back() ^= 1;
     expectCorrupt(transactions_, transactions, bib::corruptFileMessage("vorgaenge.dat"));
+}
+
+TEST_F(BinaryStorageTest, KeepsOldFileWhenClockThrows) {
+    ASSERT_TRUE(storage_.saveBooks({momo_}, 2).ok());
+    const Bytes before = readBytes(books_);
+    bib::BinaryStorage storage(folder_, []() -> std::chrono::sys_seconds { throw std::runtime_error("unerwartet"); });
+
+    EXPECT_THROW(storage.saveBooks({momo_, emil_}, 3), std::runtime_error);
+
+    EXPECT_EQ(readBytes(books_), before);
 }

@@ -14,7 +14,7 @@ TEST(MemberTest, StoresAllFields) {
 TEST(MemberTest, HasSearchKeyWhenCreated) {
     const bib::Member member(42, "Erika", "Mustermann", "erika@example.org");
 
-    EXPECT_EQ(member.searchKey(), "erika\nmustermann\nerika@example.org");
+    EXPECT_EQ(member.searchKey(), "erika mustermann\nerika@example.org");
 }
 
 TEST(MemberTest, EditChangesAllFields) {
@@ -33,5 +33,5 @@ TEST(MemberTest, EditUpdatesSearchKey) {
 
     member.edit("Jörg", "Weiß", "joerg@example.org");
 
-    EXPECT_EQ(member.searchKey(), "jörg\nweiss\njoerg@example.org");
+    EXPECT_EQ(member.searchKey(), "jörg weiss\njoerg@example.org");
 }

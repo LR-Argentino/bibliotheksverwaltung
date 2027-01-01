@@ -13,7 +13,8 @@
 
 namespace bib {
     // Schnittstelle zum Speicher. Speichern ersetzt die bisherige Liste
-    // und liefert den Speicherzeitpunkt.
+    // und liefert den Speicherzeitpunkt. Bei einem Fehler oder einer Ausnahme
+    // bleibt die bisherige Liste gespeichert.
     class IStorage {
     public:
         IStorage() = default;

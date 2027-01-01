@@ -1,5 +1,6 @@
 #include "bib/BinaryStorage.hpp"
 
+#include <algorithm>
 #include <fstream>
 #include <ios>
 #include <iterator>
@@ -36,6 +37,21 @@ namespace bib {
             return decode(fileName, bytes);
         }
 
+        // Die jüngste Änderungszeit der drei Dateien. Fehlende Dateien zählen nicht mit.
+        std::optional<std::chrono::sys_seconds> latestModification(const fs::path& folder) {
+            std::optional<std::chrono::sys_seconds> latest;
+            for (const std::string_view fileName : {booksFileName, membersFileName, transactionsFileName}) {
+                std::error_code error;
+                const fs::file_time_type modified = fs::last_write_time(folder / fileName, error);
+                if (!error) {
+                    const auto time = std::chrono::floor<std::chrono::seconds>(
+                        std::chrono::file_clock::to_sys(modified));
+                    latest = latest ? std::max(*latest, time) : time;
+                }
+            }
+            return latest;
+        }
+
         // Öffnet die Datei zum Schreiben, ohne sie zu verändern.
         bool isWritable(const fs::path& file) {
             return std::fstream(file, std::ios::in | std::ios::out | std::ios::binary).is_open();
@@ -60,7 +76,12 @@ namespace bib {
             return Result<LibraryData>::failure(transactions.code(), transactions.message());
         }
 
-        return Result<LibraryData>::success({*books.value(), *members.value(), *transactions.value()});
+        return Result<LibraryData>::success({
+            .books = *books.value(),
+            .members = *members.value(),
+            .transactions = *transactions.value(),
+            .lastSaved = latestModification(folder_),
+        });
     }
 
     Result<std::chrono::sys_seconds> BinaryStorage::saveBooks(const std::vector<Book>& books, std::uint32_t nextId) {
@@ -122,11 +143,13 @@ namespace bib {
 
     Result<std::chrono::sys_seconds> BinaryStorage::saveFile(std::string_view fileName,
                                                              std::span<const std::uint8_t> data) {
+        // Vor dem Schreiben: Scheitert die Uhr, ist die Datei noch unverändert.
+        const std::chrono::sys_seconds now = clock_();
         std::error_code error;
         fs::create_directories(folder_, error);
         if (error || !writeAtomic(folder_ / fileName, data)) {
             return Result<std::chrono::sys_seconds>::failure(ErrorCode::StorageError, storageErrorMessage(fileName));
         }
-        return Result<std::chrono::sys_seconds>::success(clock_());
+        return Result<std::chrono::sys_seconds>::success(now);
     }
 }
