@@ -89,6 +89,10 @@ Die Suche SHALL Datensätze direkt über ihre ID finden und Textfelder nach Teil
 - **WHEN** nach einem Teil von Name oder E-Mail oder nach der Ausweis-Nr. gesucht wird
 - **THEN** wird die Person jeweils gefunden
 
+#### Scenario: Person über den vollen Namen finden
+- **WHEN** nach „Lena Hoffmann“ gesucht wird
+- **THEN** wird die Person mit Vorname „Lena“ und Nachname „Hoffmann“ gefunden
+
 #### Scenario: Zahl als Suchbegriff
 - **WHEN** nach „1042“ gesucht wird
 - **THEN** erscheinen das Buch B-01042 und alle Bücher, deren ISBN „1042“ enthält

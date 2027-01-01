@@ -9,29 +9,31 @@ Alle Tests: isoliert mit `MemoryStorage`, Aufbau Arrange–Act–Assert, Fälle 
 ## 1. Vorbereitung
 
 - [x] 1.1 OE-3.1 bis OE-3.11 entscheiden und in design.md eintragen, betroffene Specs anpassen. Fertig: keine Zeile mehr offen.
-- [ ] 1.2 Feature-Branch `add-library-services` anlegen. Fertig: `git branch --show-current` zeigt ihn.
+- [x] 1.2 Feature-Branch `add-library-services` anlegen. Fertig: `git branch --show-current` zeigt ihn.
 
 ## 2. BookRepository (repositories)
 
-- [ ] 2.1 Test schreiben: drei Bücher anlegen (→ „Sortierte Ablage“). Fertig: rot.
-- [ ] 2.2 `add(book)` umsetzen. Fertig: grün.
-- [ ] 2.3 Test schreiben: erstes, letztes, mittleres, gelöschtes und nie vergebenes Buch (→ „Suche über die ID“). Fertig: rot.
-- [ ] 2.4 `findById(id)` umsetzen. Fertig: grün.
-- [ ] 2.5 Test schreiben: Ändern, Löschen, Anlegen nach dem Löschen (→ „Löschen ohne Wiederverwendung der ID“). Fertig: rot.
-- [ ] 2.6 `update(book)` und `remove(id)` umsetzen. Fertig: grün.
-- [ ] 2.7 Test schreiben: „tolk“, „äpfel“, „strasse“, jedes durchsuchte Feld (→ „Textsuche“, „Durchsuchte Felder“). Fertig: rot.
-- [ ] 2.8 Textsuche in `search(query, status)` umsetzen. Fertig: grün.
-- [ ] 2.9 Test schreiben: leere Suche mit Statusfilter (→ „Statusfilter“). Fertig: rot.
-- [ ] 2.10 Statusfilter im selben Durchlauf ergänzen. Fertig: grün.
-- [ ] 2.11 Test schreiben: Person mit zwei Büchern und ohne Bücher (→ „Bücher einer Person“, „Ausleihen einer Person“). Fertig: rot.
-- [ ] 2.12 `findByBorrower(memberId)` umsetzen. Fertig: grün.
+- [x] 2.1 Test schreiben: drei Bücher anlegen (→ „Sortierte Ablage“). Fertig: rot.
+- [x] 2.2 `add(book)` umsetzen. Fertig: grün.
+- [x] 2.3 Test schreiben: erstes, letztes, mittleres, gelöschtes und nie vergebenes Buch (→ „Suche über die ID“). Fertig: rot.
+- [x] 2.4 `findById(id)` umsetzen. Fertig: grün.
+- [x] 2.5 Test schreiben: Ändern, Löschen, Anlegen nach dem Löschen (→ „Löschen ohne Wiederverwendung der ID“). Fertig: rot.
+- [x] 2.6 `update(book)` und `remove(id)` umsetzen. Fertig: grün.
+- [x] 2.7 Test schreiben: „tolk“, „äpfel“, „strasse“, jedes durchsuchte Feld (→ „Textsuche“, „Durchsuchte Felder“). Fertig: rot.
+- [x] 2.8 Textsuche in `search(query, status)` umsetzen. Fertig: grün.
+- [x] 2.9 Test schreiben: leere Suche mit Statusfilter (→ „Statusfilter“). Fertig: rot.
+- [x] 2.10 Statusfilter im selben Durchlauf ergänzen. Fertig: grün.
+- [x] 2.11 Test schreiben: Person mit zwei Büchern und ohne Bücher (→ „Bücher einer Person“, „Ausleihen einer Person“). Fertig: rot.
+- [x] 2.12 `findByBorrower(memberId)` umsetzen. Fertig: grün.
 
 ## 3. MemberRepository (repositories)
 
-- [ ] 3.1 Test schreiben: Anlegen, Ändern, Löschen, Finden (→ „Funktionen des MemberRepository“). Fertig: rot.
-- [ ] 3.2 `add`, `update`, `remove` und `findById` umsetzen. Fertig: grün.
-- [ ] 3.3 Test schreiben: Suche über Name, Ausweis-Nr. und E-Mail (→ „Person über jedes Feld finden“). Fertig: rot.
-- [ ] 3.4 `search(query)` umsetzen. Fertig: grün.
+- [x] 3.1 Test schreiben: Anlegen, Ändern, Löschen, Finden (→ „Funktionen des MemberRepository“). Fertig: rot.
+- [x] 3.2 `add`, `update`, `remove` und `findById` umsetzen. Fertig: grün.
+- [x] 3.3 Test schreiben: Suche über Name, Ausweis-Nr. und E-Mail (→ „Person über jedes Feld finden“). Fertig: rot.
+- [x] 3.4 `search(query)` umsetzen. Fertig: grün.
+- [x] 3.5 Test schreiben: Suche nach dem vollen Namen, kein Treffer über Name und E-Mail hinweg (→ „Person über den vollen Namen finden“, OE-3.12). Fertig: rot.
+- [x] 3.6 `searchKey` von `Member` anpassen (→ domain-model „Suchschlüssel einer Person“). Fertig: grün.
 
 ## 4. TransactionRepository (repositories)
 

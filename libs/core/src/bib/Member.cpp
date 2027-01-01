@@ -7,7 +7,8 @@
 namespace bib {
     namespace {
         std::string makeSearchKey(const std::string& firstName, const std::string& lastName, const std::string& email) {
-            return toSearchForm(firstName) + searchKeySeparator + toSearchForm(lastName) + searchKeySeparator + toSearchForm(email);
+            // Leerzeichen zwischen Vor- und Nachname, damit die Suche auch den vollen Namen findet.
+            return toSearchForm(firstName) + ' ' + toSearchForm(lastName) + searchKeySeparator + toSearchForm(email);
         }
     }
 

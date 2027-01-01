@@ -76,4 +76,4 @@
 
 ## 7. Abschluss
 
-- [ ] 7.1 Pull Request öffnen. Fertig: alle Prüfungen auf macOS und Windows grün, Abdeckung jeweils mindestens 80 %.
+- [x] 7.1 Pull Request öffnen. Fertig: alle Prüfungen auf macOS und Windows grün, Abdeckung jeweils mindestens 80 %.

@@ -31,6 +31,7 @@ Datensätze, Eingabeprüfung und Speicher existieren, aber noch keine Anwendungs
 
 ### Modified Capabilities
 - `input-validation`: Geschäftsregeln und ihre Meldungen kommen hinzu. Bestehende Requirements bleiben unverändert.
+- `domain-model`: Im Suchschlüssel einer Person trennt ein Leerzeichen Vor- und Nachname, damit die Suche den vollen Namen findet (OE-3.12).
 
 ## Impact
 
