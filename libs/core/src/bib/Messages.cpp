@@ -2,6 +2,8 @@
 
 #include <format>
 
+#include "bib/IdFormat.hpp"
+
 namespace bib {
     std::string yearRangeMessage(int minYear, int maxYear) {
         return std::format("Das Erscheinungsjahr muss zwischen {} und {} liegen.", minYear, maxYear);
@@ -21,6 +23,25 @@ namespace bib {
 
     std::string memberIdInvalidMessage(std::string_view input) {
         return std::format("‚{}‘ ist keine gültige Ausweis-Nr. Bitte prüfen Sie die Eingabe, z. B. A-0042.", input);
+    }
+
+    std::string bookNotFoundMessage(std::uint32_t bookId) {
+        return std::format("Zur Buch-ID ‚{}‘ existiert kein Buch. Bitte die Eingabe prüfen.", formatBookId(bookId));
+    }
+
+    std::string memberNotFoundMessage(std::uint32_t memberId) {
+        return std::format("Zur Ausweis-Nr. ‚{}‘ existiert keine ausleihende Person. Bitte die Eingabe prüfen.",
+                           formatMemberId(memberId));
+    }
+
+    std::string lentBookDeletionMessage(std::string_view title) {
+        return std::format("‚{}‘ ist ausgeliehen und kann erst nach der Rückgabe gelöscht werden.", title);
+    }
+
+    std::string openLoansMessage(std::string_view memberName, std::uint32_t memberId, std::size_t lentBooks) {
+        return std::format("{} ({}) hat noch {} {}. Bitte zuerst die Rückgabe buchen.", memberName,
+                           formatMemberId(memberId), lentBooks,
+                           lentBooks == 1 ? "ausgeliehenes Buch" : "ausgeliehene Bücher");
     }
 
     std::string storageErrorMessage(std::string_view fileName) {

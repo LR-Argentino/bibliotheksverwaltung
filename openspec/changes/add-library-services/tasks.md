@@ -45,21 +45,21 @@ Alle Tests: isoliert mit `MemoryStorage`, Aufbau Arrange–Act–Assert, Fälle 
 
 ## 5. Tagesbericht und Protokollierung
 
-- [ ] 5.1 Test schreiben: 3 Ausleihen und 2 Rückgaben, gelöschtes Buch (→ report-service „Tagesbericht erstellen“). Fertig: rot.
-- [ ] 5.2 `createDailyReport(date)` umsetzen. Fertig: grün.
-- [ ] 5.3 Test schreiben: Protokollierung ein- und ausgeschaltet (→ logging „Optionale Protokollierung“). Fertig: rot.
-- [ ] 5.4 `setEnabled(on)` und `log(operation, hits, duration)` umsetzen. Fertig: grün.
-- [ ] 5.5 Test schreiben: Einschalten gemäß OE-3.4 (→ „Einschalten ohne Debugger“). Fertig: rot.
-- [ ] 5.6 Einschalten umsetzen. Fertig: grün.
+- [x] 5.1 Test schreiben: 3 Ausleihen und 2 Rückgaben, gelöschtes Buch (→ report-service „Tagesbericht erstellen“). Fertig: rot.
+- [x] 5.2 `createDailyReport(date)` umsetzen. Fertig: grün.
+- [x] 5.3 Test schreiben: Protokollierung ein- und ausgeschaltet (→ logging „Optionale Protokollierung“). Fertig: rot.
+- [x] 5.4 `setEnabled(on)` und `log(operation, hits, duration)` umsetzen. Fertig: grün.
+- [x] 5.5 Test schreiben: Einschalten gemäß OE-3.4 (→ „Einschalten ohne Debugger“). Fertig: rot.
+- [x] 5.6 Einschalten umsetzen. Fertig: grün.
 
 ## 6. Bücher und Ausleihende in LibraryService
 
-- [ ] 6.1 Test schreiben: Buch anlegen, ungültige Eingabe, gleiche ISBN, sofortiges Speichern (→ „Ablauf jedes Anwendungsfalls“, „Mehrere Exemplare“). Fertig: rot.
-- [ ] 6.2 `addBook(input)` umsetzen. Fertig: grün.
-- [ ] 6.3 Test schreiben: Buch ändern und löschen, `NotFound`, ausgeliehenes Buch löschen mit Meldung (→ „Bücher verwalten“, „Ausgeliehene Bücher nicht löschen“). Fertig: rot.
-- [ ] 6.4 `updateBook(id, input)` und `deleteBook(id)` umsetzen. Fertig: grün.
-- [ ] 6.5 Test schreiben: Person anlegen, ändern, löschen, `HasOpenLoans` mit Meldung (→ „Ausleihende verwalten“, „Personen mit offenen Ausleihen nicht löschen“). Fertig: rot.
-- [ ] 6.6 `addMember(input)`, `updateMember(id, input)` und `deleteMember(id)` umsetzen. Fertig: grün.
+- [x] 6.1 Test schreiben: Buch anlegen, ungültige Eingabe, gleiche ISBN, sofortiges Speichern (→ „Ablauf jedes Anwendungsfalls“, „Mehrere Exemplare“). Fertig: rot.
+- [x] 6.2 `addBook(input)` umsetzen. Fertig: grün.
+- [x] 6.3 Test schreiben: Buch ändern und löschen, `NotFound`, ausgeliehenes Buch löschen mit Meldung (→ „Bücher verwalten“, „Ausgeliehene Bücher nicht löschen“). Fertig: rot.
+- [x] 6.4 `updateBook(id, input)` und `deleteBook(id)` umsetzen. Fertig: grün.
+- [x] 6.5 Test schreiben: Person anlegen, ändern, löschen, `HasOpenLoans` mit Meldung (→ „Ausleihende verwalten“, „Personen mit offenen Ausleihen nicht löschen“). Fertig: rot.
+- [x] 6.6 `addMember(input)`, `updateMember(id, input)` und `deleteMember(id)` umsetzen. Fertig: grün.
 
 ## 7. Ausleihe, Rückgabe und Auskünfte
 
@@ -73,6 +73,8 @@ Alle Tests: isoliert mit `MemoryStorage`, Aufbau Arrange–Act–Assert, Fälle 
 - [ ] 7.8 Prüfung von Datum und Suchbegriff umsetzen. Fertig: grün.
 - [ ] 7.9 Test schreiben: Laden, einzelner Datensatz, Prüfung vorab, Speicherzeitpunkt nach Neustart (→ „Bestand laden“, „Einzelne Datensätze abfragen“, „Eingaben vorab prüfen“, „Auskünfte anbieten“). Fertig: rot.
 - [ ] 7.10 `load()`, `findBook(id)`, `findMember(id)`, `validateBook(input)` und `validateMember(input)` umsetzen. Fertig: grün.
+- [ ] 7.11 Test schreiben: Suche, Tagesbericht, Laden und Speichern über `LibraryService` mit ein- und ausgeschaltetem `Logger` (→ logging „Optionale Protokollierung“, OE-3.6). Fertig: rot.
+- [ ] 7.12 `Logger` in `LibraryService` anschließen. Fertig: grün.
 
 ## 8. Fehlerfälle
 

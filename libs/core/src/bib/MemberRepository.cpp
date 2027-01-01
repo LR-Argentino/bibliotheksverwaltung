@@ -31,6 +31,10 @@ namespace bib {
         }
     }
 
+    MemberRepository::MemberRepository(StoredList<Member> stored)
+        : members_(std::move(stored.items)),
+          nextId_(stored.nextId) {}
+
     const std::vector<Member>& MemberRepository::members() const {
         return members_;
     }

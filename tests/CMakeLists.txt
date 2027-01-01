@@ -37,6 +37,9 @@
           unit/BookRepositoryTest.cpp
           unit/MemberRepositoryTest.cpp
           unit/TransactionRepositoryTest.cpp
+          unit/ReportServiceTest.cpp
+          unit/LoggerTest.cpp
+          unit/LibraryServiceTest.cpp
   )
 
   add_executable(e2e_tests

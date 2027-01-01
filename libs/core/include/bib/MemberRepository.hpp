@@ -7,11 +7,17 @@
 
 #include "bib/Id.hpp"
 #include "bib/Member.hpp"
+#include "bib/StoredList.hpp"
 
 namespace bib {
     // Verwaltet die Personen im Arbeitsspeicher, immer nach ID sortiert.
     class MemberRepository {
     public:
+        MemberRepository() = default;
+
+        // Übernimmt einen geladenen Bestand. Er muss sortiert sein, wie ihn das Repository gespeichert hat.
+        explicit MemberRepository(StoredList<Member> stored);
+
         const std::vector<Member>& members() const;
 
         // Die ID für die nächste neue Person.

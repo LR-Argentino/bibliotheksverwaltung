@@ -59,6 +59,12 @@ add_library(bib_core
         src/bib/LocalTime.cpp
         include/bib/TransactionRepository.hpp
         src/bib/TransactionRepository.cpp
+        include/bib/ReportService.hpp
+        src/bib/ReportService.cpp
+        include/bib/Logger.hpp
+        src/bib/Logger.cpp
+        include/bib/LibraryService.hpp
+        src/bib/LibraryService.cpp
 )
 
 target_include_directories(bib_core

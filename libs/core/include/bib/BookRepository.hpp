@@ -9,11 +9,17 @@
 #include "bib/Book.hpp"
 #include "bib/BookStatus.hpp"
 #include "bib/Id.hpp"
+#include "bib/StoredList.hpp"
 
 namespace bib {
     // Verwaltet die Bücher im Arbeitsspeicher, immer nach ID sortiert.
     class BookRepository {
     public:
+        BookRepository() = default;
+
+        // Übernimmt einen geladenen Bestand. Er muss sortiert sein, wie ihn das Repository gespeichert hat.
+        explicit BookRepository(StoredList<Book> stored);
+
         const std::vector<Book>& books() const;
 
         // Die ID für das nächste neue Buch.

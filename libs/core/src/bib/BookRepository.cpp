@@ -38,6 +38,10 @@ namespace bib {
         }
     }
 
+    BookRepository::BookRepository(StoredList<Book> stored)
+        : books_(std::move(stored.items)),
+          nextId_(stored.nextId) {}
+
     const std::vector<Book>& BookRepository::books() const {
         return books_;
     }

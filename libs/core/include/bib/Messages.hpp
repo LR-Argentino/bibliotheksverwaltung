@@ -1,6 +1,7 @@
 #ifndef BIBLIOTHEKSVERWALTUNG_MESSAGES_HPP
 #define BIBLIOTHEKSVERWALTUNG_MESSAGES_HPP
 
+#include <cstddef>
 #include <cstdint>
 #include <string>
 #include <string_view>
@@ -41,6 +42,11 @@ namespace bib {
 
     inline constexpr std::string_view invalidDateMessage = "Bitte geben Sie ein gültiges Datum ein.";
     inline constexpr std::string_view searchTermTooLongMessage = "Der Suchbegriff darf höchstens 100 Zeichen haben.";
+
+    std::string bookNotFoundMessage(std::uint32_t bookId);
+    std::string memberNotFoundMessage(std::uint32_t memberId);
+    std::string lentBookDeletionMessage(std::string_view title);
+    std::string openLoansMessage(std::string_view memberName, std::uint32_t memberId, std::size_t lentBooks);
 
     std::string storageErrorMessage(std::string_view fileName);
     std::string corruptFileMessage(std::string_view fileName);

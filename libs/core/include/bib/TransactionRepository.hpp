@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "bib/Id.hpp"
+#include "bib/StoredList.hpp"
 #include "bib/Transaction.hpp"
 
 namespace bib {
@@ -14,6 +15,11 @@ namespace bib {
     // Vorgänge werden nur angehängt und nie geändert.
     class TransactionRepository {
     public:
+        TransactionRepository() = default;
+
+        // Übernimmt einen geladenen Bestand. Er muss sortiert sein, wie ihn das Repository gespeichert hat.
+        explicit TransactionRepository(StoredList<Transaction> stored);
+
         const std::vector<Transaction>& transactions() const;
 
         // Die ID für den nächsten neuen Vorgang.

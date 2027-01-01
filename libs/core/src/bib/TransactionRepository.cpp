@@ -7,6 +7,10 @@
 #include "bib/TransactionType.hpp"
 
 namespace bib {
+    TransactionRepository::TransactionRepository(StoredList<Transaction> stored)
+        : transactions_(std::move(stored.items)),
+          nextId_(stored.nextId) {}
+
     const std::vector<Transaction>& TransactionRepository::transactions() const {
         return transactions_;
     }
