@@ -2,9 +2,7 @@
 
 #include <algorithm>
 #include <charconv>
-#include <chrono>
 #include <cstddef>
-#include <ctime>
 #include <optional>
 #include <string>
 #include <system_error>
@@ -14,6 +12,7 @@
 #include "bib/ErrorCode.hpp"
 #include "bib/FieldError.hpp"
 #include "bib/InputCleaning.hpp"
+#include "bib/LocalTime.hpp"
 #include "bib/Messages.hpp"
 
 namespace bib {
@@ -25,9 +24,6 @@ namespace bib {
         constexpr std::size_t maxAuthorLength = 100;
         constexpr std::size_t maxNameLength = 100;
         constexpr int minYear = 1450;
-
-        // std::tm zählt die Jahre ab 1900.
-        constexpr int tmBaseYear = 1900;
 
         // In UTF-8 beginnt jedes Folgebyte eines Zeichens mit den Bits 10.
         constexpr unsigned char leadingBitsMask = 0b1100'0000;
@@ -99,18 +95,6 @@ namespace bib {
                 return std::nullopt;
             }
             return year;
-        }
-
-        // Nicht std::chrono::current_zone: Das fehlt in der Standardbibliothek von Apple Clang.
-        int localYear(std::chrono::sys_seconds time) {
-            const std::time_t seconds = std::chrono::system_clock::to_time_t(time);
-            std::tm local{};
-#ifdef _WIN32
-            localtime_s(&local, &seconds);
-#else
-            localtime_r(&seconds, &local);
-#endif
-            return local.tm_year + tmBaseYear;
         }
 
         // Die folgenden Funktionen liefern die Meldung zum Feld oder nullopt, wenn es gültig ist.
@@ -196,7 +180,7 @@ namespace bib {
         addError(errors, "author",
                  checkRequiredText(cleaned.author, maxAuthorLength, authorMissingMessage, authorTooLongMessage));
         addError(errors, "isbn", checkIsbn(cleaned.isbn));
-        addError(errors, "year", checkYear(cleaned.year, localYear(clock_())));
+        addError(errors, "year", checkYear(cleaned.year, static_cast<int>(localDate(clock_()).year())));
 
         if (!errors.empty()) {
             return Result<BookInput>::failure(ErrorCode::InvalidInput, "", std::move(errors));

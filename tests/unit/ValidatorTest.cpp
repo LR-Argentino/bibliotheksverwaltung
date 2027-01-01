@@ -2,10 +2,10 @@
 
 #include <chrono>
 #include <cstddef>
-#include <ctime>
 #include <string>
 #include <vector>
 
+#include "TestTime.hpp"
 #include "bib/BookInput.hpp"
 #include "bib/ErrorCode.hpp"
 #include "bib/InputCleaning.hpp"
@@ -14,25 +14,14 @@
 #include "bib/Validator.hpp"
 
 namespace {
+    using bib::test::localTime;
+
     std::string repeat(const std::string& text, std::size_t count) {
         std::string result;
         for (std::size_t i = 0; i < count; ++i) {
             result += text;
         }
         return result;
-    }
-
-    // Zeitpunkt, an dem die Uhr dieses Rechners in Ortszeit das angegebene Datum zeigt.
-    std::chrono::sys_seconds localTime(int year, int month, int day, int hour, int minute, int second) {
-        std::tm local{};
-        local.tm_year = year - 1900;
-        local.tm_mon = month - 1;
-        local.tm_mday = day;
-        local.tm_hour = hour;
-        local.tm_min = minute;
-        local.tm_sec = second;
-        local.tm_isdst = -1;
-        return std::chrono::sys_seconds(std::chrono::seconds(std::mktime(&local)));
     }
 
     bib::Validator validatorAt(std::chrono::sys_seconds now) {

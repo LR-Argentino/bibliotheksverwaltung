@@ -55,6 +55,10 @@ add_library(bib_core
         src/bib/BookRepository.cpp
         include/bib/MemberRepository.hpp
         src/bib/MemberRepository.cpp
+        include/bib/LocalTime.hpp
+        src/bib/LocalTime.cpp
+        include/bib/TransactionRepository.hpp
+        src/bib/TransactionRepository.cpp
 )
 
 target_include_directories(bib_core

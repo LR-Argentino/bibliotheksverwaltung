@@ -37,11 +37,11 @@ Alle Tests: isoliert mit `MemoryStorage`, Aufbau Arrange–Act–Assert, Fälle 
 
 ## 4. TransactionRepository (repositories)
 
-- [ ] 4.1 Test schreiben: Reihenfolge, 23:59:59 und 00:00:00, Tag ohne Vorgänge, zurückgestellte Uhr (→ „Unveränderliche Vorgänge“, „Vorgänge eines Tages“). Fertig: rot.
-- [ ] 4.2 `add(transaction)` und `findByDate(date)` umsetzen. Fertig: grün.
-- [ ] 4.3 Test schreiben: zweimal und nie ausgeliehenes Buch (→ „Letzte Ausleihe eines Buchs“). Fertig: rot.
-- [ ] 4.4 `lastLendOf(bookId)` umsetzen. Fertig: grün.
-- [ ] 4.5 Review: keine verworfene Datenstruktur im Code (→ „Verworfene Datenstrukturen“). Fertig: im Review bestätigt.
+- [x] 4.1 Test schreiben: Reihenfolge, 23:59:59 und 00:00:00, Tag ohne Vorgänge, zurückgestellte Uhr (→ „Unveränderliche Vorgänge“, „Vorgänge eines Tages“). Fertig: rot.
+- [x] 4.2 `add(transaction)` und `findByDate(date)` umsetzen. Fertig: grün.
+- [x] 4.3 Test schreiben: zweimal und nie ausgeliehenes Buch (→ „Letzte Ausleihe eines Buchs“). Fertig: rot.
+- [x] 4.4 `lastLendOf(bookId)` umsetzen. Fertig: grün.
+- [x] 4.5 Review: keine verworfene Datenstruktur im Code (→ „Verworfene Datenstrukturen“). Fertig: im Review bestätigt.
 
 ## 5. Tagesbericht und Protokollierung
 
