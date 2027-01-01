@@ -187,3 +187,6 @@ CMakeUserPresets.json
 # serena
 .serena/
 .DS_Store
+
+# Claude Code in CLion
+.idea/claudeCodeTabState.xml
