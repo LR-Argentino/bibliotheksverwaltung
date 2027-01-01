@@ -61,8 +61,8 @@
 
 ## 6. Speicher (binary-storage)
 
-- [ ] 6.1 Test schreiben: Speichern und Laden mit `MemoryStorage`, simulierter Schreibfehler (→ „Speicherschnittstelle“, „Speicher für Tests“). Fertig: rot.
-- [ ] 6.2 `IStorage`, `MemoryStorage` und `FailingStorage` umsetzen. Fertig: grün.
+- [x] 6.1 Test schreiben: Speichern und Laden mit `MemoryStorage`, simulierter Schreibfehler (→ „Speicherschnittstelle“, „Speicher für Tests“). Fertig: rot.
+- [x] 6.2 `IStorage`, `MemoryStorage` und `FailingStorage` umsetzen. Fertig: grün.
 - [ ] 6.3 Test schreiben: Dateikopf und Kennungen (→ „Dateikopf“). Fertig: rot.
 - [ ] 6.4 Kopf schreiben und `readHeader(file)` umsetzen. Fertig: grün.
 - [ ] 6.5 Test schreiben: Feldreihenfolge von Büchern, Personen und Vorgängen ohne `searchKey` (→ „Datensätze in der Datei“). Fertig: rot.

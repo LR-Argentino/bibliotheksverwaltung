@@ -40,6 +40,9 @@ add_library(bib_core
         src/bib/BinaryReader.cpp
         include/bib/Crc32.hpp
         src/bib/Crc32.cpp
+        include/bib/StoredList.hpp
+        include/bib/LibraryData.hpp
+        include/bib/IStorage.hpp
 )
 
 target_include_directories(bib_core
