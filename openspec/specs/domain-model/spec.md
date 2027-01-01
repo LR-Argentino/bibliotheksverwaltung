@@ -98,7 +98,7 @@ Die `id` einer Person SHALL fortlaufend vergeben werden. Angezeigt wird sie als 
 - **THEN** lautet die Ausweis-Nr. „A-0042“
 
 ### Requirement: Suchschlüssel einer Person
-`searchKey` einer Person SHALL Vorname, Nachname und E-Mail in Suchform (→ „Suchform eines Textes“) enthalten, durch Zeilenumbruch getrennt. Er wird beim Laden und Ändern erzeugt und MUST NOT gespeichert werden.
+`searchKey` einer Person SHALL Vorname, Nachname und E-Mail in Suchform (→ „Suchform eines Textes“) enthalten. Vorname und Nachname MUST durch ein Leerzeichen getrennt sein, Nachname und E-Mail durch einen Zeilenumbruch. Er wird beim Laden und Ändern erzeugt und MUST NOT gespeichert werden.
 
 #### Scenario: Suchschlüssel nach Änderung
 - **WHEN** der Nachname einer Person geändert wird
@@ -107,6 +107,10 @@ Die `id` einer Person SHALL fortlaufend vergeben werden. Angezeigt wird sie als 
 #### Scenario: Suchschlüssel nach dem Laden
 - **WHEN** eine Person aus der Datei geladen wird
 - **THEN** ist `searchKey` erzeugt, obwohl er nicht in der Datei steht
+
+#### Scenario: Aufbau des Suchschlüssels
+- **WHEN** Erika Mustermann mit der E-Mail „erika@example.org“ angelegt wird
+- **THEN** besteht `searchKey` aus „erika mustermann“, einem Zeilenumbruch und „erika@example.org“
 
 ### Requirement: Datensatz Transaction
 `Transaction` SHALL ein `struct` mit diesen Feldern sein: `id` (`uint32_t`, fortlaufend), `type` (`enum class TransactionType { Lend, Return }`), `bookId` und `memberId` (`uint32_t`), `timestamp` (`std::chrono::sys_seconds`, in der Datei `int64_t` als Sekunden seit 1.1.1970), `bookTitle` und `memberName`.
