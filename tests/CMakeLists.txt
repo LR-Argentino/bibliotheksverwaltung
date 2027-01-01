@@ -26,6 +26,10 @@
           unit/InputCleaningTest.cpp
           unit/ValidatorTest.cpp
           unit/MessagesTest.cpp
+          unit/BinaryWriterTest.cpp
+          unit/BinaryReaderTest.cpp
+          unit/BinaryFileTest.cpp
+          unit/Crc32Test.cpp
   )
 
   add_executable(e2e_tests

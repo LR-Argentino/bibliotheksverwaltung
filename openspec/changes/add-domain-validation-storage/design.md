@@ -40,7 +40,7 @@ Feldregeln wie „Titel nicht leer“ prüft weiterhin nur der `Validator`: Er s
 - Einbindung per FetchContent mit fester Version 2.12.0, wie bei GoogleTest, daher auf macOS und Windows gleich.
 - Alternativen: selbst geschriebene Umwandlung (nur wenige Buchstaben), uni-algo (letzte Version von 2023), ICU (für diesen Zweck zu groß), `QString` (`bib_core` bleibt ohne Qt).
 
-**CRC32** (reflektiertes Polynom `0xEDB88320`), selbst geschrieben, O(b) für b Bytes. Der Prüfwert `0xCBF43926` legt die Variante eindeutig fest. Alternative: externe Bibliothek. Externe Bibliotheken sind erlaubt, die Wahl wird vor Task 5.5 neu geprüft.
+**CRC32** (reflektiertes Polynom `0xEDB88320`), selbst geschrieben, O(b) für b Bytes. Der Prüfwert `0xCBF43926` legt die Variante eindeutig fest. Alternative: externe Bibliothek, z. B. zlib. Am 01.01.2027 geprüft und verworfen: Gebraucht wird nur eine sehr kleine Funktion, dafür lohnt sich keine weitere Abhängigkeit auf beiden Systemen.
 
 **Zahlen byteweise schreiben** statt den Speicherinhalt einer Struktur zu kopieren. So sind Little-Endian und feste Breite unabhängig von Rechner und Compiler, und Füllbytes gelangen nicht in die Datei.
 

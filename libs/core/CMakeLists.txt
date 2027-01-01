@@ -34,6 +34,12 @@ add_library(bib_core
         include/bib/Clock.hpp
         include/bib/Validator.hpp
         src/bib/Validator.cpp
+        include/bib/BinaryWriter.hpp
+        src/bib/BinaryWriter.cpp
+        include/bib/BinaryReader.hpp
+        src/bib/BinaryReader.cpp
+        include/bib/Crc32.hpp
+        src/bib/Crc32.cpp
 )
 
 target_include_directories(bib_core

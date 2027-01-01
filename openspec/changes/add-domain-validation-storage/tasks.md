@@ -52,12 +52,12 @@
 
 ## 5. Bytes lesen und schreiben (binary-storage)
 
-- [ ] 5.1 Test schreiben: Zahl als Little-Endian, feste Breiten (→ „Zahl schreiben und lesen“, „Kodierung der Zahlen“). Fertig: rot.
-- [ ] 5.2 Zahlen in `BinaryWriter` und `BinaryReader` umsetzen. Fertig: grün.
-- [ ] 5.3 Test schreiben: leerer Text, Umlaute, Länge in Byte, Text mit 10 Byte in einer echten Datei, zu große Längenangabe (→ „Lesen und Schreiben von Werten“, „Kodierung der Texte“, „Gleiche Bytes auf beiden Systemen“). Fertig: rot.
-- [ ] 5.4 `writeString(text)` und `readString()` umsetzen. Fertig: grün, auch mit Sanitizern.
-- [ ] 5.5 Test schreiben: CRC32 von „123456789“ (→ „Prüfsumme“). Fertig: rot.
-- [ ] 5.6 CRC32 umsetzen. Fertig: grün.
+- [x] 5.1 Test schreiben: Zahl als Little-Endian, feste Breiten (→ „Zahl schreiben und lesen“, „Kodierung der Zahlen“). Fertig: rot.
+- [x] 5.2 Zahlen in `BinaryWriter` und `BinaryReader` umsetzen. Fertig: grün.
+- [x] 5.3 Test schreiben: leerer Text, Umlaute, Länge in Byte, Text mit 10 Byte in einer echten Datei, zu große Längenangabe (→ „Lesen und Schreiben von Werten“, „Kodierung der Texte“, „Gleiche Bytes auf beiden Systemen“). Fertig: rot.
+- [x] 5.4 `writeString(text)` und `readString()` umsetzen. Fertig: grün, auch mit Sanitizern.
+- [x] 5.5 Test schreiben: CRC32 von „123456789“ (→ „Prüfsumme“). Fertig: rot.
+- [x] 5.6 CRC32 umsetzen. Fertig: grün.
 
 ## 6. Speicher (binary-storage)
 
