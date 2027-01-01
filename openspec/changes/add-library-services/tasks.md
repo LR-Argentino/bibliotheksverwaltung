@@ -87,4 +87,4 @@ Alle Tests: isoliert mit `MemoryStorage`, Aufbau Arrange–Act–Assert, Fälle 
 
 - [x] 9.1 Prüfen, dass jeder `ErrorCode` einen auslösenden Test hat (→ „Jeder Fehlercode ist getestet“). Fertig: Liste im Pull Request, fehlende Tests ergänzt.
 - [x] 9.2 Suche mit einigen tausend Büchern lokal messen (→ „Antwortzeiten“). Fertig: unter 1 s.
-- [ ] 9.3 Pull Request öffnen. Fertig: alle Prüfungen grün, Abdeckung mindestens 80 %.
+- [x] 9.3 Pull Request öffnen. Fertig: alle Prüfungen grün, Abdeckung mindestens 80 %.
