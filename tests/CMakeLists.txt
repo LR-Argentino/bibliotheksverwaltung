@@ -21,6 +21,19 @@
           unit/ResultTest.cpp
           unit/InputTest.cpp
           unit/DailyReportTest.cpp
+          unit/SearchFormTest.cpp
+          unit/IdFormatTest.cpp
+          unit/InputCleaningTest.cpp
+          unit/ValidatorTest.cpp
+          unit/MessagesTest.cpp
+          unit/BinaryWriterTest.cpp
+          unit/BinaryReaderTest.cpp
+          unit/BinaryFileTest.cpp
+          unit/Crc32Test.cpp
+          unit/StorageTest.cpp
+          unit/FileHeaderTest.cpp
+          unit/RecordFormatTest.cpp
+          unit/BinaryStorageTest.cpp
   )
 
   add_executable(e2e_tests

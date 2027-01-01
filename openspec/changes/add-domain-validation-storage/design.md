@@ -34,7 +34,13 @@ Feldregeln wie „Titel nicht leer“ prüft weiterhin nur der `Validator`: Er s
 
 **Prüfziffern:** ein Durchlauf über höchstens 13 Stellen, also konstanter Aufwand.
 
-**CRC32** (reflektiertes Polynom `0xEDB88320`), selbst geschrieben, O(b) für b Bytes. Der Prüfwert `0xCBF43926` legt die Variante eindeutig fest. Alternative: externe Bibliothek. Verworfen, weil keine zusätzlichen Bibliotheken erlaubt sind.
+**Texte für die Suche mit utf8proc.** `searchKey` entsteht mit `utf8proc_map` und den Optionen `UTF8PROC_CASEFOLD | UTF8PROC_COMPOSE | UTF8PROC_STABLE`: Case Folding macht Groß- und Kleinschreibung gleich und „ß“ zu „ss“, danach werden zerlegte Zeichen zusammengesetzt (NFC). Der Suchbegriff MUST später dieselbe Umwandlung durchlaufen, sonst passen beide nicht zusammen. Gespeichert und angezeigt wird immer der ursprüngliche Text.
+- Eigene Funktion in `bib_core` als einzige Stelle, die utf8proc aufruft. Sie gibt den von der Bibliothek angelegten Speicher auch bei Ausnahmen frei (C++ Core Guidelines, R.1).
+- Ungültiges UTF-8 lehnt utf8proc ab. Die Funktion liefert den Text dann unverändert, damit ein einzelner Text weder Laden noch Suche verhindert.
+- Einbindung per FetchContent mit fester Version 2.12.0, wie bei GoogleTest, daher auf macOS und Windows gleich.
+- Alternativen: selbst geschriebene Umwandlung (nur wenige Buchstaben), uni-algo (letzte Version von 2023), ICU (für diesen Zweck zu groß), `QString` (`bib_core` bleibt ohne Qt).
+
+**CRC32** (reflektiertes Polynom `0xEDB88320`), selbst geschrieben, O(b) für b Bytes. Der Prüfwert `0xCBF43926` legt die Variante eindeutig fest. Alternative: externe Bibliothek, z. B. zlib. Am 01.01.2027 geprüft und verworfen: Gebraucht wird nur eine sehr kleine Funktion, dafür lohnt sich keine weitere Abhängigkeit auf beiden Systemen.
 
 **Zahlen byteweise schreiben** statt den Speicherinhalt einer Struktur zu kopieren. So sind Little-Endian und feste Breite unabhängig von Rechner und Compiler, und Füllbytes gelangen nicht in die Datei.
 
@@ -52,7 +58,8 @@ Feldregeln wie „Titel nicht leer“ prüft weiterhin nur der `Validator`: Er s
 
 - [Jedes Speichern schreibt die ganze Datei, O(n)] → bei der erwarteten Menge vertretbar, Nachweis im Lasttest (Schritt 5).
 - [Gültige Prüfsumme, aber widersprüchlicher Inhalt, z. B. Status passt nicht zu `borrowerId`] → das Konzept verlangt dafür keine Prüfung. Beim Laden zählt `borrowerId`, `Book` leitet den Status daraus ab. Nur selbst geschriebene Dateien haben eine gültige Prüfsumme.
-- [macOS kann Umlaute zerlegt liefern (Buchstabe + Trema)] → solche Texte bleiben beim Speichern gleich, können aber die Suche verfehlen.
+- [macOS kann Umlaute zerlegt liefern (Buchstabe + Trema)] → solche Texte bleiben beim Speichern gleich, für die Suche setzt utf8proc sie zusammen.
+- [Konfigurieren braucht Internet, auch ohne Tests] → utf8proc wird nur beim ersten Konfigurieren eines Build-Ordners geladen.
 
 - [Ohne `std::ios::binary` schreibt Windows das Byte 10 als zwei Bytes, die Datei wäre beschädigt] → eigener Test mit einem Text von 10 Byte Länge.
 - [Windows kann eine Datei meist nicht ersetzen, solange sie ein anderes Programm geöffnet hat, z. B. ein Virenscanner] → Ergebnis `StorageError`, die alte Datei bleibt erhalten.
@@ -60,7 +67,7 @@ Feldregeln wie „Titel nicht leer“ prüft weiterhin nur der `Validator`: Er s
 
 ## Offene Entscheidungen
 
-Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Am 28.12.2026 Meldungstexte bestätigt (OE-2.3, OE-2.10) und für Windows ergänzt: OE-2.9 entschieden, OE-2.11 neu begründet.
+Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Am 28.12.2026 Meldungstexte bestätigt (OE-2.3, OE-2.10) und für Windows ergänzt: OE-2.9 entschieden, OE-2.11 neu begründet. Am 29.12.2026 OE-2.7 geändert: externe Bibliotheken sind erlaubt, die Umwandlung übernimmt utf8proc.
 
 | Nr. | Frage | Entscheidung |
 |---|---|---|
@@ -70,7 +77,7 @@ Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Am 28.12.2026 Meldungstexte
 | OE-2.4 | Zählt „Zeichen“ bei Höchstlängen Unicode-Zeichen oder Bytes? „Ä“ hat in UTF-8 zwei Bytes. | Unicode-Zeichen (Codepoints) |
 | OE-2.5 | Welche Funktion prüft Datum und Suchbegriff? Der `Validator` hat laut Konzept keine dafür. | Prüfung in `LibraryService` (Schritt 3), Regel bleibt hier festgelegt |
 | OE-2.6 | Woher kennt der `Validator` das aktuelle Jahr, damit Grenzwerte dauerhaft testbar sind, und in welcher Zeitzone? | `Validator` erhält beim Erzeugen eine Uhr (dieselbe wie `LibraryService`, OE-3.11), Ortszeit. Die Signaturen bleiben wie im Konzept. |
-| OE-2.7 | Welche Buchstaben werden neben A–Z für `searchKey` umgewandelt: nur Ä, Ö, Ü oder auch É, Å usw.? | Ä, Ö, Ü |
+| OE-2.7 | Welche Buchstaben werden neben A–Z für `searchKey` umgewandelt: nur Ä, Ö, Ü oder auch É, Å usw.? | Alle Buchstaben, per Case Folding mit utf8proc. „ß“ und „ss“ gelten als gleich, ebenso zusammengesetzte und zerlegte Umlaute. (Bis 29.12.2026: nur Ä, Ö, Ü) |
 | OE-2.8 | Trennzeichen zwischen den Teilen von `searchKey`? Ohne Trennung findet die Suche Treffer über Feldgrenzen hinweg. | Zeilenumbruch, kommt nach der Bereinigung in keinem Feld vor |
 | OE-2.9 | Wo liegt `daten/`? Ein per Finder gestartetes Bundle hat „/“ als Arbeitsordner, ein relativer Pfad scheitert dort. Wer legt den Ordner an? | Ordner wird `BinaryStorage` übergeben und beim ersten Speichern angelegt. Ort: `AppLocalDataLocation` von Qt, Unterordner `daten/`. macOS: `~/Library/Application Support/Bibliotheksverwaltung/daten/`, Windows: `C:\Users\<Name>\AppData\Local\Bibliotheksverwaltung\daten\`. Der Ordner ist für den Benutzer beschreibbar, der Programmordner ist es nicht sicher. |
 | OE-2.10 | I6 verlangt bei unbekannter Version einen Hinweis auf die Version, der feste Text zu `CorruptFile` enthält keinen. | Text um einen Satz zur Version ergänzt, siehe `input-validation`, „Meldungen zu Dateifehlern“ |
@@ -79,3 +86,4 @@ Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Am 28.12.2026 Meldungstexte
 | OE-2.13 | Name der Testvariante von `IStorage`, die Schreibfehler simuliert? | `FailingStorage` |
 | OE-2.14 | Wird ein kleines „x“ als Prüfziffer einer ISBN-10 akzeptiert? | Ja, gespeichert wird „X“ |
 | OE-2.15 | Anzeige von IDs mit mehr Stellen (ab 100000 bzw. 10000)? | 5 bzw. 4 Ziffern als Mindestbreite |
+| OE-2.16 | Wie werden Bücher und Personen geändert, ohne dass `searchKey` veraltet? | Eine Funktion für alle bearbeitbaren Felder: `Book::edit(isbn, title, author, year)` und `Member::edit(firstName, lastName, email)`. Sie erzeugt `searchKey` neu. `id` und `borrowerId` bleiben gleich. Verworfen: eine Funktion je Feld (jede müsste an `searchKey` denken), neues Objekt anlegen (`borrowerId` ginge verloren). |

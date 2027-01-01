@@ -19,7 +19,7 @@ Alle Tests: isoliert mit `MemoryStorage`, Aufbau Arrange–Act–Assert, Fälle 
 - [ ] 2.4 `findById(id)` umsetzen. Fertig: grün.
 - [ ] 2.5 Test schreiben: Ändern, Löschen, Anlegen nach dem Löschen (→ „Löschen ohne Wiederverwendung der ID“). Fertig: rot.
 - [ ] 2.6 `update(book)` und `remove(id)` umsetzen. Fertig: grün.
-- [ ] 2.7 Test schreiben: „tolk“, „äpfel“, jedes durchsuchte Feld (→ „Textsuche“, „Durchsuchte Felder“). Fertig: rot.
+- [ ] 2.7 Test schreiben: „tolk“, „äpfel“, „strasse“, jedes durchsuchte Feld (→ „Textsuche“, „Durchsuchte Felder“). Fertig: rot.
 - [ ] 2.8 Textsuche in `search(query, status)` umsetzen. Fertig: grün.
 - [ ] 2.9 Test schreiben: leere Suche mit Statusfilter (→ „Statusfilter“). Fertig: rot.
 - [ ] 2.10 Statusfilter im selben Durchlauf ergänzen. Fertig: grün.

@@ -13,6 +13,13 @@ Legt die Datensätze der Bibliothek, die Hilfsstrukturen für Eingaben und Ergeb
 - **WHEN** ein `Book` mit gültigen Werten angelegt wird
 - **THEN** liefert jede Lesefunktion den gesetzten Wert im angegebenen Typ, und das Buch ist verfügbar
 
+### Requirement: Buch ändern
+`Book` SHALL mit `edit(isbn, title, author, year)` alle bearbeitbaren Felder zusammen ändern. `id` und `borrowerId` MUST dabei gleich bleiben.
+
+#### Scenario: Ausgeliehenes Buch ändern
+- **WHEN** ein an die Person 42 ausgeliehenes Buch mit `edit` geändert wird
+- **THEN** liefern die Lesefunktionen die neuen Werte, `id` ist unverändert und `borrowerId` weiterhin 42
+
 ### Requirement: Buch-ID
 Die `id` eines Buchs SHALL fortlaufend vergeben und nie wiederverwendet werden. Angezeigt wird sie als „B-“ und 5 Ziffern.
 
@@ -39,12 +46,31 @@ Die `id` eines Buchs SHALL fortlaufend vergeben und nie wiederverwendet werden. 
 - **WHEN** für ein verfügbares Buch `lendTo(0)` aufgerufen wird
 - **THEN** bleibt es `Available` mit `borrowerId` 0
 
+### Requirement: Suchform eines Textes
+Das System SHALL einen UTF-8-Text für die Suche in eine Form umwandeln, in der Unterschiede der Groß- und Kleinschreibung bei allen Buchstaben entfallen, „ß“ und „ss“ gleich sind und zusammengesetzte und zerlegte Zeichen gleich sind. Ungültiges UTF-8 MUST unverändert zurückgegeben werden.
+
+#### Scenario: Großbuchstaben und Umlaute
+- **WHEN** „ÄRGER“ bzw. „Émile“ umgewandelt wird
+- **THEN** ist das Ergebnis „ärger“ bzw. „émile“
+
+#### Scenario: Eszett
+- **WHEN** „Straße“ und „STRASSE“ umgewandelt werden
+- **THEN** ist das Ergebnis jeweils „strasse“
+
+#### Scenario: Zerlegter Umlaut
+- **WHEN** „Ä“ einmal als ein Zeichen und einmal als „A“ mit kombinierendem Trema umgewandelt wird
+- **THEN** ist das Ergebnis beide Male dasselbe „ä“ als ein Zeichen
+
+#### Scenario: Ungültiges UTF-8
+- **WHEN** ein Text umgewandelt wird, der mit dem einzelnen Byte `C3` endet
+- **THEN** ist das Ergebnis der unveränderte Text
+
 ### Requirement: Suchschlüssel eines Buchs
-`searchKey` eines Buchs SHALL Titel, Autor und ISBN in Kleinbuchstaben enthalten, durch Zeilenumbruch getrennt. Umgewandelt werden A–Z, Ä, Ö und Ü. Er wird beim Laden und Ändern erzeugt und MUST NOT gespeichert werden.
+`searchKey` eines Buchs SHALL Titel, Autor und ISBN in Suchform (→ „Suchform eines Textes“) enthalten, durch Zeilenumbruch getrennt. Er wird beim Laden und Ändern erzeugt und MUST NOT gespeichert werden.
 
 #### Scenario: Suchschlüssel nach Änderung
 - **WHEN** der Titel eines Buchs geändert wird
-- **THEN** enthält `searchKey` den neuen Titel, den Autor und die ISBN in Kleinbuchstaben
+- **THEN** enthält `searchKey` den neuen Titel, den Autor und die ISBN in Suchform
 
 #### Scenario: Suchschlüssel nach dem Laden
 - **WHEN** ein Buch aus der Datei geladen wird
@@ -57,6 +83,13 @@ Die `id` eines Buchs SHALL fortlaufend vergeben und nie wiederverwendet werden. 
 - **WHEN** ein `Member` mit gültigen Werten angelegt wird
 - **THEN** liefert jede Lesefunktion den gesetzten Wert
 
+### Requirement: Person ändern
+`Member` SHALL mit `edit(firstName, lastName, email)` alle bearbeitbaren Felder zusammen ändern. `id` MUST dabei gleich bleiben.
+
+#### Scenario: Person mit neuen Werten
+- **WHEN** eine Person mit `edit` geändert wird
+- **THEN** liefern die Lesefunktionen die neuen Werte, und `id` ist unverändert
+
 ### Requirement: Ausweis-Nr.
 Die `id` einer Person SHALL fortlaufend vergeben werden. Angezeigt wird sie als „A-“ und 4 Ziffern.
 
@@ -65,11 +98,11 @@ Die `id` einer Person SHALL fortlaufend vergeben werden. Angezeigt wird sie als 
 - **THEN** lautet die Ausweis-Nr. „A-0042“
 
 ### Requirement: Suchschlüssel einer Person
-`searchKey` einer Person SHALL Vorname, Nachname und E-Mail in Kleinbuchstaben enthalten, durch Zeilenumbruch getrennt. Umgewandelt werden A–Z, Ä, Ö und Ü. Er wird beim Laden und Ändern erzeugt und MUST NOT gespeichert werden.
+`searchKey` einer Person SHALL Vorname, Nachname und E-Mail in Suchform (→ „Suchform eines Textes“) enthalten, durch Zeilenumbruch getrennt. Er wird beim Laden und Ändern erzeugt und MUST NOT gespeichert werden.
 
 #### Scenario: Suchschlüssel nach Änderung
 - **WHEN** der Nachname einer Person geändert wird
-- **THEN** enthält `searchKey` Vorname, neuen Nachnamen und E-Mail in Kleinbuchstaben
+- **THEN** enthält `searchKey` Vorname, neuen Nachnamen und E-Mail in Suchform
 
 #### Scenario: Suchschlüssel nach dem Laden
 - **WHEN** eine Person aus der Datei geladen wird

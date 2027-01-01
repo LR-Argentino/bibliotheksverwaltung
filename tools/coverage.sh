@@ -30,7 +30,8 @@ report="$(llvm llvm-cov report "$build_dir/libs/core/libbib_core.a" \
 echo "$report"
 
 # Spalten der TOTAL-Zeile: je Anzahl, verfehlt, Prozent für Regions, Functions, Lines.
-percent="$(awk '$1 == "TOTAL" { sub("%", "", $10); print $10 }' <<< "$report")"
+line_cover_column=10
+percent="$(awk -v column="$line_cover_column" '$1 == "TOTAL" { sub("%", "", $column); print $column }' <<< "$report")"
 if [[ ! "$percent" =~ ^[0-9]+(\.[0-9]+)?$ ]]; then
   echo "Fehler: keine Abdeckung für libs/core/ gemessen." >&2
   exit 1

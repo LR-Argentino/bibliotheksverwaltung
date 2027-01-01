@@ -1,3 +1,11 @@
+include(FetchContent)
+FetchContent_Declare(
+        utf8proc
+        URL https://github.com/JuliaStrings/utf8proc/archive/refs/tags/v2.12.0.zip
+        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
+FetchContent_MakeAvailable(utf8proc)
+
 add_library(bib_core
         STATIC
         src/bib/Book.cpp
@@ -14,6 +22,35 @@ add_library(bib_core
         include/bib/Result.hpp
         include/bib/Transaction.hpp
         include/bib/TransactionType.hpp
+        include/bib/SearchForm.hpp
+        src/bib/SearchForm.cpp
+        include/bib/Id.hpp
+        include/bib/IdFormat.hpp
+        src/bib/IdFormat.cpp
+        include/bib/InputCleaning.hpp
+        src/bib/InputCleaning.cpp
+        include/bib/Messages.hpp
+        src/bib/Messages.cpp
+        include/bib/Clock.hpp
+        include/bib/Validator.hpp
+        src/bib/Validator.cpp
+        include/bib/BinaryWriter.hpp
+        src/bib/BinaryWriter.cpp
+        include/bib/BinaryReader.hpp
+        src/bib/BinaryReader.cpp
+        include/bib/Crc32.hpp
+        src/bib/Crc32.cpp
+        include/bib/StoredList.hpp
+        include/bib/LibraryData.hpp
+        include/bib/IStorage.hpp
+        include/bib/FileHeader.hpp
+        src/bib/FileHeader.cpp
+        include/bib/RecordFormat.hpp
+        src/bib/RecordFormat.cpp
+        include/bib/FileFormat.hpp
+        src/bib/FileFormat.cpp
+        include/bib/BinaryStorage.hpp
+        src/bib/BinaryStorage.cpp
 )
 
 target_include_directories(bib_core
@@ -21,4 +58,9 @@ target_include_directories(bib_core
         include
         PRIVATE
         src
+)
+
+target_link_libraries(bib_core
+        PRIVATE
+        utf8proc::utf8proc
 )

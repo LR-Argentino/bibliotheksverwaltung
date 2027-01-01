@@ -9,6 +9,7 @@ Anwendungslogik und Oberfläche brauchen eine geprüfte Grundlage: feste Datens�
 ## What Changes
 
 - Datensätze `Book`, `Member`, `Transaction` und Hilfstypen `BookInput`, `MemberInput`, `Result<T>`, `FieldError`, `ErrorCode`, `DailyReport`
+- Umwandlung von Texten für die Suche mit utf8proc: Groß- und Kleinschreibung, „ß“ und „ss“ sowie zusammengesetzte und zerlegte Umlaute gelten als gleich
 - `IdFormat` für die Anzeige und das Einlesen von Buch-ID und Ausweis-Nr.
 - `Validator` mit Bereinigung, Feldregeln und den Meldungen für `InvalidInput`
 - `IStorage` mit `BinaryStorage`, `BinaryReader`, `BinaryWriter`, `MemoryStorage` und einer Testvariante mit Schreibfehlern
@@ -38,4 +39,4 @@ Keine.
 
 - Neue Dateien in `libs/core/include/bib/`, `libs/core/src/bib/` und `tests/unit/`
 - Entfernt: `Version.hpp`, `Version.cpp`, `tests/unit/VersionTest.cpp`. `libs/app/src/bib/app/main.cpp` verliert den Bezug auf `bib::version()`.
-- Keine neuen Abhängigkeiten
+- Neue Abhängigkeit von `bib_core`: utf8proc 2.12.0 (C-Bibliothek, MIT-Lizenz), per FetchContent
