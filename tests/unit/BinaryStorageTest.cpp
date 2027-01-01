@@ -2,16 +2,12 @@
 
 #include <chrono>
 #include <cstddef>
-#include <cstdint>
 #include <filesystem>
-#include <fstream>
-#include <ios>
-#include <iterator>
 #include <span>
 #include <string>
 #include <system_error>
-#include <vector>
 
+#include "TestFiles.hpp"
 #include "bib/BinaryReader.hpp"
 #include "bib/BinaryStorage.hpp"
 #include "bib/BinaryWriter.hpp"
@@ -27,7 +23,9 @@
 namespace fs = std::filesystem;
 
 namespace {
-    using Bytes = std::vector<std::uint8_t>;
+    using bib::test::Bytes;
+    using bib::test::readBytes;
+    using bib::test::writeBytes;
 
     constexpr std::size_t checksumSize = 4;
     constexpr std::chrono::sys_seconds fixedTime{std::chrono::seconds{86400}};
@@ -36,38 +34,15 @@ namespace {
         return fixedTime;
     }
 
-    Bytes readBytes(const fs::path& file) {
-        std::ifstream in(file, std::ios::binary);
-        return {std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>()};
-    }
-
-    void writeBytes(const fs::path& file, const Bytes& bytes) {
-        std::ofstream out(file, std::ios::binary);
-        for (const std::uint8_t byte : bytes) {
-            out.put(static_cast<char>(byte));
-        }
-        out.close();
-        ASSERT_TRUE(out);
-    }
-
-    // Jeder Test bekommt einen eigenen Ordner, der danach wieder verschwindet.
-    class BinaryStorageTest : public testing::Test {
+    class BinaryStorageTest : public bib::test::TemporaryFolderTest {
     protected:
-        void SetUp() override {
-            fs::remove_all(root_);
-            fs::create_directories(root_);
-        }
-
         void TearDown() override {
             std::error_code ignored;
             // Windows löscht keine schreibgeschützten Dateien.
             fs::permissions(books_, fs::perms::owner_write, fs::perm_options::add, ignored);
-            fs::remove_all(root_, ignored);
+            TemporaryFolderTest::TearDown();
         }
 
-        const fs::path root_ = fs::path(testing::TempDir()) /
-                               (std::string("bib_BinaryStorageTest_") +
-                                testing::UnitTest::GetInstance()->current_test_info()->name());
         // Gibt es anfangs noch nicht, der Speicher legt ihn an.
         const fs::path folder_ = root_ / "daten";
         const fs::path books_ = folder_ / "buecher.dat";

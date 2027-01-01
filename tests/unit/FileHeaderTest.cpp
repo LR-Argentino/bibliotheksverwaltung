@@ -1,20 +1,16 @@
 #include <gtest/gtest.h>
 
-#include <cstdint>
 #include <filesystem>
-#include <fstream>
-#include <ios>
 #include <optional>
 #include <string>
-#include <system_error>
-#include <vector>
 
+#include "TestFiles.hpp"
 #include "bib/BinaryStorage.hpp"
 #include "bib/BinaryWriter.hpp"
 #include "bib/FileHeader.hpp"
 
 namespace {
-    using Bytes = std::vector<std::uint8_t>;
+    using bib::test::Bytes;
 
     // Kopf einer Buchdatei: Version 1, nächste freie ID 3, zwei Bücher.
     const Bytes bookHeaderBytes{
@@ -30,28 +26,9 @@ namespace {
         return writer.bytes();
     }
 
-    class FileHeaderFileTest : public testing::Test {
+    class FileHeaderFileTest : public bib::test::TemporaryFolderTest {
     protected:
-        // Läuft auch nach einem fehlgeschlagenen Test, es bleibt keine Datei liegen.
-        void TearDown() override {
-            std::error_code ignored;
-            std::filesystem::remove(path_, ignored);
-        }
-
-        void writeFile(const Bytes& bytes) const {
-            std::ofstream out(path_, std::ios::binary);
-            for (const std::uint8_t byte : bytes) {
-                out.put(static_cast<char>(byte));
-            }
-            out.close();
-            ASSERT_TRUE(out);
-        }
-
-        // Eigener Name je Test, damit gleichzeitig laufende Tests sich nicht stören.
-        const std::filesystem::path path_ =
-                std::filesystem::path(testing::TempDir()) /
-                (std::string("bib_FileHeaderTest_") +
-                 testing::UnitTest::GetInstance()->current_test_info()->name() + ".dat");
+        const std::filesystem::path path_ = root_ / "kopf.dat";
     };
 }
 
@@ -72,7 +49,7 @@ TEST(FileHeaderTest, StartsWithSignatureOfEachStore) {
 }
 
 TEST_F(FileHeaderFileTest, ReadsHeaderFromFile) {
-    ASSERT_NO_FATAL_FAILURE(writeFile(bookHeaderBytes));
+    ASSERT_NO_FATAL_FAILURE(bib::test::writeBytes(path_, bookHeaderBytes));
 
     const std::optional<bib::FileHeader> header = bib::BinaryStorage::readHeader(path_);
 
@@ -85,7 +62,7 @@ TEST_F(FileHeaderFileTest, ReadsHeaderFromFile) {
 
 TEST_F(FileHeaderFileTest, ReturnsNothingForIncompleteHeader) {
     // Ein Byte zu wenig.
-    ASSERT_NO_FATAL_FAILURE(writeFile(Bytes(bookHeaderBytes.begin(), bookHeaderBytes.end() - 1)));
+    ASSERT_NO_FATAL_FAILURE(bib::test::writeBytes(path_, Bytes(bookHeaderBytes.begin(), bookHeaderBytes.end() - 1)));
 
     EXPECT_FALSE(bib::BinaryStorage::readHeader(path_).has_value());
 }
