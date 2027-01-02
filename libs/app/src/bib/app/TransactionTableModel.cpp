@@ -9,6 +9,7 @@
 
 #include "bib/IdFormat.hpp"
 #include "bib/TransactionType.hpp"
+#include "bib/app/Badge.hpp"
 #include "bib/app/StringConversion.hpp"
 #include "bib/app/TableRoles.hpp"
 
@@ -77,6 +78,8 @@ namespace bib::app {
         switch (role) {
             case Qt::DisplayRole: return displayText(transaction, column);
             case sortRole: return sortValue(transaction, column);
+            case badgeRole:
+                return column == Column::Type ? QVariant::fromValue(badgeFor(transaction.type)) : QVariant();
             default: return {};
         }
     }

@@ -14,5 +14,10 @@ int runMainWindowTest(const QStringList& arguments);
 int runStartupTest(const QStringList& arguments);
 int runBookDialogTest(const QStringList& arguments);
 int runMemberDialogTest(const QStringList& arguments);
+int runBookViewTest(const QStringList& arguments);
+int runMemberViewTest(const QStringList& arguments);
+int runLoanViewTest(const QStringList& arguments);
+int runReportViewTest(const QStringList& arguments);
+int runThemeTest(const QStringList& arguments);
 
 #endif //BIBLIOTHEKSVERWALTUNG_TESTRUNS_HPP

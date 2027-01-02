@@ -8,6 +8,7 @@
 #include <QtLogging>
 
 #include "TestRuns.hpp"
+#include "bib/app/Theme.hpp"
 
 namespace {
     struct TestRun {
@@ -25,12 +26,20 @@ namespace {
         TestRun{"StartupTest", runStartupTest},
         TestRun{"BookDialogTest", runBookDialogTest},
         TestRun{"MemberDialogTest", runMemberDialogTest},
+        TestRun{"BookViewTest", runBookViewTest},
+        TestRun{"MemberViewTest", runMemberViewTest},
+        TestRun{"LoanViewTest", runLoanViewTest},
+        TestRun{"ReportViewTest", runReportViewTest},
+        TestRun{"ThemeTest", runThemeTest},
     };
 }
 
 // Aufruf: e2e_tests <Testklasse> [Argumente für Qt Test]
 int main(int argc, char* argv[]) {
     const QApplication app(argc, argv);
+
+    // Wie in der App, damit die Tests dieselbe Oberfläche bedienen.
+    bib::app::applyTheme();
 
     QStringList arguments = QApplication::arguments();
     if (arguments.size() < 2) {

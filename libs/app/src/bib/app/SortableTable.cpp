@@ -4,12 +4,14 @@
 #include <QItemSelectionModel>
 #include <QSortFilterProxyModel>
 
+#include "bib/app/BadgeDelegate.hpp"
 #include "bib/app/TableRoles.hpp"
 
 namespace bib::app {
     namespace {
         // Qt versteht die Spalte -1 als "nicht sortiert".
         constexpr int noColumn = -1;
+        constexpr int defaultRowHeight = 40;
     }
 
     SortableTable::SortableTable(QAbstractItemModel& model, QWidget* parent)
@@ -25,7 +27,14 @@ namespace bib::app {
         setSelectionBehavior(SelectRows);
         setSelectionMode(SingleSelection);
         setEditTriggers(NoEditTriggers);
+        setItemDelegate(new BadgeDelegate(this));
+        setShowGrid(false);
+        setWordWrap(false);
         verticalHeader()->hide();
+        verticalHeader()->setDefaultSectionSize(defaultRowHeight);
+        horizontalHeader()->setDefaultAlignment(Qt::AlignLeft | Qt::AlignVCenter);
+        // Sonst würde der Kopf der ausgewählten Spalte fett.
+        horizontalHeader()->setHighlightSections(false);
     }
 
     std::optional<int> SortableTable::selectedRow() const {
@@ -34,5 +43,11 @@ namespace bib::app {
             return std::nullopt;
         }
         return proxy_->mapToSource(rows.first()).row();
+    }
+
+    void SortableTable::selectModelRow(int row) {
+        const QModelIndex shown = proxy_->mapFromSource(proxy_->sourceModel()->index(row, 0));
+        selectRow(shown.row());
+        scrollTo(shown);
     }
 }

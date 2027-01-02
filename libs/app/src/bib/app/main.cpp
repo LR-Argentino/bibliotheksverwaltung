@@ -8,6 +8,7 @@
 #include "bib/Logger.hpp"
 #include "bib/app/MainWindow.hpp"
 #include "bib/app/Startup.hpp"
+#include "bib/app/Theme.hpp"
 
 namespace {
     std::chrono::sys_seconds currentTime() {
@@ -20,6 +21,8 @@ int main(int argc, char* argv[]) {
     // Der Name bestimmt auch den Ordner der Daten, siehe dataFolder().
     QApplication::setApplicationName("Bibliotheksverwaltung");
 
+    bib::app::applyTheme();
+
     const auto folder = bib::app::dataFolder();
     bib::BinaryStorage storage(folder, currentTime);
     const bib::Logger logger(folder);
@@ -28,7 +31,7 @@ int main(int argc, char* argv[]) {
         return EXIT_FAILURE;
     }
 
-    bib::app::MainWindow window(service);
+    bib::app::MainWindow window(service, currentTime);
     window.show();
     return QApplication::exec();
 }

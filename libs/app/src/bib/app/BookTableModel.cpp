@@ -4,10 +4,14 @@
 #include <cstddef>
 #include <utility>
 
+#include <QColor>
+#include <QFont>
 #include <QString>
 
-#include "bib/BookStatus.hpp"
 #include "bib/IdFormat.hpp"
+#include "bib/app/Badge.hpp"
+#include "bib/app/Colors.hpp"
+#include "bib/app/RecordText.hpp"
 #include "bib/app/StringConversion.hpp"
 #include "bib/app/TableRoles.hpp"
 
@@ -15,8 +19,11 @@ namespace bib::app {
     namespace {
         constexpr std::array columnTitles{"Buch-ID", "Titel", "Autor", "ISBN", "Jahr", "Status"};
 
-        QString statusText(BookStatus status) {
-            return status == BookStatus::Available ? QStringLiteral("Verfügbar") : QStringLiteral("Ausgeliehen");
+        // Nur die Strichstärke ist gesetzt, Schriftart und Größe kommen aus der Tabelle.
+        QFont emphasizedFont() {
+            QFont font;
+            font.setWeight(QFont::DemiBold);
+            return font;
         }
 
         QString displayText(const Book& book, BookTableModel::Column column) {
@@ -68,6 +75,11 @@ namespace bib::app {
         switch (role) {
             case Qt::DisplayRole: return displayText(book, column);
             case sortRole: return sortValue(book, column);
+            case Qt::FontRole: return column == Column::Title ? QVariant(emphasizedFont()) : QVariant();
+            case Qt::ForegroundRole:
+                return column == Column::Id ? QVariant(QColor(colors::secondaryText)) : QVariant();
+            case badgeRole:
+                return column == Column::Status ? QVariant::fromValue(badgeFor(book.status())) : QVariant();
             default: return {};
         }
     }

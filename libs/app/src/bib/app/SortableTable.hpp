@@ -21,6 +21,9 @@ namespace bib::app {
         // Zeile des ausgewählten Datensatzes im Modell, passend zu itemAt(row). Leer ohne Auswahl.
         std::optional<int> selectedRow() const;
 
+        // Wählt den Datensatz aus und scrollt zu ihm. row zählt wie bei selectedRow() im Modell.
+        void selectModelRow(int row);
+
     private:
         QSortFilterProxyModel* proxy_;
     };

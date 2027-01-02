@@ -4,15 +4,25 @@
 #include <cstddef>
 #include <utility>
 
+#include <QColor>
+#include <QFont>
 #include <QString>
 
 #include "bib/IdFormat.hpp"
+#include "bib/app/Colors.hpp"
 #include "bib/app/StringConversion.hpp"
 #include "bib/app/TableRoles.hpp"
 
 namespace bib::app {
     namespace {
         constexpr std::array columnTitles{"Ausweis-Nr.", "Name", "E-Mail"};
+
+        // Nur die Strichstärke ist gesetzt, Schriftart und Größe kommen aus der Tabelle.
+        QFont emphasizedFont() {
+            QFont font;
+            font.setWeight(QFont::DemiBold);
+            return font;
+        }
 
         QString displayText(const Member& member, MemberTableModel::Column column) {
             switch (column) {
@@ -59,6 +69,9 @@ namespace bib::app {
         switch (role) {
             case Qt::DisplayRole: return displayText(member, column);
             case sortRole: return sortValue(member, column);
+            case Qt::FontRole: return column == Column::Name ? QVariant(emphasizedFont()) : QVariant();
+            case Qt::ForegroundRole:
+                return column == Column::Id ? QVariant(QColor(colors::secondaryText)) : QVariant();
             default: return {};
         }
     }

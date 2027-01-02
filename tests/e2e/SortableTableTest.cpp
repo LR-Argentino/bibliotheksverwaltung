@@ -111,6 +111,17 @@ private slots:
         QCOMPARE(model.itemAt(*table.selectedRow()).title(), std::string("Krabat"));
     }
 
+    void selectsRowOfModel() {
+        BookTableModel model;
+        SortableTable table(model);
+        model.setItems({book(1, "Momo"), book(2, "Krabat")});
+        table.sortByColumn(static_cast<int>(Column::Title), Qt::AscendingOrder);
+
+        table.selectModelRow(1);
+        QCOMPARE(table.selectedRow(), std::optional<int>(1));
+        QCOMPARE(table.selectionModel()->selectedRows().constFirst().row(), 0);
+    }
+
     void hasNoSelectedRowAtFirst() {
         BookTableModel model;
         const SortableTable table(model);

@@ -218,3 +218,55 @@ Das Programm SHALL ohne Schulung bedienbar sein. Alle Ansichten MUST einheitlich
 #### Scenario: Erste Benutzung
 - **WHEN** eine Person das Programm zum ersten Mal benutzt
 - **THEN** kann sie ohne Schulung ein Buch anlegen und ausleihen
+
+### Requirement: Farben
+Die Oberfläche SHALL die Farben aus dem Mockup verwenden und immer hell sein, auch wenn das Betriebssystem im dunklen Modus läuft. Alle Ansichten und Dialoge MUST dieselben Werte benutzen:
+
+| Verwendung | Fläche | Text | Rahmen |
+|---|---|---|---|
+| Fenster | `#E9ECF1` | `#1D2330` | – |
+| Karte, Tabelle, Dialog, Eingabefeld | `#FFFFFF` | `#1D2330` | `#D5D9E0`, Eingabefeld `#C5CCD6` |
+| Nebentext, Beschriftung, Spalte mit ID | – | `#4A5466`, kleine Beschriftung `#5A6474` | – |
+| Navigationsleiste | `#F7F8FA` | `#2B3341` | `#D5D9E0` |
+| Navigationseintrag, Maus darüber | `#E4E9F0` | `#2B3341` | – |
+| Navigationseintrag, gewählt | `#DCE8F5` | `#164F80` | – |
+| Statusleiste | `#DDE2EA` | `#3A4352` | `#C9D0DA` |
+| Tabellenkopf | `#F3F5F8` | `#4A5466` | `#D5D9E0` |
+| Tabellenzeile | `#FFFFFF` | `#1D2330` | Trennlinie `#EBEEF2` |
+| Tabellenzeile, gewählt | `#E6F0FA` | `#1D2330` | – |
+| Knopf | `#FFFFFF`, Maus darüber `#F1F4F8` | `#1D2330` | `#C5CCD6` |
+| Hauptknopf („Neues Buch“, „Speichern“, „… buchen“, „OK“) | `#1F6FB2`, Maus darüber `#16548A` | `#FFFFFF` | wie Fläche |
+| Hauptknopf, gesperrt | `#C9D0DA` | `#4A5466` | wie Fläche |
+| Löschen in einer Ansicht | `#FFFFFF` | `#B42318` | `#E3B1AB` |
+| Löschen in der Bestätigung | `#B42318`, Maus darüber `#912018` | `#FFFFFF` | wie Fläche |
+| Feld mit Fokus | `#FFFFFF` | `#1D2330` | `#1F6FB2` |
+| Feld nur zum Lesen | `#F3F5F8` | `#4A5466` | `#C5CCD6` |
+| Feld mit Fehler, Meldung darunter | `#FFF8F7` | `#1D2330`, Meldung `#A4201A` | `#B42318` |
+| Schild „Verfügbar“ | `#E3F3E8` | `#1E6B3D` | – |
+| Schild „Ausgeliehen“ und „Ausleihe“ | `#FDF1D8` | `#7A4F00` | – |
+| Schild „Rückgabe“ | `#E6F0FA` | `#164F80` | – |
+| Hinweis „Ausgeliehen an …“ | `#FDF1D8` | `#5C3B00` | – |
+| Kontrollanzeige | `#F6F8FB` | `#1D2330` | `#E1E5EB` |
+
+#### Scenario: Dunkler Modus des Betriebssystems
+- **WHEN** das Betriebssystem im dunklen Modus läuft und das Programm startet
+- **THEN** erscheint die Oberfläche trotzdem in den hellen Farben
+
+#### Scenario: Hauptknopf
+- **WHEN** die Ansicht „Bücher“ geöffnet ist
+- **THEN** hat „Neues Buch“ die Fläche `#1F6FB2` und „Löschen“ bei gewähltem Buch die Schrift `#B42318`
+
+#### Scenario: Status als Schild
+- **WHEN** die Tabelle ein verfügbares und ein ausgeliehenes Buch zeigt
+- **THEN** steht der Status jeweils in einem Schild mit den Farben für „Verfügbar“ bzw. „Ausgeliehen“
+
+#### Scenario: Vorgang als Schild
+- **WHEN** eine Tabelle eine Ausleihe und eine Rückgabe zeigt
+- **THEN** steht der Vorgang jeweils in einem Schild mit den Farben für „Ausleihe“ bzw. „Rückgabe“
+
+### Requirement: Symbole und Fenstertitel
+Die vier Einträge der Navigationsleiste, der Knopf zum Anlegen und das Suchfeld SHALL die Symbole aus dem Mockup zeigen. Der Fenstertitel MUST die geöffnete Ansicht nennen.
+
+#### Scenario: Titel der Ansicht
+- **WHEN** die Ansicht „Bücher“ geöffnet wird
+- **THEN** lautet der Fenstertitel „Bibliotheksverwaltung – Bücher“

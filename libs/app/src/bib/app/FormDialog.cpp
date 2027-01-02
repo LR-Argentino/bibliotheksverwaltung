@@ -5,53 +5,50 @@
 #include <QDialogButtonBox>
 #include <QFocusEvent>
 #include <QFormLayout>
+#include <QFrame>
 #include <QLabel>
 #include <QLineEdit>
 #include <QPushButton>
-#include <QStyle>
 #include <QVBoxLayout>
 #include <QtLogging>
 
+#include "bib/app/FieldMarking.hpp"
 #include "bib/app/StringConversion.hpp"
+#include "bib/app/Theme.hpp"
 
 namespace bib::app {
     namespace {
         constexpr int dialogWidth = 600;
-        constexpr auto invalidProperty = "invalid";
+        constexpr int sideMargin = 24;
+        constexpr int rowSpacing = 14;
+        constexpr int fieldHeight = 36;
 
-        // Farben aus dem Mockup. Die Textfarbe steht dabei, damit sie auch im dunklen Modus lesbar bleibt.
-        constexpr auto styleSheetText = R"(
-            QLineEdit[invalid="true"], QSpinBox[invalid="true"] {
-                border: 1px solid #B42318;
-                background: #FFF8F7;
-                color: #1D2330;
-            }
-            QLabel[errorText="true"] { color: #D92D20; }
-        )";
-
-        void setMarked(QWidget& editor, bool marked) {
-            editor.setProperty(invalidProperty, marked);
-            // Qt wertet das Stylesheet nach einer geänderten Property nicht von selbst neu aus.
-            editor.style()->unpolish(&editor);
-            editor.style()->polish(&editor);
+        // Steht in der Mitte des Felds, auch wenn darunter noch eine Meldung erscheint.
+        QLabel* createCaption(const QString& text, QWidget* field, QWidget* parent) {
+            auto* caption = new QLabel(text, parent);
+            caption->setBuddy(field);
+            caption->setFixedHeight(fieldHeight);
+            return caption;
         }
     }
 
     FormDialog::FormDialog(const QString& title, const QString& idLabel, QWidget* parent)
         : QDialog(parent), id_(new QLineEdit(this)), form_(new QFormLayout), saveButton_(new QPushButton("Speichern", this)) {
         setWindowTitle(title);
-        setStyleSheet(styleSheetText);
 
         id_->setObjectName("id");
         id_->setReadOnly(true);
         // Mit Tab geht es direkt zum ersten Eingabefeld, kopieren lässt sich die ID trotzdem.
         id_->setFocusPolicy(Qt::ClickFocus);
         setId("Wird automatisch vergeben.");
-        form_->addRow(idLabel, id_);
+        form_->addRow(createCaption(idLabel, id_, this), id_);
         form_->setFieldGrowthPolicy(QFormLayout::ExpandingFieldsGrow);
+        form_->setLabelAlignment(Qt::AlignLeft | Qt::AlignTop);
+        form_->setVerticalSpacing(rowSpacing);
 
         saveButton_->setObjectName("save");
         saveButton_->setDefault(true);
+        setButtonStyle(*saveButton_, ButtonStyle::Primary);
         auto* cancelButton = new QPushButton("Abbrechen", this);
         cancelButton->setObjectName("cancel");
         cancelButton->setAutoDefault(false);
@@ -62,11 +59,27 @@ namespace bib::app {
         connect(buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
         connect(buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
 
+        auto* hint = new QLabel("* Pflichtfeld", this);
+        hint->setProperty("textStyle", "caption");
+        auto* body = new QVBoxLayout;
+        body->setContentsMargins(sideMargin, 20, sideMargin, 20);
+        body->setSpacing(rowSpacing);
+        body->addLayout(form_);
+        body->addWidget(hint);
+        body->addStretch();
+
+        // Abgesetzte Leiste für die Knöpfe, über die ganze Breite.
+        auto* footer = new QFrame(this);
+        footer->setObjectName("footer");
+        auto* footerLayout = new QVBoxLayout(footer);
+        footerLayout->setContentsMargins(sideMargin, 16, sideMargin, 16);
+        footerLayout->addWidget(buttons);
+
         auto* layout = new QVBoxLayout(this);
-        layout->addLayout(form_);
-        layout->addWidget(new QLabel("* Pflichtfeld", this));
-        layout->addStretch();
-        layout->addWidget(buttons);
+        layout->setContentsMargins({});
+        layout->setSpacing(0);
+        layout->addLayout(body, 1);
+        layout->addWidget(footer);
         setMinimumWidth(dialogWidth);
     }
 
@@ -99,16 +112,9 @@ namespace bib::app {
         editor->setObjectName(name);
         editor->installEventFilter(this);
 
-        auto* error = new QLabel(this);
-        error->setObjectName(name + "Error");
-        error->setProperty("errorText", true);
-        error->setWordWrap(true);
-        // Ohne Expanding wäre die Meldung unter einem schmalen Feld zu schmal und würde abgeschnitten.
-        error->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
-        error->hide();
+        auto* error = createErrorLabel(toQString(name + "Error"), this);
 
-        auto* caption = new QLabel(label, this);
-        caption->setBuddy(editor);
+        QLabel* const caption = createCaption(label, editor, this);
         auto* column = new QVBoxLayout;
         column->addWidget(editor);
         column->addWidget(error);

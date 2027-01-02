@@ -6,6 +6,8 @@
 
 #include <QMainWindow>
 
+#include "bib/Clock.hpp"
+
 class QLabel;
 class QListWidget;
 class QStackedWidget;
@@ -15,6 +17,8 @@ namespace bib {
 }
 
 namespace bib::app {
+    enum class Icon;
+
     // Hauptfenster: links die Navigationsleiste, rechts die gewählte Ansicht, unten die Statusleiste.
     class MainWindow : public QMainWindow {
         Q_OBJECT
@@ -23,7 +27,8 @@ namespace bib::app {
         // In der Reihenfolge der Navigationsleiste.
         enum class View { Loans, Books, Members, Report };
 
-        explicit MainWindow(const LibraryService& service, QWidget* parent = nullptr);
+        // service muss länger leben als das Fenster.
+        MainWindow(LibraryService& service, const Clock& clock, QWidget* parent = nullptr);
 
         // Wechselt die Ansicht und markiert ihren Eintrag in der Navigationsleiste.
         void showView(View view);
@@ -33,7 +38,7 @@ namespace bib::app {
 
     private:
         // Muss in der Reihenfolge von View aufgerufen werden.
-        void addView(const QString& title, QWidget* view);
+        void addView(const QString& title, Icon icon, QWidget* view);
 
         QListWidget* navigation_;
         QStackedWidget* views_;

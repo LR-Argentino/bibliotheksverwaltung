@@ -38,36 +38,42 @@
 
 ## 5. Ansicht Bücher
 
-- [ ] 5.1 Test schreiben: Suche und Statusfilter (→ „Suchen und filtern“). Fertig: rot.
-- [ ] 5.2 Tabelle, `onSearchChanged(text)` und `onFilterChanged(status)` umsetzen. Fertig: grün.
-- [ ] 5.3 Test schreiben: Detailspalte eines ausgeliehenen Buchs (→ „Ausgeliehenes Buch auswählen“). Fertig: rot.
-- [ ] 5.4 Detailspalte umsetzen. Fertig: grün.
-- [ ] 5.5 Test schreiben: anlegen, bearbeiten, löschen mit und ohne Bestätigung, Regelverstoß als Dialog (→ „Buch anlegen, bearbeiten, löschen“, „Löschen bestätigen“, „Regelverstöße anzeigen“). Fertig: rot.
-- [ ] 5.6 `onAdd()`, `onEdit()` und `onDelete()` umsetzen. Fertig: grün.
+- [x] 5.1 Test schreiben: Suche und Statusfilter (→ „Suchen und filtern“). Fertig: rot.
+- [x] 5.2 Tabelle, `onSearchChanged(text)` und `onFilterChanged(status)` umsetzen. Fertig: grün.
+- [x] 5.3 Test schreiben: Detailspalte eines ausgeliehenen Buchs (→ „Ausgeliehenes Buch auswählen“). Fertig: rot.
+- [x] 5.4 Detailspalte umsetzen. Fertig: grün.
+- [x] 5.5 Test schreiben: anlegen, bearbeiten, löschen mit und ohne Bestätigung, Regelverstoß als Dialog (→ „Buch anlegen, bearbeiten, löschen“, „Löschen bestätigen“, „Regelverstöße anzeigen“). Fertig: rot.
+- [x] 5.6 `onAdd()`, `onEdit()` und `onDelete()` umsetzen. Fertig: grün.
 
 ## 6. Ansicht Ausleihende
 
-- [ ] 6.1 Test schreiben: Suche und Detailspalte mit Büchern (→ „Person suchen“, „Person auswählen“). Fertig: rot.
-- [ ] 6.2 Tabelle, Suche und Detailspalte umsetzen. Fertig: grün.
-- [ ] 6.3 Test schreiben: anlegen, bearbeiten, löschen (→ „Person anlegen, bearbeiten, löschen“). Fertig: rot.
-- [ ] 6.4 `onAdd()`, `onEdit()` und `onDelete()` umsetzen. Fertig: grün.
+- [x] 6.1 Test schreiben: Suche und Detailspalte mit Büchern (→ „Person suchen“, „Person auswählen“). Fertig: rot.
+- [x] 6.2 Tabelle, Suche und Detailspalte umsetzen. Fertig: grün.
+- [x] 6.3 Test schreiben: anlegen, bearbeiten, löschen (→ „Person anlegen, bearbeiten, löschen“). Fertig: rot.
+- [x] 6.4 `onAdd()`, `onEdit()` und `onDelete()` umsetzen. Fertig: grün.
 
 ## 7. Ansicht Ausleihe und Rückgabe
 
-- [ ] 7.1 Test schreiben: erlaubte Zeichen und falsches Präfix (→ „ID-Felder“). Fertig: rot.
-- [ ] 7.2 ID-Felder und `onInputChanged()` umsetzen. Fertig: grün.
-- [ ] 7.3 Test schreiben: Name, Titel und Status vor dem Buchen (→ „Kontrollanzeige“). Fertig: rot.
-- [ ] 7.4 `showPreview()` umsetzen. Fertig: grün.
-- [ ] 7.5 Test schreiben: Ausleihe, Rückgabe und Tagesliste (→ „Ansicht Ausleihe und Rückgabe“, „Vorgänge des aktuellen Tages“). Fertig: rot.
-- [ ] 7.6 `onLend()`, `onReturn()` und die Tagesliste umsetzen. Fertig: grün.
+- [x] 7.1 Test schreiben: erlaubte Zeichen und falsches Präfix (→ „ID-Felder“). Fertig: rot.
+- [x] 7.2 ID-Felder und `onInputChanged()` umsetzen. Fertig: grün.
+- [x] 7.3 Test schreiben: Name, Titel und Status vor dem Buchen (→ „Kontrollanzeige“). Fertig: rot.
+- [x] 7.4 `showPreview()` umsetzen. Fertig: grün.
+- [x] 7.5 Test schreiben: Ausleihe, Rückgabe und Tagesliste (→ „Ansicht Ausleihe und Rückgabe“, „Vorgänge des aktuellen Tages“). Fertig: rot.
+- [x] 7.6 `onLend()`, `onReturn()` und die Tagesliste umsetzen. Fertig: grün.
 
 ## 8. Ansicht Tagesbericht
 
-- [ ] 8.1 Test schreiben: Datum wählen, morgiges Datum, Anzahlen und Vorgänge (→ „Ansicht Tagesbericht“, „Datumsauswahl“). Fertig: rot.
-- [ ] 8.2 `onDateChanged(date)` und `showReport(report)` umsetzen. Fertig: grün.
+- [x] 8.1 Test schreiben: Datum wählen, morgiges Datum, Anzahlen und Vorgänge (→ „Ansicht Tagesbericht“, „Datumsauswahl“). Fertig: rot.
+- [x] 8.2 `onDateChanged(date)` und `showReport(report)` umsetzen. Fertig: grün.
 
-## 9. Abschluss
+## 9. Gestaltung
 
-- [ ] 9.1 Alle Ansichten und Dialoge mit dem Mockup vergleichen (→ „Vergleich mit dem Mockup“). Fertig: Abweichungen behoben oder begründet.
-- [ ] 9.2 Eine Person ohne Einweisung ein Buch anlegen und ausleihen lassen (→ „Erste Benutzung“). Fertig: Beobachtungen notiert.
-- [ ] 9.3 Pull Request öffnen. Fertig: alle Prüfungen grün.
+- [x] 9.1 Farben aus dem Mockup in die Spec übernehmen (→ „Farben“, „Symbole und Fenstertitel“). Fertig: Spec gültig.
+- [x] 9.2 Test schreiben: helle Farben, Knöpfe, Schilder, Symbole, Fenstertitel. Fertig: rot.
+- [x] 9.3 Farben, Stylesheet, Schilder und Symbole umsetzen. Fertig: grün.
+
+## 10. Abschluss
+
+- [ ] 10.1 Alle Ansichten und Dialoge mit dem Mockup vergleichen (→ „Vergleich mit dem Mockup“). Fertig: Abweichungen behoben oder begründet.
+- [ ] 10.2 Eine Person ohne Einweisung ein Buch anlegen und ausleihen lassen (→ „Erste Benutzung“). Fertig: Beobachtungen notiert.
+- [ ] 10.3 Pull Request öffnen. Fertig: alle Prüfungen grün.

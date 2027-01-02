@@ -31,7 +31,7 @@ Motivation: siehe proposal.md, „Why“. `libs/app/` enthält bisher nur `main.
 
 ## Offene Entscheidungen
 
-Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Der Text für Personen (OE-4.6) kam am 02.01.2027 dazu.
+Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Der Text für Personen (OE-4.6) und die Gestaltung (OE-4.12 bis OE-4.14) kamen am 02.01.2027 dazu.
 
 | Nr. | Frage | Entscheidung |
 |---|---|---|
@@ -46,3 +46,6 @@ Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Der Text für Personen (OE-
 | OE-4.9 | Das Mockup nutzt die Schrift Inter. Mitliefern oder Systemschrift? | Systemschrift, keine zusätzliche Datei |
 | OE-4.10 | Regel „erst der Test“: Womit wird die Oberfläche in diesem Schritt getestet? Das Konzept sieht Qt Test nur für End-to-End-Tests vor. | Qt Test im Programm `e2e_tests`, E1–E13 folgen in Schritt 5 |
 | OE-4.11 | Wie erreichen die Tests die Fensterklassen? Eine App lässt sich nicht als Bibliothek einbinden. | Quellen aus `libs/app/src/bib/app/` zusätzlich in das Testprogramm übersetzen, kein weiteres Target |
+| OE-4.12 | Das Mockup zeigt nur ein helles Design. Wie sieht das Programm im dunklen Modus des Betriebssystems aus, und wie gleichen sich macOS und Windows? | Immer hell, auf beiden Systemen mit dem Qt-Stil „Fusion“. Farben stehen an einer Stelle (`Colors.hpp`), die Gestaltung in einem Stylesheet für das ganze Programm (`Theme.cpp`) |
+| OE-4.13 | Das Mockup zeigt ISBNs mit Bindestrichen, gespeichert sind nur Ziffern. | Ohne Bindestriche. Ihre Stellen hängen von Land und Verlag ab und bräuchten eine eigene, zu pflegende Tabelle |
+| OE-4.14 | Das Mockup enthält Symbole als SVG. Qt liest SVG nur mit einem zusätzlichen Modul. | Symbole mit `QPainter` zeichnen, keine neue Abhängigkeit. Ausnahme: die Pfeile in Auswahlliste, Jahr und Datum. Ein Stylesheet lädt sie nur aus Bilddateien, sie liegen als PNG in `libs/app/data/` |
