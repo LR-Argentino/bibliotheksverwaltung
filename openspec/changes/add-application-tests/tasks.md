@@ -7,18 +7,18 @@
 ## 1. Vorbereitung
 
 - [x] 1.1 OE-5.1 bis OE-5.6 entscheiden und in design.md eintragen, betroffene Specs anpassen. Fertig: keine Zeile mehr offen.
-- [ ] 1.2 Feature-Branch `add-application-tests` anlegen. Fertig: `git branch --show-current` zeigt ihn.
-- [ ] 1.3 Target `integration_tests` mit Label `integration` und temporärem Ordner je Test anlegen (→ „Integrationstests mit echten Dateien“). Fertig: `ctest -L integration` startet es, der Ordner ist danach entfernt.
+- [x] 1.2 Feature-Branch `add-application-tests` anlegen. Fertig: `git branch --show-current` zeigt ihn.
+- [x] 1.3 Target `integration_tests` mit Label `integration` und temporärem Ordner je Test anlegen (→ „Integrationstests mit echten Dateien“). Fertig: `ctest -L integration` startet es, der Ordner ist danach entfernt.
 
 ## 2. Integrationstests
 
-- [ ] 2.1 Test schreiben: I1 Speichern und neu laden. Fertig: grün.
-- [ ] 2.2 Test schreiben: I2 Start ohne Dateien. Fertig: grün.
-- [ ] 2.3 Test schreiben: I9 Umlaute und Sonderzeichen. Fertig: grün.
-- [ ] 2.4 Test schreiben: I3 gekürzte Datei und I4 verändertes Byte. Fertig: grün, Datei unverändert.
-- [ ] 2.5 Test schreiben: I5 falsche Kennung und I6 unbekannte Formatversion. Fertig: grün, Meldung zu I6 nennt die Version.
-- [ ] 2.6 Test schreiben: I7 Abbruch beim Speichern. Fertig: grün.
-- [ ] 2.7 Test schreiben: I8 schreibgeschützte Datei. Fertig: grün, Bestand unverändert.
+- [x] 2.1 Test schreiben: I1 Speichern und neu laden. Fertig: grün.
+- [x] 2.2 Test schreiben: I2 Start ohne Dateien. Fertig: grün.
+- [x] 2.3 Test schreiben: I9 Umlaute und Sonderzeichen. Fertig: grün.
+- [x] 2.4 Test schreiben: I3 gekürzte Datei und I4 verändertes Byte. Fertig: grün, Datei unverändert.
+- [x] 2.5 Test schreiben: I5 falsche Kennung und I6 unbekannte Formatversion. Fertig: grün, Meldung zu I6 nennt die Version.
+- [x] 2.6 Test schreiben: I7 Abbruch beim Speichern. Fertig: grün.
+- [x] 2.7 Test schreiben: I8 schreibgeschützte Datei. Fertig: grün, Bestand unverändert.
 
 ## 3. End-to-End-Tests
 

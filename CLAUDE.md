@@ -83,5 +83,5 @@ Work is planned in `openspec/`: `specs/` holds the specs of completed changes, `
 - `class` when there is an invariant (private fields ending in `_`, getters named after the field: `title()`), otherwise `struct`.
 - New files must be added by hand to `libs/core/CMakeLists.txt`, `libs/app/CMakeLists.txt` or `tests/CMakeLists.txt`.
 - Tests are named `<Name>Test.cpp`: GoogleTest for unit and integration, Qt Test for e2e (runs with `QT_QPA_PLATFORM=offscreen`).
-- Every test needs a CTest label (`unit`, `integration`, `e2e`), otherwise CI skips it. The planned load test intentionally gets none of these. With the first integration test, change that CI step to `--no-tests=error`.
+- Every test needs a CTest label (`unit`, `integration`, `e2e`), otherwise CI skips it. The planned load test intentionally gets none of these.
 - Each change gets its own feature branch and reaches `master` only by pull request with green CI. CI runs on push only.

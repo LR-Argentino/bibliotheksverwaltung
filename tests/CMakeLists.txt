@@ -42,6 +42,12 @@
           unit/LibraryServiceTest.cpp
   )
 
+  add_executable(integration_tests
+          integration/SaveAndReloadTest.cpp
+          integration/DamagedFilesTest.cpp
+          integration/FailedSaveTest.cpp
+  )
+
   # Eine App lässt sich nicht einbinden wie eine Bibliothek. Deshalb werden ihre Quellen
   # (ohne main.cpp) hier ein zweites Mal übersetzt (OE-4.11 in add-desktop-ui).
   set(app_source_dir ${PROJECT_SOURCE_DIR}/libs/app/src)
@@ -123,6 +129,18 @@
           GTest::gtest_main
   )
 
+  target_include_directories(integration_tests
+          PRIVATE
+          # TestFiles.hpp und TestTime.hpp
+          unit
+  )
+
+  target_link_libraries(integration_tests
+          PRIVATE
+          bib_core
+          GTest::gtest_main
+  )
+
   target_link_libraries(e2e_tests
           PRIVATE
           bib_core
@@ -132,10 +150,15 @@
 
   include(GoogleTest)
 
-  # TODO: Teststufen: unit, integration, e2e. Spätere integration_tests bekommen das Label "integration".
+  # Teststufen: unit, integration, e2e. Die CI startet jede Stufe über ihr Label.
   gtest_discover_tests(core_tests
           PROPERTIES
           LABELS "unit"
+  )
+
+  gtest_discover_tests(integration_tests
+          PROPERTIES
+          LABELS "integration"
   )
 
   # Ein Programm für alle Testklassen: Das Argument wählt die Klasse aus.

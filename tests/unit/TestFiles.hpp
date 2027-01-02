@@ -3,6 +3,7 @@
 
 #include <gtest/gtest.h>
 
+#include <cstddef>
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
@@ -11,6 +12,9 @@
 #include <string>
 #include <system_error>
 #include <vector>
+
+#include "bib/BinaryWriter.hpp"
+#include "bib/Crc32.hpp"
 
 // Gemeinsame Hilfen für Tests, die echte Dateien brauchen.
 namespace bib::test {
@@ -29,6 +33,18 @@ namespace bib::test {
         }
         out.close();
         ASSERT_TRUE(out);
+    }
+
+    // Jede Datendatei endet mit einer CRC-32 über alle Bytes davor.
+    inline constexpr std::size_t checksumSize = 4;
+
+    // Ersetzt die Prüfsumme, damit eine andere Prüfung den Fehler finden muss.
+    inline Bytes withValidChecksum(Bytes bytes) {
+        bytes.resize(bytes.size() - checksumSize);
+        BinaryWriter checksum;
+        checksum.writeU32(crc32(bytes));
+        bytes.insert(bytes.end(), checksum.bytes().begin(), checksum.bytes().end());
+        return bytes;
     }
 
     // Jeder Test bekommt einen eigenen leeren Ordner, der danach wieder verschwindet.

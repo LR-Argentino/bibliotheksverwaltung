@@ -71,10 +71,8 @@ jobs:
       - name: Unit tests
         run: ctest --test-dir build -L '^unit$' --no-tests=error --output-on-failure
 
-      # Bis Schritt 5 des Projektplans gibt es noch keine Integrationstests.
-      # Mit dem ersten Integrationstest auf --no-tests=error umstellen.
       - name: Integration tests
-        run: ctest --test-dir build -L '^integration$' --no-tests=ignore --output-on-failure
+        run: ctest --test-dir build -L '^integration$' --no-tests=error --output-on-failure
 
       - name: End-to-end tests
         run: ctest --test-dir build -L '^e2e$' --no-tests=error --output-on-failure

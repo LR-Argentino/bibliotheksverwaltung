@@ -12,7 +12,6 @@
 #include "TestFiles.hpp"
 #include "bib/BinaryReader.hpp"
 #include "bib/BinaryStorage.hpp"
-#include "bib/BinaryWriter.hpp"
 #include "bib/Book.hpp"
 #include "bib/Crc32.hpp"
 #include "bib/ErrorCode.hpp"
@@ -26,10 +25,11 @@ namespace fs = std::filesystem;
 
 namespace {
     using bib::test::Bytes;
+    using bib::test::checksumSize;
     using bib::test::readBytes;
+    using bib::test::withValidChecksum;
     using bib::test::writeBytes;
 
-    constexpr std::size_t checksumSize = 4;
     constexpr std::chrono::sys_seconds fixedTime{std::chrono::seconds{86400}};
 
     std::chrono::sys_seconds fixedClock() {
@@ -244,15 +244,6 @@ namespace {
     // Kennung 0–3, Version 4–5, nächste ID 6–9, Anzahl 10–13, dann id 14–17 und Textlänge ab 18.
     constexpr std::size_t versionOffset = 4;
     constexpr std::size_t firstTextLengthOffset = 18;
-
-    // Ersetzt die Prüfsumme, damit eine andere Prüfung den Fehler finden muss.
-    Bytes withValidChecksum(Bytes bytes) {
-        bytes.resize(bytes.size() - checksumSize);
-        bib::BinaryWriter checksum;
-        checksum.writeU32(bib::crc32(bytes));
-        bytes.insert(bytes.end(), checksum.bytes().begin(), checksum.bytes().end());
-        return bytes;
-    }
 
     class CorruptFileTest : public BinaryStorageTest {
     protected:
