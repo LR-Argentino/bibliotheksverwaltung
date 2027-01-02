@@ -190,3 +190,9 @@ CMakeUserPresets.json
 
 # Claude Code in CLion
 .idea/claudeCodeTabState.xml
+
+# Understand anything plugin
+.ua/
+
+# Binary file
+default.profraw

@@ -17,6 +17,7 @@ add_library(bib_core
         include/bib/DailyReport.hpp
         include/bib/ErrorCode.hpp
         include/bib/FieldError.hpp
+        include/bib/FieldLimits.hpp
         include/bib/Member.hpp
         include/bib/MemberInput.hpp
         include/bib/Result.hpp

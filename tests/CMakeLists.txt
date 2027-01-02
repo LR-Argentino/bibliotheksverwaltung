@@ -42,8 +42,73 @@
           unit/LibraryServiceTest.cpp
   )
 
+  # Eine App lässt sich nicht einbinden wie eine Bibliothek. Deshalb werden ihre Quellen
+  # (ohne main.cpp) hier ein zweites Mal übersetzt (OE-4.11 in add-desktop-ui).
+  set(app_source_dir ${PROJECT_SOURCE_DIR}/libs/app/src)
+  set(app_data_dir ${PROJECT_SOURCE_DIR}/libs/app/data)
+
   add_executable(e2e_tests
-    e2e/EmptyWindowTest.cpp
+          e2e/main.cpp
+          e2e/EmptyWindowTest.cpp
+          e2e/BookTableModelTest.cpp
+          e2e/MemberTableModelTest.cpp
+          e2e/TransactionTableModelTest.cpp
+          e2e/SortableTableTest.cpp
+          e2e/MainWindowTest.cpp
+          e2e/StartupTest.cpp
+          e2e/BookDialogTest.cpp
+          e2e/MemberDialogTest.cpp
+          e2e/BookViewTest.cpp
+          e2e/MemberViewTest.cpp
+          e2e/LoanViewTest.cpp
+          e2e/ReportViewTest.cpp
+          e2e/ThemeTest.cpp
+          ${app_source_dir}/bib/app/StringConversion.cpp
+          ${app_source_dir}/bib/app/BookTableModel.cpp
+          ${app_source_dir}/bib/app/MemberTableModel.cpp
+          ${app_source_dir}/bib/app/TransactionTableModel.cpp
+          ${app_source_dir}/bib/app/SortableTable.cpp
+          ${app_source_dir}/bib/app/MainWindow.cpp
+          ${app_source_dir}/bib/app/Startup.cpp
+          ${app_source_dir}/bib/app/FormDialog.cpp
+          ${app_source_dir}/bib/app/BookDialog.cpp
+          ${app_source_dir}/bib/app/MemberDialog.cpp
+          ${app_source_dir}/bib/app/MessageDialogs.cpp
+          ${app_source_dir}/bib/app/DetailsPanel.cpp
+          ${app_source_dir}/bib/app/DateText.cpp
+          ${app_source_dir}/bib/app/Heading.cpp
+          ${app_source_dir}/bib/app/Theme.cpp
+          ${app_source_dir}/bib/app/Badge.cpp
+          ${app_source_dir}/bib/app/BadgeDelegate.cpp
+          ${app_source_dir}/bib/app/Icons.cpp
+          ${app_source_dir}/bib/app/RecordView.cpp
+          ${app_source_dir}/bib/app/BookView.cpp
+          ${app_source_dir}/bib/app/MemberView.cpp
+          ${app_source_dir}/bib/app/FieldMarking.cpp
+          ${app_source_dir}/bib/app/RecordText.cpp
+          ${app_source_dir}/bib/app/IdField.cpp
+          ${app_source_dir}/bib/app/PreviewBox.cpp
+          ${app_source_dir}/bib/app/TransactionTable.cpp
+          ${app_source_dir}/bib/app/LoanView.cpp
+          ${app_source_dir}/bib/app/ReportView.cpp
+  )
+
+  # Pfeile für Auswahllisten und Zahlenfelder, im Programm unter ":/arrow-down.png" usw.
+  qt_add_resources(e2e_tests "arrows"
+          PREFIX "/"
+          BASE ${app_data_dir}
+          FILES
+          ${app_data_dir}/arrow-down.png
+          ${app_data_dir}/arrow-down@2x.png
+          ${app_data_dir}/arrow-up.png
+          ${app_data_dir}/arrow-up@2x.png
+  )
+
+  target_include_directories(e2e_tests
+          PRIVATE
+          ${app_source_dir}
+          # MemoryStorage.hpp
+          unit
   )
 
   set_target_properties(e2e_tests
@@ -60,6 +125,7 @@
 
   target_link_libraries(e2e_tests
           PRIVATE
+          bib_core
           Qt6::Test
           Qt6::Widgets
   )
@@ -72,9 +138,29 @@
           LABELS "unit"
   )
 
-  add_test(NAME EmptyWindowTest COMMAND e2e_tests)
+  # Ein Programm für alle Testklassen: Das Argument wählt die Klasse aus.
+  set(e2e_test_classes
+          EmptyWindowTest
+          BookTableModelTest
+          MemberTableModelTest
+          TransactionTableModelTest
+          SortableTableTest
+          MainWindowTest
+          StartupTest
+          BookDialogTest
+          MemberDialogTest
+          BookViewTest
+          MemberViewTest
+          LoanViewTest
+          ReportViewTest
+          ThemeTest
+  )
 
-  set_tests_properties(EmptyWindowTest PROPERTIES
+  foreach(test_class IN LISTS e2e_test_classes)
+      add_test(NAME ${test_class} COMMAND e2e_tests ${test_class})
+  endforeach()
+
+  set_tests_properties(${e2e_test_classes} PROPERTIES
           LABELS "e2e"
           ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
   )

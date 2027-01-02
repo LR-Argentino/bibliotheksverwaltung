@@ -31,7 +31,7 @@ Motivation: siehe proposal.md, „Why“. `libs/app/` enthält bisher nur `main.
 
 ## Offene Entscheidungen
 
-Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Ausnahme: die Textvorschläge am Ende dieses Abschnitts.
+Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Der Text für Personen (OE-4.6) und die Gestaltung (OE-4.12 bis OE-4.16) kamen am 02.01.2027 dazu.
 
 | Nr. | Frage | Entscheidung |
 |---|---|---|
@@ -40,13 +40,14 @@ Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Ausnahme: die Textvorschlä
 | OE-4.3 | Die Kontrollanzeige braucht ein einzelnes Buch bzw. eine Person zur ID. `LibraryService` hat dafür keine Funktion, und die Suche kann mehrere Treffer liefern. | Zusätzliche Funktionen `findBook(id)` und `findMember(id)` in `LibraryService` (Schritt 3) |
 | OE-4.4 | Welche ID zeigt der Dialog beim Anlegen? Das Mockup zeigt die nächste freie (A-0245), `LibraryService` liefert sie nicht. | Text „Wird automatisch vergeben.“ aus dem Mockup statt einer Nummer |
 | OE-4.5 | Das Mockup verwendet andere Texte als das Konzept: ISBN-Prüfziffer, Erscheinungsjahr, beschädigte Datei. | Texte aus dem Konzept |
-| OE-4.6 | Wortlaut der Bestätigung beim Löschen? Das Konzept nennt keinen, das Mockup nur einen für Bücher. | Text aus dem Mockup für Bücher. Für Personen siehe Vorschlag unten, noch nicht bestätigt |
+| OE-4.6 | Wortlaut der Bestätigung beim Löschen? Das Konzept nennt keinen, das Mockup nur einen für Bücher. | Text aus dem Mockup für Bücher, für Personen ein gleich aufgebauter Text. Beide stehen in der Spec unter „Löschen bestätigen“ |
 | OE-4.7 | Welche Ansicht erscheint beim Start? | „Ausleihe & Rückgabe“, erster Eintrag im Mockup |
 | OE-4.8 | Was zeigt die Statusleiste, bevor je gespeichert wurde? | „Noch nicht gespeichert“ |
 | OE-4.9 | Das Mockup nutzt die Schrift Inter. Mitliefern oder Systemschrift? | Systemschrift, keine zusätzliche Datei |
 | OE-4.10 | Regel „erst der Test“: Womit wird die Oberfläche in diesem Schritt getestet? Das Konzept sieht Qt Test nur für End-to-End-Tests vor. | Qt Test im Programm `e2e_tests`, E1–E13 folgen in Schritt 5 |
 | OE-4.11 | Wie erreichen die Tests die Fensterklassen? Eine App lässt sich nicht als Bibliothek einbinden. | Quellen aus `libs/app/src/bib/app/` zusätzlich in das Testprogramm übersetzen, kein weiteres Target |
-
-### Vorschlag, noch nicht bestätigt
-
-Bestätigung beim Löschen einer Person, Überschrift „Person wirklich löschen?“: „Lena Hoffmann (A-0042) wird dauerhaft aus daten/ausleihende.dat entfernt. Das lässt sich nicht rückgängig machen.“
+| OE-4.12 | Das Mockup zeigt nur ein helles Design. Wie sieht das Programm im dunklen Modus des Betriebssystems aus, und wie gleichen sich macOS und Windows? | Immer hell, auf beiden Systemen mit dem Qt-Stil „Fusion“. Farben stehen an einer Stelle (`Colors.hpp`), die Gestaltung in einem Stylesheet für das ganze Programm (`Theme.cpp`) |
+| OE-4.13 | Das Mockup zeigt ISBNs mit Bindestrichen, gespeichert sind nur Ziffern. | Ohne Bindestriche. Ihre Stellen hängen von Land und Verlag ab und bräuchten eine eigene, zu pflegende Tabelle |
+| OE-4.14 | Das Mockup enthält Symbole als SVG. Qt liest SVG nur mit einem zusätzlichen Modul. | Symbole mit `QPainter` zeichnen, keine neue Abhängigkeit. Ausnahme: die Pfeile in Auswahlliste, Jahr und Datum. Ein Stylesheet lädt sie nur aus Bilddateien, sie liegen als PNG in `libs/app/data/` |
+| OE-4.15 | Der Vergleich mit dem Mockup (Task 10.1) zeigt zwei Elemente, die weder im Konzept noch in OE-4.1 stehen: Pfeilsymbole neben „Ausleihen“ und „Rückgabe“ sowie ein erklärender Satz unter „Ausleihe & Rückgabe“ und „Tagesbericht“. Werden sie gebaut? | Nein. Sie stehen nur im Mockup, die Überschriften und Beschriftungen nennen den Zweck schon |
+| OE-4.16 | Der Vergleich mit dem Mockup (Task 10.1) zeigt kleine Unterschiede: Die Beschriftungen „Status“, „Datum“ und die in den Dialogen haben `#1D2330` statt `#4A5466`. Die Felder für Jahr und Datum sind 41 statt 36 Pixel hoch. Der Name in „Ausgeliehen an …“ ist nicht fett. Die Bücher einer Person sind nach Buch-ID statt nach Ausleihdatum sortiert. Über „Ausgeliehene Bücher“ fehlt die Trennlinie. Werden sie angeglichen? | Nein. Bei der manuellen Kontrolle am 02.01.2027 akzeptiert, Anordnung und Bedienung stimmen |

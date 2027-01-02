@@ -5,6 +5,8 @@
 #include <QtTest>
 #include <QWidget>
 
+#include "TestRuns.hpp"
+
 class EmptyWindowTest : public QObject {
     Q_OBJECT
     private slots:
@@ -23,5 +25,9 @@ class EmptyWindowTest : public QObject {
 
 };
 
-QTEST_MAIN(EmptyWindowTest)
+int runEmptyWindowTest(const QStringList& arguments) {
+    EmptyWindowTest test;
+    return QTest::qExec(&test, arguments);
+}
+
 #include "EmptyWindowTest.moc"
