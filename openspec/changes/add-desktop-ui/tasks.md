@@ -74,6 +74,6 @@
 
 ## 10. Abschluss
 
-- [ ] 10.1 Alle Ansichten und Dialoge mit dem Mockup vergleichen (→ „Vergleich mit dem Mockup“). Fertig: Abweichungen behoben oder begründet.
-- [ ] 10.2 Eine Person ohne Einweisung ein Buch anlegen und ausleihen lassen (→ „Erste Benutzung“). Fertig: Beobachtungen notiert.
+- [x] 10.1 Alle Ansichten und Dialoge mit dem Mockup vergleichen (→ „Vergleich mit dem Mockup“). Fertig: Abweichungen behoben oder begründet.
+- [x] 10.2 Eine Person ohne Einweisung ein Buch anlegen und ausleihen lassen (→ „Erste Benutzung“). Fertig: Beobachtungen notiert. Ergebnis der manuellen Kontrolle am 02.01.2027: keine Auffälligkeiten.
 - [ ] 10.3 Pull Request öffnen. Fertig: alle Prüfungen grün.

@@ -31,7 +31,7 @@ Motivation: siehe proposal.md, „Why“. `libs/app/` enthält bisher nur `main.
 
 ## Offene Entscheidungen
 
-Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Der Text für Personen (OE-4.6) und die Gestaltung (OE-4.12 bis OE-4.14) kamen am 02.01.2027 dazu.
+Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Der Text für Personen (OE-4.6) und die Gestaltung (OE-4.12 bis OE-4.16) kamen am 02.01.2027 dazu.
 
 | Nr. | Frage | Entscheidung |
 |---|---|---|
@@ -49,3 +49,5 @@ Stand 25.12.2026: Alle Empfehlungen sind bestätigt. Der Text für Personen (OE-
 | OE-4.12 | Das Mockup zeigt nur ein helles Design. Wie sieht das Programm im dunklen Modus des Betriebssystems aus, und wie gleichen sich macOS und Windows? | Immer hell, auf beiden Systemen mit dem Qt-Stil „Fusion“. Farben stehen an einer Stelle (`Colors.hpp`), die Gestaltung in einem Stylesheet für das ganze Programm (`Theme.cpp`) |
 | OE-4.13 | Das Mockup zeigt ISBNs mit Bindestrichen, gespeichert sind nur Ziffern. | Ohne Bindestriche. Ihre Stellen hängen von Land und Verlag ab und bräuchten eine eigene, zu pflegende Tabelle |
 | OE-4.14 | Das Mockup enthält Symbole als SVG. Qt liest SVG nur mit einem zusätzlichen Modul. | Symbole mit `QPainter` zeichnen, keine neue Abhängigkeit. Ausnahme: die Pfeile in Auswahlliste, Jahr und Datum. Ein Stylesheet lädt sie nur aus Bilddateien, sie liegen als PNG in `libs/app/data/` |
+| OE-4.15 | Der Vergleich mit dem Mockup (Task 10.1) zeigt zwei Elemente, die weder im Konzept noch in OE-4.1 stehen: Pfeilsymbole neben „Ausleihen“ und „Rückgabe“ sowie ein erklärender Satz unter „Ausleihe & Rückgabe“ und „Tagesbericht“. Werden sie gebaut? | Nein. Sie stehen nur im Mockup, die Überschriften und Beschriftungen nennen den Zweck schon |
+| OE-4.16 | Der Vergleich mit dem Mockup (Task 10.1) zeigt kleine Unterschiede: Die Beschriftungen „Status“, „Datum“ und die in den Dialogen haben `#1D2330` statt `#4A5466`. Die Felder für Jahr und Datum sind 41 statt 36 Pixel hoch. Der Name in „Ausgeliehen an …“ ist nicht fett. Die Bücher einer Person sind nach Buch-ID statt nach Ausleihdatum sortiert. Über „Ausgeliehene Bücher“ fehlt die Trennlinie. Werden sie angeglichen? | Nein. Bei der manuellen Kontrolle am 02.01.2027 akzeptiert, Anordnung und Bedienung stimmen |
