@@ -1,10 +1,10 @@
-# Spec Delta
+# desktop-ui Specification
 
 ## Purpose
 
 Macht alle Anwendungsfälle der Bibliothek in einem Desktop-Programm ohne Schulung bedienbar, vermeidet Eingabefehler und erklärt aufgetretene Fehler verständlich.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Hauptfenster
 `MainWindow` SHALL eine Navigationsleiste und eine Statusleiste haben und `showView(view)` sowie `updateStatusBar(lastSaved)` anbieten. Die Statusleiste MUST zeigen, wann die Daten zuletzt gespeichert wurden.
@@ -227,6 +227,7 @@ Die Oberfläche SHALL die Farben aus dem Mockup verwenden und immer hell sein, a
 | Fenster | `#E9ECF1` | `#1D2330` | – |
 | Karte, Tabelle, Dialog, Eingabefeld | `#FFFFFF` | `#1D2330` | `#D5D9E0`, Eingabefeld `#C5CCD6` |
 | Nebentext, Beschriftung, Spalte mit ID | – | `#4A5466`, kleine Beschriftung `#5A6474` | – |
+| Beschriftung von Statusfilter und Datum, Feldbeschriftungen in den Dialogen | – | `#1D2330` | – |
 | Navigationsleiste | `#F7F8FA` | `#2B3341` | `#D5D9E0` |
 | Navigationseintrag, Maus darüber | `#E4E9F0` | `#2B3341` | – |
 | Navigationseintrag, gewählt | `#DCE8F5` | `#164F80` | – |
