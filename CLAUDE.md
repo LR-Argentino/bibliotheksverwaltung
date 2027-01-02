@@ -57,7 +57,7 @@ There is no linter or formatter configured.
 
 Three layers, each using only the one directly below: presentation (Qt, `libs/app/`) → application logic → persistence. The lower two form the static library `bib_core` (`libs/core/`), which **must stay free of Qt**; app and tests link it.
 
-`libs/core/` is implemented: domain types, validation, binary storage, repositories and `LibraryService`, specified in `openspec/specs/`. `libs/app/` is still an empty window; the UI is planned in `openspec/changes/add-desktop-ui/`. Rules for both:
+Both are implemented and specified in `openspec/specs/`: `libs/core/` holds domain types, validation, binary storage, repositories and `LibraryService`; `libs/app/` holds `MainWindow`, the views, dialogs and table models (spec `desktop-ui`). Further tests are planned in `openspec/changes/add-application-tests/`. Rules for both:
 
 - `LibraryService` is the UI's only entry point to the logic, with one function per use case. The UI contains no logic, validation or error wording of its own; messages come from `Result` and `FieldError`.
 - Every operation returns `Result<T>`; `value()` is set only when `code()` is `Ok`. Unexpected exceptions are converted to `InternalError` in one central place.
