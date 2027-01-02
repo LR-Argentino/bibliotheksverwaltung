@@ -31,6 +31,10 @@ namespace {
         TestRun{"LoanViewTest", runLoanViewTest},
         TestRun{"ReportViewTest", runReportViewTest},
         TestRun{"ThemeTest", runThemeTest},
+        TestRun{"RecordScenarioTest", runRecordScenarioTest},
+        TestRun{"LoanScenarioTest", runLoanScenarioTest},
+        TestRun{"SearchReportScenarioTest", runSearchReportScenarioTest},
+        TestRun{"PersistenceScenarioTest", runPersistenceScenarioTest},
     };
 }
 

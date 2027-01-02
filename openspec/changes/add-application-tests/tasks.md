@@ -22,17 +22,17 @@
 
 ## 3. End-to-End-Tests
 
-- [ ] 3.1 Hilfen für Klicks, Eingaben und modale Dialoge anlegen (→ „End-to-End-Tests der Verwaltung“). Fertig: ein Probetest liest einen Dialogtext und schließt den Dialog.
-- [ ] 3.2 Test schreiben: E1 Buch verwalten. Fertig: grün.
-- [ ] 3.3 Test schreiben: E2 ungültige Eingabe. Fertig: grün.
-- [ ] 3.4 Test schreiben: E3 Ausleihe und E5 Rückgabe. Fertig: grün.
-- [ ] 3.5 Test schreiben: E4 doppelte Ausleihe und E6 Rückgabe ohne Ausleihe. Fertig: grün.
-- [ ] 3.6 Test schreiben: E7 unbekannte ID und E13 vertauschte IDs. Fertig: grün.
-- [ ] 3.7 Test schreiben: E8 Löschen mit offener Ausleihe. Fertig: grün.
-- [ ] 3.8 Test schreiben: E9 Suche. Fertig: grün.
-- [ ] 3.9 Test schreiben: E10 Tagesbericht. Fertig: grün.
-- [ ] 3.10 Test schreiben: E11 Neustart. Fertig: grün.
-- [ ] 3.11 Test schreiben: E12 beschädigte Datei. Fertig: grün.
+- [x] 3.1 Hilfen für Klicks, Eingaben und modale Dialoge anlegen (→ „End-to-End-Tests der Verwaltung“). Fertig: ein Probetest liest einen Dialogtext und schließt den Dialog.
+- [x] 3.2 Test schreiben: E1 Buch verwalten. Fertig: grün.
+- [x] 3.3 Test schreiben: E2 ungültige Eingabe. Fertig: grün.
+- [x] 3.4 Test schreiben: E3 Ausleihe und E5 Rückgabe. Fertig: grün.
+- [x] 3.5 Test schreiben: E4 doppelte Ausleihe und E6 Rückgabe ohne Ausleihe. Fertig: grün.
+- [x] 3.6 Test schreiben: E7 unbekannte ID und E13 vertauschte IDs. Fertig: grün.
+- [x] 3.7 Test schreiben: E8 Löschen mit offener Ausleihe. Fertig: grün.
+- [x] 3.8 Test schreiben: E9 Suche. Fertig: grün.
+- [x] 3.9 Test schreiben: E10 Tagesbericht. Fertig: grün.
+- [x] 3.10 Test schreiben: E11 Neustart. Fertig: grün.
+- [x] 3.11 Test schreiben: E12 beschädigte Datei. Fertig: grün.
 - [ ] 3.12 Alle End-to-End-Tests in der CI ohne Bildschirm ausführen. Fertig: Pipeline grün.
 
 ## 4. Lasttest

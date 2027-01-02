@@ -69,6 +69,10 @@
           e2e/LoanViewTest.cpp
           e2e/ReportViewTest.cpp
           e2e/ThemeTest.cpp
+          e2e/RecordScenarioTest.cpp
+          e2e/LoanScenarioTest.cpp
+          e2e/SearchReportScenarioTest.cpp
+          e2e/PersistenceScenarioTest.cpp
           ${app_source_dir}/bib/app/StringConversion.cpp
           ${app_source_dir}/bib/app/BookTableModel.cpp
           ${app_source_dir}/bib/app/MemberTableModel.cpp
@@ -177,6 +181,10 @@
           LoanViewTest
           ReportViewTest
           ThemeTest
+          RecordScenarioTest
+          LoanScenarioTest
+          SearchReportScenarioTest
+          PersistenceScenarioTest
   )
 
   foreach(test_class IN LISTS e2e_test_classes)

@@ -55,12 +55,6 @@ namespace {
     void chooseStatus(const BookView& view, const QString& text) {
         view.findChild<QComboBox*>("statusFilter")->setCurrentText(text);
     }
-
-    void fill(QDialog& dialog, const QString& name, const QString& text) {
-        auto* field = dialog.findChild<QLineEdit*>(name);
-        field->selectAll();
-        QTest::keyClicks(field, text);
-    }
 }
 
 class BookViewTest : public QObject {

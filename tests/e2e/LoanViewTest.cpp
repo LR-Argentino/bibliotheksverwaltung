@@ -48,24 +48,6 @@ namespace {
         return *view.findChild<QLineEdit*>(name);
     }
 
-    // Leer, solange das Feld nicht als fehlerhaft markiert ist.
-    QString shownError(const LoanView& view, const QString& name) {
-        const auto* label = view.findChild<QLabel*>(name + "Error");
-        return label->isHidden() ? QString() : label->text();
-    }
-
-    // Alle Texte der Kontrollanzeige unter einem Feld. Leer, solange sie nicht zu sehen ist.
-    QStringList previewTexts(const LoanView& view, const QString& name) {
-        const auto* preview = view.findChild<QWidget*>(name + "Preview");
-        QStringList texts;
-        if (!preview->isHidden()) {
-            for (const QLabel* label : preview->findChildren<QLabel*>()) {
-                texts << label->text();
-            }
-        }
-        return texts;
-    }
-
     QStringList shownBooks(const LoanView& view) {
         return shownColumn(view, static_cast<int>(Column::Book));
     }

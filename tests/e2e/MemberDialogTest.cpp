@@ -1,6 +1,5 @@
 #include <chrono>
 
-#include <QInputMethodEvent>
 #include <QLabel>
 #include <QLineEdit>
 #include <QObject>
@@ -9,6 +8,7 @@
 
 #include "MemoryStorage.hpp"
 #include "TestRuns.hpp"
+#include "ViewHelpers.hpp"
 #include "bib/LibraryService.hpp"
 #include "bib/Member.hpp"
 #include "bib/app/MemberDialog.hpp"
@@ -31,18 +31,6 @@ namespace {
 
     QLineEdit& textField(const MemberDialog& dialog, const QString& name) {
         return *dialog.findChild<QLineEdit*>(name);
-    }
-
-    // keyClicks kennt keine Umlaute. So kommt Text an, den eine Eingabemethode liefert.
-    void enterText(QLineEdit& field, const QString& text) {
-        QInputMethodEvent event;
-        event.setCommitString(text);
-        QCoreApplication::sendEvent(&field, &event);
-    }
-
-    QString shownError(const MemberDialog& dialog, const QString& name) {
-        const auto* label = dialog.findChild<QLabel*>(name + "Error");
-        return label->isHidden() ? QString() : label->text();
     }
 
     bool canSave(const MemberDialog& dialog) {

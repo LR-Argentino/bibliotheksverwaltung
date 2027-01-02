@@ -46,12 +46,6 @@ namespace {
     QStringList shownNames(const MemberView& view) {
         return shownColumn(view, static_cast<int>(Column::Name));
     }
-
-    void fill(QDialog& dialog, const QString& name, const QString& text) {
-        auto* field = dialog.findChild<QLineEdit*>(name);
-        field->selectAll();
-        QTest::keyClicks(field, text);
-    }
 }
 
 class MemberViewTest : public QObject {

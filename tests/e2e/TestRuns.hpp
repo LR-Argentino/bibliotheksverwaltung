@@ -19,5 +19,9 @@ int runMemberViewTest(const QStringList& arguments);
 int runLoanViewTest(const QStringList& arguments);
 int runReportViewTest(const QStringList& arguments);
 int runThemeTest(const QStringList& arguments);
+int runRecordScenarioTest(const QStringList& arguments);
+int runLoanScenarioTest(const QStringList& arguments);
+int runSearchReportScenarioTest(const QStringList& arguments);
+int runPersistenceScenarioTest(const QStringList& arguments);
 
 #endif //BIBLIOTHEKSVERWALTUNG_TESTRUNS_HPP

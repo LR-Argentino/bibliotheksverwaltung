@@ -1,7 +1,6 @@
 #include <chrono>
 #include <string>
 
-#include <QInputMethodEvent>
 #include <QLabel>
 #include <QLineEdit>
 #include <QObject>
@@ -11,6 +10,7 @@
 
 #include "MemoryStorage.hpp"
 #include "TestRuns.hpp"
+#include "ViewHelpers.hpp"
 #include "bib/Book.hpp"
 #include "bib/LibraryService.hpp"
 #include "bib/app/BookDialog.hpp"
@@ -42,16 +42,6 @@ namespace {
         return *dialog.findChild<QSpinBox*>("year");
     }
 
-    // Leer, solange das Feld nicht als fehlerhaft markiert ist.
-    QString shownError(const BookDialog& dialog, const QString& name) {
-        const auto* label = dialog.findChild<QLabel*>(name + "Error");
-        return label->isHidden() ? QString() : label->text();
-    }
-
-    bool isMarked(const BookDialog& dialog, const QString& name) {
-        return dialog.findChild<QWidget*>(name)->property("invalid").toBool();
-    }
-
     QPushButton& saveButton(const BookDialog& dialog) {
         return *dialog.findChild<QPushButton*>("save");
     }
@@ -60,13 +50,6 @@ namespace {
         field.selectAll();
         QTest::keyClick(&field, Qt::Key_Delete);
         QTest::keyClicks(&field, text);
-    }
-
-    // keyClicks kennt keine Umlaute. So kommt Text an, den eine Eingabemethode liefert.
-    void enterText(QLineEdit& field, const QString& text) {
-        QInputMethodEvent event;
-        event.setCommitString(text);
-        QCoreApplication::sendEvent(&field, &event);
     }
 
     void fillWithValidBook(const BookDialog& dialog) {
